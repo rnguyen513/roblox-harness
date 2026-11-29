@@ -1,0 +1,4 @@
+*.lock
+*.rbxl.autosave
+__pycache__/
+build/

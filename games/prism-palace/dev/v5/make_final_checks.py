@@ -1,0 +1,16 @@
+import json
+from pathlib import Path
+r=Path('games/prism-palace');s=[]
+def L(name,code,model='Server',timeout=0):s.append(dict(name=name,lua=code,model=model,timeout=timeout))
+def T(name,t,**arguments):s.append(dict(name=name,tool=t,arguments=arguments))
+L('Cross streets and valet bays remain outside every building footprint',"local L=require(game.ReplicatedStorage.Prism.Layout);for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do for _,zone in ipairs(L.Zones) do local a=L.World(plot,Vector3.new(zone.x1,0,zone.z1));local b=L.World(plot,Vector3.new(zone.x2,0,zone.z2));local low,high=math.min(a.Z,b.Z),math.max(a.Z,b.Z);for _,part in ipairs(workspace.PrismWorld:GetChildren()) do if part.Name=='Resort avenue' then assert(part.Position.Z+part.Size.Z/2<low or part.Position.Z-part.Size.Z/2>high) elseif part.Name=='Valet grand tourer' then local cf,size=part:GetBoundingBox();assert(cf.Position.Z+size.Z/2<low or cf.Position.Z-size.Z/2>high) end end end end;return true",'Edit')
+s+=json.loads((r/'activities-v5.playtest.json').read_text())['steps'][:6]
+L('Position at second-floor west gallery',"local p=game.Players:GetPlayers()[1];local plot=workspace.PrismWorld.Plots.Plot1;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(plot)*CFrame.new(-51,24,20));return true")
+L('Walk through the new lift opening without jumping',"local p=game.Players.LocalPlayer;local L=require(game.ReplicatedStorage.Prism.Layout);local plot=workspace.PrismWorld.Plots.Plot1;local h=p.Character.Humanoid;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,point in ipairs({Vector3.new(-43,20.1,21),Vector3.new(-31,20.1,26)}) do local target=L.World(plot,point);local deadline=os.clock()+8;repeat h:MoveTo(target);task.wait(.1) until Vector3.new(p.Character.HumanoidRootPart.Position.X-target.X,0,p.Character.HumanoidRootPart.Position.Z-target.Z).Magnitude<2 or os.clock()>deadline;assert((p.Character.HumanoidRootPart.Position-target).Magnitude<5,'Lift opening blocked') end;return true",'Client')
+for i in [3,1,2,4]:
+ T(f'Open physical lift selector for floor {i}','user_keyboard_input',datamodel_type='Client',actions=[dict(action='wait',wait_time_ms=900),dict(action='keyDown',key_code='E'),dict(action='wait',wait_time_ms=900),dict(action='keyUp',key_code='E')])
+ L('Lift menu visible',"return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",'Client',8)
+ T(f'Choose floor {i}','user_mouse_input',datamodel_type='Client',actions=[dict(action='mouseButtonClick',mouse_button='left',instance_path=f'LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor{i}')])
+ L(f'Confirm arrival at floor {i}',f"local p=game.Players:GetPlayers()[1];return math.abs(p.Character.HumanoidRootPart.Position.Y-{[4,23,47,67][i-1]})<4",timeout=8)
+L('Menu and activity GUI stay within desktop canvas',"local c=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas;assert(not c.MenuShade.Visible and not c.ActivityShade.Visible);assert(c.Navigation.AbsolutePosition.Y+c.Navigation.AbsoluteSize.Y<workspace.CurrentCamera.ViewportSize.Y);return true",'Client')
+(r/'final-v5.playtest.json').write_text(json.dumps({'name':'Final streets, lift circulation and physical floor selection','steps':s},indent=2))

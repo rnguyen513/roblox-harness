@@ -1,0 +1,35 @@
+[
+  {
+    "id": "RepairDrone",
+    "triangles": 7000,
+    "size": {
+      "x": 5,
+      "y": 3,
+      "z": 5
+    },
+    "prompt": "Compact military repair drone, four armored ducted rotors around a gunmetal body, articulated repair tools underneath, small cyan optical sensor, olive armor panels, copper cables and exposed mechanics. Serious industrial sci-fi support unit, no ground or pedestal.",
+    "job": {
+      "jobId": "7371283a-a170-4db9-a643-e0bfabb01c79",
+      "status": "Running"
+    },
+    "studio": "3640fad6-91c9-48ff-8961-6b44ad8d9f91",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "8f372bdd-30bf-43c9-a85f-94f954d55d1a",
+          "generationName": "Compact military repair drone, four armored ducted rotors around a gunmetal body, articulated repair tools underneath, small cyan optical sensor, olive armor panels, copper cables and exposed mechanics. Serious industrial sci-fi support unit, no ground or pedestal.",
+          "publishedAssetId": "72154273347913",
+          "tag": "Assistant-52cd2fb8-9fe6-4d82-b223-d5e38df83401"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Compact military repair drone, four armored ducted rotors around a gunmetal body, articulated repair tools underneath, small cyan optical sensor, olive armor panels, copper cables and exposed mechanics. Serious industrial sci-fi support unit, no ground or pedestal.\",\"tag\":\"Assistant-52cd2fb8-9fe6-4d82-b223-d5e38df83401\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "name": "Full foundry, mixed army and combat rewards",
+  "steps": [
+    {
+      "name": "Start play",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Player ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute('ProfileReady')==true"
+    },
+    {
+      "name": "Briefing ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild('BattleHUD')~=nil and game.Players.LocalPlayer.PlayerGui.BattleHUD.Briefing.Visible"
+    },
+    {
+      "name": "Native briefing button dismisses introduction",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Briefing.EnterFoundry"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Formation quotas preserve every enabled role",
+      "model": "Server",
+      "lua": "local P=require(game.ServerScriptService.EpicBossBattleServer.ProfileStore)\nlocal C=require(game.ReplicatedStorage.EpicBossBattle.Config)\nfor last=1,#C.Machines do\n local d=P.Normalize({machines={[C.Machines[last].id]=true}});local q=C.Formation(d);local sum=0\n for id,n in pairs(q) do assert(n>=1 and d.machines[C.UnitById[id].machine]);sum+=n end\n if last>=2 then assert(sum==C.Capacity(d)) end\nend\nlocal d=P.Normalize({machines={command=true},productionEnabled={rifle=false,heavy=false,tank=false,drone=false,mech=false}})\nassert(C.Formation(d).rail==20 and C.Formation(d).rifle==nil)\nprint('Formation allocation and specialization passed');return true"
+    },
+    {
+      "name": "Generated mesh geometry survives place packaging",
+      "model": "Client",
+      "timeout": 15,
+      "lua": "local assets=game.ReplicatedStorage:FindFirstChild('BattleAssets');if not assets then return false end;local count=0;for _,part in ipairs(assets:GetDescendants()) do if part:IsA('MeshPart') then assert(part.MeshId~='',part:GetFullName()..' has no geometry');count+=1 end end;assert(count>=57,'missing generated meshes');return true"
+    },
+    {
+      "name": "Assemble a complete foundry fixture",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA\nqa:Invoke('removeArmy',p)\nqa:Invoke('fixture',p,{credits=100000,ore=1000,machines={command=true},materials={alloy=100,munitions=100,cells=100},tutorialSeen=true})\nreturn #workspace.Battlefield.Factories.Factory1.Built:GetChildren()==9"
+    },
+    {
+      "name": "Every combat and support unit emerges from its production line",
+      "model": "Server",
+      "timeout": 75,
+      "lua": "local kinds={}\nfor _,u in ipairs(workspace.Battlefield.Units:GetChildren()) do kinds[u:GetAttribute('Kind')]=true end\nreturn kinds.rifle and kinds.heavy and kinds.tank and kinds.drone and kinds.mech and kinds.rail"
+    },
+    {
+      "name": "Generated unit assets and all factory workpieces render",
+      "model": "Client",
+      "timeout": 15,
+      "lua": "local count=0\nfor _,u in ipairs(require(game.ReplicatedStorage.EpicBossBattle.Config).Units) do\n local model=workspace.LocalPresentation:FindFirstChild(u.id)\n if model and model:FindFirstChild('ArmorAssembly') then count+=1 end\nend\nreturn count==6 and game.Players.LocalPlayer.PlayerGui:FindFirstChild('CombatOverlay')~=nil and workspace.Battlefield.Factories.Factory1.Built.mech:FindFirstChild('AssemblyWorkpiece')~=nil"
+    },
+    {
+      "name": "Drones and walkers arrive together at the front",
+      "model": "Server",
+      "timeout": 55,
+      "lua": "local drone,mech;for _,u in ipairs(workspace.Battlefield.Units:GetChildren()) do local r=Vector3.new(u.Position.X,0,u.Position.Z).Magnitude;if r<50 then if u:GetAttribute('Kind')=='drone' then drone=u elseif u:GetAttribute('Kind')=='mech' then mech=u end end end;return drone~=nil and mech~=nil and (drone.Position-mech.Position).Magnitude<30"
+    },
+    {
+      "name": "Create a damaged allied walker for support validation",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local result=game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('injureUnit',p,{kind='mech',fraction=.4});assert(result);workspace:SetAttribute('RepairTestUnit',result.name);workspace:SetAttribute('RepairTestHealth',result.health);return true"
+    },
+    {
+      "name": "Repair drone restores actual allied health",
+      "model": "Server",
+      "timeout": 12,
+      "lua": "local u=workspace.Battlefield.Units:FindFirstChild(workspace:GetAttribute('RepairTestUnit'));return u and u:GetAttribute('Health')>workspace:GetAttribute('RepairTestHealth')"
+    },
+    {
+      "name": "Specialist salvage grants exact persistent materials",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local node=workspace.Battlefield.SalvageFields.Deposit3;assert(node:GetAttribute('ResourceKind')=='alloy');p.Character:PivotTo(node.Ore.CFrame*CFrame.new(0,2,4));local before=qa:Invoke('snapshot',p);local ore,alloy=before.ore,before.materials.alloy;assert(qa:Invoke('harvest',p,node.Name));local after=qa:Invoke('snapshot',p);assert(after.ore==ore+4 and after.materials.alloy==alloy+4);return true"
+    },
+    {
+      "name": "Armor upgrade increases active unit durability proportionally",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA\nlocal unit=workspace.Battlefield.Units:GetChildren()[1];assert(unit)\nlocal old=unit:GetAttribute('MaxHealth');local ratio=unit:GetAttribute('Health')/old\np.Character:PivotTo(workspace.Battlefield.Factories.Factory1.UpgradeTerminal.CFrame*CFrame.new(0,4,4))\nassert(qa:Invoke('upgrade',p,'armor'))\nassert(unit:GetAttribute('MaxHealth')==old*1.25)\nassert(math.abs(unit:GetAttribute('Health')/unit:GetAttribute('MaxHealth')-ratio)<.0001)\nreturn true"
+    },
+    {
+      "name": "Overkill pays only remaining health and one defeat bonus",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA\nqa:Invoke('spawnBoss',p)\nlocal before=qa:Invoke('inspect',p);local credits=before.session.credits;local kills=before.session.bossKills;local hp=before.boss.health\nassert(qa:Invoke('damage',p,hp+1000000)==hp)\nlocal after=qa:Invoke('snapshot',p);local expected=100+35*before.wave+math.floor(math.sqrt(hp)*4)\nassert(after.credits==credits+hp+expected,'overkill or reward duplicated')\nassert(after.bossKills==kills+1)\nassert(qa:Invoke('damage',p,1000000)==0)\nassert(qa:Invoke('snapshot',p).credits==after.credits)\nprint('Exact damage, overkill and defeat reward checks passed');return true"
+    },
+    {
+      "name": "Victory report reaches the actual HUD",
+      "model": "Client",
+      "timeout": 5,
+      "lua": "return game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout.VictoryReport.Visible"
+    }
+  ]
+}

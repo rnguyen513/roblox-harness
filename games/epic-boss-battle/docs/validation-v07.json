@@ -1,0 +1,117 @@
+{
+  "version": "0.7.0-fire-support",
+  "suites": [
+    {
+      "suite": "40 support, arsenal, cooldown, patrol and world checks",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/fire-support-tests-report.json"
+    },
+    {
+      "suite": "24 core economy and non-overlapping conveyor checks",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/fusion-tests-report.json"
+    },
+    {
+      "suite": "26 profile lease, save and scaling checks",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/profile-tests-report.json"
+    },
+    {
+      "suite": "27 routes including upstairs terminal and landing",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/spatial-audit-report.json"
+    },
+    {
+      "suite": "Cloud save/rejoin of arsenal, cooldowns, cores and hints",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/cloud-profile-tests-report.json"
+    },
+    {
+      "suite": "Combat sound assets loaded",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/audio-load.json"
+    },
+    {
+      "suite": "Actual AC-130 button activation, visible aircraft and loaded engine",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/gunship-ui-check.json"
+    },
+    {
+      "suite": "Locally simulated pellets fall onto conveyor",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/loose-pellet-check.json"
+    },
+    {
+      "suite": "Boss invulnerable during drop, vulnerable after landing",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/landing-server-check.json"
+    },
+    {
+      "suite": "Client shows sky descent and receives landing",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/landing-client-check.json"
+    },
+    {
+      "suite": "Milestone unlock names and shortened victory text",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/unlock-ui-check.json"
+    },
+    {
+      "suite": "Offline source and mesh verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/full-build-validation.json"
+    },
+    {
+      "suite": "11 exponential cache scaling and shared clock checks",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/world-cycle-tests-report.json"
+    },
+    {
+      "suite": "Noon/night lighting and shared server epoch",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/day-night-check.json"
+    },
+    {
+      "suite": "Native compact-screen armory selection at 876 \u00d7 486",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/compact-ui-check.json"
+    },
+    {
+      "suite": "Final startup with arsenal, scrollable unlock cards and ruins",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/startup.json"
+    },
+    {
+      "suite": "Four clients with 80 soldiers and 32 machines",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/four-client-effects.json"
+    },
+    {
+      "suite": "Final client console without game errors",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/console-final.json"
+    },
+    {
+      "suite": "Studio source matches disk before publication",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/studio-source-verification.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v07/publication.png"
+    }
+  ],
+  "historicalValidation": "docs/validation-v06.json",
+  "profileNamespace": "EpicBossBattle_FusionReset_20261008",
+  "additionalProgressReset": false,
+  "limitations": [
+    "Physical mobile performance unverified.",
+    "Roblox capacity remains 12; game supports four foundries.",
+    "Arena ruins are decorative; they do not provide cover from boss attacks."
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.7.0-fire-support.tar.gz",
+    "nativePlaceSha256": "3b6c2bd1b31e1df0c45fe502234ace805f7ddec1488f69ee8565d31db9191e57"
+  }
+}

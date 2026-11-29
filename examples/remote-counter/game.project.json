@@ -1,0 +1,14 @@
+{
+  "name": "RemoteCounter",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "shared" } },
+    "ServerScriptService": { "CounterServer": { "$path": "server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "CounterClient": { "$path": "client" } } },
+    "Workspace": {
+      "Floor": { "$className": "Part", "$properties": { "Anchored": true, "Size": [64, 1, 64] } },
+      "Spawn": { "$className": "SpawnLocation", "$properties": { "Anchored": true, "Neutral": true, "CFrame": [0, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1] } }
+    },
+    "Lighting": { "$properties": { "Technology": "ShadowMap" } }
+  }
+}

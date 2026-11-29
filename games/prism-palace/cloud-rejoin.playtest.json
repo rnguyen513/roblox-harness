@@ -1,0 +1,195 @@
+{
+  "name": "Prism Palace real cloud leave-and-rejoin with offline welcome UI",
+  "steps": [
+    {
+      "name": "Enable isolated cloud test with a unique short key",
+      "lua": "workspace:SetAttribute(\"PrismCloudQA\",true);workspace:SetAttribute(\"PrismCloudQAKey\",\"rejoin_\"..game:GetService(\"HttpService\"):GenerateGUID(false):sub(1,16));workspace:SetAttribute(\"PrismCloudQAOffset\",0);return true",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Let Studio finish changing sessions",
+      "model": "Edit",
+      "lua": "task.wait(2);return true"
+    },
+    {
+      "name": "Start real cloud-backed Studio session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Cloud profile ready",
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute(\"ProfileReady\")==true",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Claim plot through normal client action",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Claim acknowledged",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Seed isolated profile through server-only fixture",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"restore\",p,{cash=314,count=3,theme=3,prestige=1,mastery={slots=3,velvet=2},masteryXP={slots=945,velvet=475},goals={firstgame=true},rounds=7,hosted=9})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Three Gilded attractions replicated to client",
+      "lua": "local p=game.Players.LocalPlayer;local plot=workspace.PrismWorld.Plots.Plot1;return p:GetAttribute(\"Income\")==40 and p:GetAttribute(\"MasteryStars\")==5 and #plot.Built:GetChildren()==3 and plot.Built.slots:GetAttribute(\"LuxuryTier\")==2",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Start a delayed departure save before server shutdown",
+      "model": "Server",
+      "timeout": 0,
+      "lua": "workspace:SetAttribute(\"PrismQAReleaseDelay\",5);return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"depart\",game.Players:GetPlayers()[1])"
+    },
+    {
+      "name": "Shutdown waits for the already-running departure save",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": false
+      }
+    },
+    {
+      "name": "Simulate an hour away without touching real player data",
+      "lua": "workspace:SetAttribute(\"PrismCloudQAOffset\",3600);return true",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Let Studio finish changing sessions",
+      "model": "Edit",
+      "lua": "task.wait(2);return true"
+    },
+    {
+      "name": "Start real cloud-backed Studio session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Full player lifecycle restores all progress and auto-claims a plot",
+      "lua": "local p=game.Players:GetPlayers()[1];if not p or not p:GetAttribute(\"ProfileReady\") then return false end;return p:GetAttribute(\"BuiltCount\")==3 and p:GetAttribute(\"Prestige\")==1 and p:GetAttribute(\"Theme\")==3 and p:GetAttribute(\"MasteryStars\")==5 and p:GetAttribute(\"RoundsPlayed\")==7 and p:GetAttribute(\"GuestsHosted\")==9 and p:GetAttribute(\"PlotId\")==1 and game.HttpService:JSONDecode(p:GetAttribute('MasteryXP')).slots==945 and game.HttpService:JSONDecode(p:GetAttribute('MasteryXP')).velvet==475 and #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==3",
+      "model": "Server",
+      "timeout": 30
+    },
+    {
+      "name": "Offline earnings are exactly 25 percent of income over recorded absence",
+      "lua": "local p=game.Players:GetPlayers()[1];local amount=p:GetAttribute(\"OfflineCash\");local seconds=p:GetAttribute(\"OfflineSeconds\");return seconds>=3600 and amount==math.floor(seconds*40*.25) and p:GetAttribute(\"Cash\")>=314+amount",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Welcome-back screen displays the actual credited amount",
+      "lua": "local p=game.Players.LocalPlayer;local g=p.PlayerGui:FindFirstChild(\"PrismHUD\");return g and g.Canvas.OfflineWelcome.Visible and g.Canvas.OfflineWelcome.Amount.Text==\"+\"..require(game.ReplicatedStorage.Prism.Config).Money(p:GetAttribute(\"OfflineCash\"))",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Dismiss welcome-back screen with actual UI",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.OfflineWelcome.Continue"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dismissing popup never grants a second offline payment",
+      "lua": "local p=game.Players.LocalPlayer;return not p.PlayerGui.PrismHUD.Canvas.OfflineWelcome.Visible and p:GetAttribute(\"Cash\")<314+p:GetAttribute(\"OfflineCash\")+4000",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Emit cloud rejoin evidence",
+      "lua": "local p=game.Players:GetPlayers()[1];print(\"[Prism Cloud Rejoin] \"..game:GetService(\"HttpService\"):JSONEncode({cash=p:GetAttribute(\"Cash\"),offline=p:GetAttribute(\"OfflineCash\"),seconds=p:GetAttribute(\"OfflineSeconds\"),income=p:GetAttribute(\"Income\"),mastery=p:GetAttribute(\"MasteryStars\"),builds=p:GetAttribute(\"BuiltCount\"),key=workspace:GetAttribute(\"PrismCloudQAKey\")..\"_\"..p.UserId}));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Capture restored profile values before changing sessions",
+      "tool": "get_console_output",
+      "arguments": {}
+    },
+    {
+      "name": "Flush and stop cloud test session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": false
+      }
+    },
+    {
+      "name": "Return normal Studio gameplay to session-only storage",
+      "lua": "workspace:SetAttribute(\"PrismCloudQA\",nil);workspace:SetAttribute(\"PrismCloudQAOffset\",nil);return true",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Let Studio finish changing sessions",
+      "model": "Edit",
+      "lua": "task.wait(2);return true"
+    },
+    {
+      "name": "Start cleanup session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Cleanup player ready",
+      "lua": "return #game.Players:GetPlayers()==1 and game.Players:GetPlayers()[1]:GetAttribute(\"ProfileReady\")==true",
+      "model": "Server",
+      "timeout": 20
+    },
+    {
+      "name": "Remove only the isolated test profile from Roblox cloud",
+      "lua": "local key=workspace:GetAttribute(\"PrismCloudQAKey\")..\"_\"..game.Players:GetPlayers()[1].UserId;game:GetService(\"DataStoreService\"):GetDataStore(\"PrismPalace_QA_v2\"):RemoveAsync(key);print(\"[Prism Cloud Rejoin] disposable record removed: \"..key);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Flush and stop cloud test session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": false
+      }
+    },
+    {
+      "name": "Clear all cloud QA attributes from the saved Edit world",
+      "lua": "workspace:SetAttribute(\"PrismCloudQAKey\",nil);return workspace:GetAttribute(\"PrismCloudQA\")==nil and workspace:GetAttribute(\"PrismCloudQAOffset\")==nil and workspace:GetAttribute(\"PrismCloudQAKey\")==nil",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Let Studio finish changing sessions",
+      "model": "Edit",
+      "lua": "task.wait(2);return true"
+    },
+    {
+      "name": "Leave a normal playable scene for the runner screenshot",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "PrismPalace",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Prism": {
+        "$path": "src/shared"
+      },
+      "$ignoreUnknownInstances": true
+    },
+    "ServerScriptService": {
+      "PrismServer": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "PrismClient": {
+          "$path": "src/client"
+        }
+      },
+      "$properties": {
+        "DevCameraOcclusionMode": "Zoom"
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "Gravity": 196.2
+      }
+    },
+    "Lighting": {
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": true
+      }
+    },
+    "SoundService": {
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "reviewed_utc": "2026-10-05",
+  "scope": "Qualitative research into established Roblox hits and official Roblox design guidance. These observations are design hypotheses, not causal retention measurements or a guaranteed chart ranking. The public charts page did not expose a reliable live ordered list to the text browser.",
+  "sources": [
+    {
+      "game": "Grow a Garden",
+      "url": "https://www.roblox.com/games/126884695634066/Grow-a-Garden",
+      "observed": "Its official description gives a simple buy, plant, wait and harvest loop, explicitly supports offline growth, and encourages showing a collection to friends.",
+      "applied": "Automatic 25% offline income, a clear next purchase, a visible resort that fills out as the player progresses."
+    },
+    {
+      "game": "Steal a Brainrot",
+      "url": "https://www.roblox.com/games/109983668079237/Steal-a-Brainrot",
+      "observed": "Its official description connects collecting income-producing characters to rebirth and multiplayer interaction.",
+      "applied": "Twenty collectible attractions, repeatable prestige with income bonuses and physical luxury changes, four neighboring palaces."
+    },
+    {
+      "game": "Dress To Impress",
+      "url": "https://www.roblox.com/games/15101393044/Dress-To-Impress",
+      "observed": "The official page emphasizes creating a look, showing it on a runway, collaboration, competition and voting.",
+      "applied": "Four saved house-color choices, visible prestige identity, miniature 3D collection previews, physical model detail, and permanent skill mastery."
+    },
+    {
+      "game": "Blox Fruits",
+      "url": "https://www.roblox.com/games/2753915549/Blox-Fruits",
+      "observed": "The official description offers a long mastery trajectory, multiple abilities to collect, and challenges spread through a world.",
+      "applied": "Five activity rule families across twenty attractions, sixty permanent mastery stars, and a ladder of one-time achievement goals."
+    },
+    {
+      "topic": "Onboarding",
+      "url": "https://create.roblox.com/docs/production/game-design/onboarding",
+      "observed": "Roblox advises teaching the essentials, showing value quickly and iterating based on observed onboarding and retention.",
+      "applied": "One claim action, an immediately visible cash goal, two guest welcomes for the first machine, then a contextual prompt to try a station."
+    },
+    {
+      "topic": "Core loops",
+      "url": "https://create.roblox.com/docs/production/game-design/core-loops",
+      "observed": "Repeated actions should connect player activity to rewards and further progression.",
+      "applied": "Host or play, earn, build, master, prestige. A compact HUD keeps the next useful action visible."
+    },
+    {
+      "topic": "Data store best practices",
+      "url": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices",
+      "observed": "Roblox recommends coherent per-player records, atomic updates, bounded retries, serialized writes, periodic saves and session-aware handling.",
+      "applied": "One migrated profile record, UpdateAsync leases, sequential writes, capped retry backoff, checkpoint/autosave/departure/shutdown saves, and atomic one-time offline credit."
+    },
+    {
+      "topic": "Native analytics",
+      "url": "https://create.roblox.com/docs/production/analytics/event-types",
+      "observed": "Roblox provides funnel and custom event dashboards for measuring onboarding and activity behavior.",
+      "applied": "Server-confirmed claim/host/first-build onboarding funnel, per-attraction unlock, activity score/duration and prestige events. Studio emits no production events; dashboard ingestion still requires live players."
+    }
+  ],
+  "design_boundaries": [
+    "Activities are free skill challenges with no wagers, losses, cash-out or Robux stake.",
+    "Permanent goals do not expire and missed days do not destroy progress.",
+    "Offline credit is automatic, with the exact awarded amount and elapsed absence shown on return.",
+    "The existing private experience remains private during this iteration."
+  ],
+  "release_measurement": [
+    "Measure claim-to-first-build and first-activity completion funnels.",
+    "Observe day-one/day-seven retention and session length after a real playtester cohort.",
+    "Review device performance and player feedback before treating this private release as a public launch candidate.",
+    "Chart success depends on audience response, discovery, ongoing content and operations; it cannot be verified by a local playtest."
+  ]
+}

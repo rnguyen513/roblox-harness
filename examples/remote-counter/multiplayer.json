@@ -1,0 +1,9 @@
+{
+  "name": "Two independent clients communicate with one server",
+  "steps": [
+    {
+      "name": "Two clients join and each sends a remote event",
+      "lua": "local result = game:GetService('StudioTestService'):ExecuteMultiplayerTestAsync(2, 'RemoteCounterMultiplayer'); assert(type(result) == 'table', 'Multiplayer test did not return a result'); print(game:GetService('HttpService'):JSONEncode(result)); return result.passed == true and result.players == 2 and result.countEach == require(game.ReplicatedStorage.Shared.Settings).Increment"
+    }
+  ]
+}

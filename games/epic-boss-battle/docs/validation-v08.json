@@ -1,0 +1,100 @@
+{
+  "version": "0.8.0-arsenal",
+  "suites": [
+    {
+      "suite": "arsenal-upgrade-tests",
+      "passed": true,
+      "checks": 41,
+      "evidence": "artifacts/epic-boss-battle-v08/arsenal-upgrade-tests-report.json"
+    },
+    {
+      "suite": "fire-support-tests",
+      "passed": true,
+      "checks": 40,
+      "evidence": "artifacts/epic-boss-battle-v08/fire-support-tests-report.json"
+    },
+    {
+      "suite": "profile-tests",
+      "passed": true,
+      "checks": 26,
+      "evidence": "artifacts/epic-boss-battle-v08/profile-tests-report.json"
+    },
+    {
+      "suite": "cloud-profile-tests",
+      "passed": true,
+      "checks": 17,
+      "evidence": "artifacts/epic-boss-battle-v08/cloud-profile-tests-report.json"
+    },
+    {
+      "suite": "spatial-audit",
+      "passed": true,
+      "checks": 30,
+      "evidence": "artifacts/epic-boss-battle-v08/spatial-audit-report.json"
+    },
+    {
+      "suite": "world-cycle-tests",
+      "passed": true,
+      "checks": 11,
+      "evidence": "artifacts/epic-boss-battle-v08/world-cycle-tests-report.json"
+    },
+    {
+      "suite": "fusion-tests",
+      "passed": true,
+      "checks": 24,
+      "evidence": "artifacts/epic-boss-battle-v08/fusion-tests-report.json"
+    },
+    {
+      "suite": "patrol-army-tests",
+      "passed": true,
+      "checks": 0,
+      "evidence": "artifacts/epic-boss-battle-v08/patrol-army-tests-report.json"
+    },
+    {
+      "suite": "lighting-ui-tests",
+      "passed": true,
+      "checks": 24,
+      "evidence": "artifacts/epic-boss-battle-v08/lighting-ui-tests-report.json"
+    },
+    {
+      "suite": "native-turret-upgrade",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v08/native-turret-upgrade.json"
+    },
+    {
+      "suite": "native-arsenal-pad",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v08/native-arsenal-pad.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v08/full-build-validation.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v08/studio-source-verification.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v08/publication.png"
+    }
+  ],
+  "visualReview": [
+    "Full arsenal floor and three weapon displays",
+    "Midnight arena, path and boss lighting",
+    "Illustrated support and dock buttons",
+    "Scrollable support upgrades at 876\u00d7486 viewport"
+  ],
+  "profileStore": "EpicBossBattle_FusionReset_20261008",
+  "progressReset": false,
+  "notes": [
+    "Four-client load evidence remains in v0.7; this revision was tested in a single Studio client.",
+    "Physical mobile performance has not been measured."
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.8.0-arsenal.tar.gz",
+    "nativePlaceSha256": "b7969d561aa62579d84cc06ee547f45089ab383ddc3f709a7bea4f2246e87f37"
+  }
+}

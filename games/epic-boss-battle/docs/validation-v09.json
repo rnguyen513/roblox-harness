@@ -1,0 +1,115 @@
+{
+  "version": "0.9.0-gatling",
+  "suites": [
+    {
+      "suite": "gatling-progression-tests",
+      "passed": true,
+      "checks": 63,
+      "evidence": "artifacts/epic-boss-battle-v09/gatling-progression-tests-report.json"
+    },
+    {
+      "suite": "conveyor-tests",
+      "passed": true,
+      "checks": 67,
+      "evidence": "artifacts/epic-boss-battle-v09/conveyor-tests-report.json"
+    },
+    {
+      "suite": "fire-support-tests",
+      "passed": true,
+      "checks": 40,
+      "evidence": "artifacts/epic-boss-battle-v09/fire-support-tests-report.json"
+    },
+    {
+      "suite": "profile-tests",
+      "passed": true,
+      "checks": 26,
+      "evidence": "artifacts/epic-boss-battle-v09/profile-tests-report.json"
+    },
+    {
+      "suite": "cloud-profile-tests",
+      "passed": true,
+      "checks": 18,
+      "evidence": "artifacts/epic-boss-battle-v09/cloud-profile-tests-report.json"
+    },
+    {
+      "suite": "spatial-audit",
+      "passed": true,
+      "checks": 34,
+      "evidence": "artifacts/epic-boss-battle-v09/spatial-audit-report.json"
+    },
+    {
+      "suite": "fusion-tests",
+      "passed": true,
+      "checks": 24,
+      "evidence": "artifacts/epic-boss-battle-v09/fusion-tests-report.json"
+    },
+    {
+      "suite": "lighting-ui-tests",
+      "passed": true,
+      "checks": 31,
+      "evidence": "artifacts/epic-boss-battle-v09/lighting-ui-tests-report.json"
+    },
+    {
+      "suite": "boss-vocal-tests",
+      "passed": true,
+      "checks": 29,
+      "evidence": "artifacts/epic-boss-battle-v09/boss-vocal-tests-report.json"
+    },
+    {
+      "suite": "core-visual",
+      "passed": true,
+      "checks": 0,
+      "evidence": "artifacts/epic-boss-battle-v09/core-visual-report.json"
+    },
+    {
+      "suite": "gatling-native-hold",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/gatling-native-hold.json"
+    },
+    {
+      "suite": "native-unit-training",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/native-unit-training.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/full-build-validation.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/studio-source-verification.json"
+    },
+    {
+      "suite": "compact-hud",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/compact-hud.json"
+    },
+    {
+      "suite": "final Play console",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/final-console.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v09/publication.png"
+    }
+  ],
+  "limitations": [
+    "This revision was exercised in single-client Studio; no new four-client session was run.",
+    "Physical mobile performance and audio mix on actual speakers remain unverified."
+  ],
+  "screenshots": [
+    "artifacts/epic-boss-battle-v09/fusion-conveyors.jpg",
+    "artifacts/epic-boss-battle-v09/night-cooldown-ui.jpg",
+    "artifacts/epic-boss-battle-v09/gatling-overheated.png",
+    "artifacts/epic-boss-battle-v09/unit-training.jpg",
+    "artifacts/epic-boss-battle-v09/compact-hud.jpg"
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.9.0-gatling.tar.gz",
+    "nativePlaceSha256": "15158ef3fbe67bea24ef10ffa7d9ffa66d2151f3cae7fcc220ffa610e0238435"
+  }
+}

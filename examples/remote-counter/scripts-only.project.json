@@ -1,0 +1,13 @@
+{
+  "name": "RemoteCounterScripts",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ReplicatedStorage": { "$ignoreUnknownInstances": true, "Shared": { "$path": "shared" } },
+    "ServerScriptService": { "$ignoreUnknownInstances": true, "CounterServer": { "$path": "server" } },
+    "StarterPlayer": {
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": { "$ignoreUnknownInstances": true, "CounterClient": { "$path": "client" } }
+    }
+  }
+}

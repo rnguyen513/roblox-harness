@@ -1,0 +1,123 @@
+{
+  "version": "0.4.0-foundry",
+  "date": "2026-10-08",
+  "suites": [
+    {
+      "suite": "Foundry foundation integration",
+      "result": "passed",
+      "checks": 15,
+      "evidence": "artifacts/epic-boss-battle-v1/foundation-v03/result.json"
+    },
+    {
+      "suite": "Two foundries cooperate against the same boss",
+      "result": "passed",
+      "checks": 1,
+      "evidence": "artifacts/epic-boss-battle-v1/multiplayer-v03-fresh/result.json"
+    },
+    {
+      "suite": "Full foundry, mixed army and combat rewards",
+      "result": "passed",
+      "checks": 16,
+      "evidence": "artifacts/epic-boss-battle-v1/visual-production-v04/result.json"
+    },
+    {
+      "suite": "Commander combat, hazard avoidance and respawn",
+      "result": "passed",
+      "checks": 10,
+      "evidence": "artifacts/epic-boss-battle-v1/commander-combat-v04/result.json"
+    },
+    {
+      "suite": "Four complete foundries and eighty replicated soldiers",
+      "result": "passed",
+      "checks": 1,
+      "evidence": "artifacts/epic-boss-battle-v1/four-foundries-v04/result.json"
+    },
+    {
+      "suite": "Phone simulator controls",
+      "result": "passed",
+      "checks": 30,
+      "evidence": "artifacts/epic-boss-battle-v1/phone-ui-v04-desktop/result.json"
+    },
+    {
+      "suite": "cloud-profile-roundtrip",
+      "evidence": "artifacts/epic-boss-battle-v1/cloud-profile-roundtrip.json",
+      "result": "passed"
+    },
+    {
+      "suite": "cloud-session-lifecycle",
+      "evidence": "artifacts/epic-boss-battle-v1/cloud-session-lifecycle.json",
+      "result": "passed"
+    },
+    {
+      "suite": "spatial-audit-v03",
+      "evidence": "artifacts/epic-boss-battle-v1/spatial-audit-v03.json",
+      "result": "passed"
+    },
+    {
+      "suite": "visual-motion-v04",
+      "evidence": "artifacts/epic-boss-battle-v1/visual-motion-v04.json",
+      "result": "passed"
+    },
+    {
+      "suite": "full-build-validation",
+      "evidence": "artifacts/epic-boss-battle-v1/full-build-validation.json",
+      "result": "passed"
+    },
+    {
+      "suite": "Earned progression, current economy",
+      "result": "passed",
+      "secondsToAllStations": 1182,
+      "bossesDefeated": 18,
+      "evidence": "artifacts/epic-boss-battle-v1/earned-progression-v04.json"
+    },
+    {
+      "suite": "Final four-client functional verification",
+      "result": "passed",
+      "factories": 4,
+      "machines": 36,
+      "soldiers": 80,
+      "evidence": "artifacts/epic-boss-battle-v1/four-foundries-v04-final-fresh/result.json",
+      "notes": "Passed after restarting the Wine/Studio harness; built-in MaterialManager profiling warning, no game assertion failures. Performance sample predates the battle-camera fixture adjustment."
+    },
+    {
+      "suite": "Four-client visible-battle verification",
+      "result": "passed",
+      "soldiers": 80,
+      "machines": 36,
+      "evidence": "artifacts/epic-boss-battle-v1/four-foundries-battle-view/metrics.json",
+      "notes": "All clients measured the central battle with briefing hidden. Foreground Studio client averaged 29.36 FPS; background clients were approximately 14 FPS. Not a physical-device performance claim."
+    },
+    {
+      "suite": "Tablet touch layout",
+      "result": "passed",
+      "viewport": "1023 x 768",
+      "evidence": "artifacts/epic-boss-battle-v1/tablet-ui-v04.json"
+    },
+    {
+      "suite": "Private publication",
+      "result": "passed",
+      "placeId": 82085297893780,
+      "universeId": 10769834171,
+      "evidence": "artifacts/published-v04.png"
+    },
+    {
+      "suite": "Published cloud source verification",
+      "result": "passed",
+      "sourceFiles": 31,
+      "meshParts": 57,
+      "evidence": "artifacts/epic-boss-battle-v1/cloud-publication-verification.json",
+      "notes": "Reopened from Roblox without Rojo; all script checksums and lengths match disk."
+    }
+  ],
+  "limitations": [
+    "Phone testing used the Studio touch-device simulator, not physical phone hardware.",
+    "Four-client performance was measured under Wine/Studio; physical device performance remains unverified.",
+    "Roblox experience capacity is still 12; the game allocates four foundries and rejects extra joins. Set Creator Hub capacity to four before wider testing."
+  ],
+  "inProgress": [],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.4.0-2026-10-08.tar.gz",
+    "nativePlaceSha256": "4f2a4c3d5a00e5c00e073ccdcb83bc830f6883b1bb357f9f70f7b07ccbd6610e",
+    "savedAtUtc": "2026-10-08T09:11:31Z"
+  }
+}

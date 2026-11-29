@@ -1,0 +1,147 @@
+{
+  "factory_ambience": {
+    "id": 9112838943,
+    "name": "Oil Refinery Ambience 1 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9112838943",
+    "use": "Spatial looping refinery hum at each foundry"
+  },
+  "built_in_effects": {
+    "source": "Roblox Studio bundled content/sounds",
+    "paths": [
+      "rbxasset://sounds/impact_explosion_03.mp3",
+      "rbxasset://sounds/action_get_up.mp3"
+    ],
+    "use": "Temporary combat and construction effects, mixed spatially"
+  },
+  "rifle": {
+    "id": 135695524548843,
+    "name": "Sci-fi laser shot 2",
+    "creator": "T94T",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/135695524548843",
+    "use": "Spatial rifle and railgun shot"
+  },
+  "warning": {
+    "id": 90279464325430,
+    "name": "alarm_beep_warning_01",
+    "creator": "pewziier",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/90279464325430",
+    "use": "Spatial warning chirp before a boss attack"
+  },
+  "verification": {
+    "date": "2026-10-08",
+    "environment": "Roblox Studio Client in Epic Boss Battle private experience",
+    "allCreatorStoreSoundsLoaded": true,
+    "durationsSeconds": {
+      "9112838943": 41.00995833333333,
+      "135695524548843": 1.593469387755102,
+      "90279464325430": 0.74,
+      "9116673678": 1.4629791666666667,
+      "9125818616": 0.668625,
+      "717392973": 4.376575963718821,
+      "98696574760386": 2.716734693877551,
+      "9125727985": 6.474666666666667
+    },
+    "revision": "0.7.0-fire-support"
+  },
+  "boss_metal": {
+    "id": 9116673678,
+    "name": "Metal Impact Heavy Clunking Hits Scraping 1 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9116673678",
+    "use": "Layered boss slam, windup and landing"
+  },
+  "boss_footstep": {
+    "id": 9125818616,
+    "name": "Robot Footsteps Walking Slowly Metal Surface (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9125818616",
+    "use": "Heavy boss patrol steps"
+  },
+  "missile_launch": {
+    "id": 717392973,
+    "name": "Missile Launch (Kibblesbob Launch)",
+    "creator": "frstee",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/717392973",
+    "use": "Boss, factory and personal rocket launches"
+  },
+  "ion_charge": {
+    "id": 98696574760386,
+    "name": "Sci-Fi_Charge1",
+    "creator": "MainStaffMan1",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/98696574760386",
+    "use": "Boss reactor windup and factory ion cannon"
+  },
+  "gunship_engine": {
+    "id": 9125727985,
+    "name": "Peacemaker Whine Bys Helicopter Constant Buzz 3 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9125727985",
+    "use": "Spatial aircraft engine layer on AC-130"
+  },
+  "boss_roar": {
+    "id": 9113980319,
+    "name": "Creature Mix Giant Crab Monster Roar Growl 1 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9113980319",
+    "use": "Deep landing, phase and defeat vocal"
+  },
+  "boss_growl": {
+    "id": 9125467848,
+    "name": "Creature Growls Lion Deep Guttural Rumbling 3 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9125467848",
+    "use": "Sparse patrol and attack growls"
+  },
+  "boss_snarl": {
+    "id": 9125475724,
+    "name": "Creature Vocal Spider Growl Belch Hiss Snarl 1 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9125475724",
+    "use": "Storm Sovereign rasp"
+  },
+  "boss_laugh": {
+    "id": 9116239118,
+    "name": "Laugh Evil Male Various Versions 1 (SFX)",
+    "creator": "ProSoundEffects",
+    "source": "Roblox Creator Store, free audio asset",
+    "url": "https://create.roblox.com/store/asset/9116239118",
+    "use": "Pitch-lowered Void Executor phase laugh"
+  },
+  "bossVocalVerification": {
+    "date": "2026-10-09",
+    "revision": "0.9.0-gatling",
+    "allLoaded": true,
+    "checks": 29,
+    "loaded": {
+      "growl": {
+        "id": "rbxassetid://9125467848",
+        "seconds": 1.6577291666666667
+      },
+      "snarl": {
+        "id": "rbxassetid://9125475724",
+        "seconds": 2.277125
+      },
+      "laugh": {
+        "id": "rbxassetid://9116239118",
+        "seconds": 3.7332708333333335
+      },
+      "roar": {
+        "id": "rbxassetid://9113980319",
+        "seconds": 3.124979166666667
+      }
+    },
+    "evidence": "artifacts/epic-boss-battle-v09/boss-vocal-tests-report.json"
+  }
+}

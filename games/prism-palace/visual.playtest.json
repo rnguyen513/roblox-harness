@@ -1,0 +1,193 @@
+{
+  "name": "Prism Palace v4 clear glazing, colorful resort and direct guidance",
+  "steps": [
+    {
+      "name": "Start settings and house style test",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Player and UI ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute(\"ProfileReady\")==true and p.PlayerGui:FindFirstChild(\"PrismHUD\")~=nil"
+    },
+    {
+      "name": "Claim fixture plot from its physical entrance",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Plot claimed",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1"
+    },
+    {
+      "name": "Restore completed palace only for style and prestige coverage",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "local mastery={};for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do mastery[item.id]=1 end;mastery.slots=3;return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{cash=500,count=20,prestige=0,theme=1,mastery=mastery,rounds=25})"
+    },
+    {
+      "name": "Clear windows are unobstructed by masonry, wall art or facade trim",
+      "lua": "local shell=workspace.PrismWorld.Plots.Plot1.Architecture;local n=0;for _,pane in ipairs(shell:GetChildren()) do if pane:GetAttribute('ClearAperture') then assert(pane.Transparency>=.8 and pane.Material==Enum.Material.Glass and pane.CanCollide);local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;local solids={};for _,p in ipairs(shell:GetDescendants()) do if p:IsA('BasePart') and not p:GetAttribute('ClearAperture') and p.Transparency<.5 then table.insert(solids,p) end end;params.FilterDescendantsInstances=solids;assert(not workspace:Raycast(pane.Position+pane.CFrame.LookVector*1,pane.CFrame.LookVector*-2,params),'Opaque masonry behind window');n+=1 end end;return n>=85",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "District has four-sided skyline and reflecting gardens",
+      "lua": "local world=workspace.PrismWorld;local n,l=0,0;for _,p in ipairs(world:GetChildren()) do if p.Name=='Skyline landmark' then n+=1 elseif p.Name=='Reflecting lagoon' then l+=1 end end;return n==16 and l==2",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "No overhead arrival directory or freestanding play placards",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;assert(not plot.Architecture:FindFirstChild('Arrival directory'));for _,m in ipairs(plot.Built:GetChildren()) do assert(not m:FindFirstChild('Activity marker'));assert(m.MasteryPlaque.Size.Y<.1 and m.MasteryPlaque.Sign.Face==Enum.NormalId.Top) end;return true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Marquee rotates and lights circulate smoothly",
+      "lua": "local b=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.BrandPill;local g=b.MarqueeStroke.OrbitGradient;local r=g.Rotation;local p=b.MarqueeLight1.Position;task.wait(.4);return math.abs(g.Rotation-r)>2 and b.MarqueeLight1.Position~=p",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click Navigation.Settings",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Settings"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click MenuShade.SettingsPanel.Motion",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Motion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reduced motion stops gradient and marquee movement",
+      "lua": "local b=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.BrandPill;local g=b.MarqueeStroke.OrbitGradient;local r=g.Rotation;local p=b.MarqueeLight1.Position;task.wait(.4);return g.Rotation==r and b.MarqueeLight1.Position==p",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.SettingsPanel.Motion",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Motion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click MenuShade.SettingsPanel.Close",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ground-floor guide starting location",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(12,4.5,22)));task.wait(.5);return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click Navigation.Catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Catalog"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Purchase",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Purchase"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Single direct upper-floor line replaces all intermediate steps",
+      "lua": "local f=workspace.PrismWayfinding;local b=game.Players.LocalPlayer.PlayerGui.PrismDirectGuide.DirectLine;local plot=workspace.PrismWorld.Plots.Plot1;local target=plot:GetAttribute('Origin')+require(game.ReplicatedStorage.Prism.Layout).Interaction(require(game.ReplicatedStorage.Prism.Config).ById.crown)+Vector3.new(0,1.5,0);assert(b.Size.Y.Offset==2 and b.Parent.DisplayOrder==4);assert((f.Destination.Position-target).Magnitude<.05);assert(not f:FindFirstChild('PathDot'));return f.GuideOrigin.Position.Y>3 and f.Destination.Position.Y>22",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Guide remains visible across floors with one straight screen segment",
+      "model": "Client",
+      "timeout": 0,
+      "lua": "local p=game.Players.LocalPlayer;local root=p.Character.HumanoidRootPart;local target=workspace.PrismWayfinding.Destination.Position;local cam=workspace.CurrentCamera;cam.CameraType=Enum.CameraType.Scriptable;cam.CFrame=CFrame.lookAt(root.Position+Vector3.new(0,6,14),target);task.wait(.2);local line=p.PlayerGui.PrismDirectGuide.DirectLine;local a=cam:WorldToViewportPoint(workspace.PrismWayfinding.GuideOrigin.Position);local b=cam:WorldToViewportPoint(target);local expected=math.deg(math.atan2(b.Y-a.Y,b.X-a.X));return line.Visible and math.abs(line.Rotation-expected)<.1 and line.Size.X.Offset>10"
+    },
+    {
+      "name": "Direct guide follows movement without floor snapping",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(52,13,0)));task.wait(.2);return (workspace.PrismWayfinding.GuideOrigin.Position-p.Character.HumanoidRootPart.Position-Vector3.new(0,.4,0)).Magnitude<.15",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click Navigation.Home",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Office destination has exactly one compact marker",
+      "lua": "local f=workspace.PrismWayfinding;return f.Destination.Marker.Size.X.Offset==32 and f.Destination.Marker:FindFirstChild('Name').Text=='\u25c6' and game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.Guidance.Destination.Text:find('OFFICE')~=nil",
+      "model": "Client",
+      "timeout": 8
+    }
+  ]
+}

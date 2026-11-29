@@ -1,0 +1,9 @@
+{
+  "name": "Four complete foundries and eighty replicated soldiers",
+  "steps": [
+    {
+      "name": "Four real clients assemble full armies and render the complete shared battle",
+      "lua": "local r=game:GetService('StudioTestService'):ExecuteMultiplayerTestAsync(4,'FoundryLoad');print(game.HttpService:JSONEncode(r));return type(r)=='table' and r.passed==true and r.units==80"
+    }
+  ]
+}

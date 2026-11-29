@@ -1,0 +1,5 @@
+[
+ {"id":"AssaultWalker","triangles":11000,"size":{"x":8,"y":12,"z":7},"prompt":"Detailed biped military combat mech, olive angular armor, broad armored shoulders, compact helmet with cyan optics, hydraulic legs and broad feet, twin arm-mounted autocannons, copper vents. Serious industrial sci-fi, full body, no pedestal."},
+ {"id":"StormSovereign","triangles":16000,"size":{"x":32,"y":58,"z":22},"prompt":"Towering alien war robot, full body with long armored legs, silver black angular armor, luminous cyan reactor and energy coils, four swept shoulder fins, clawed mechanical hands, narrow crowned helmet. Detailed serious industrial sci-fi boss, no pedestal."},
+ {"id":"VoidExecutor","triangles":16000,"size":{"x":35,"y":62,"z":24},"prompt":"Massive alien executioner robot, full body, black layered armor, purple glowing reactor, horned angular helmet, huge mechanical gauntlets, broad shoulders, heavy armored legs, ribbed spine and exposed hydraulics. Menacing detailed sci-fi boss, no pedestal."}
+]

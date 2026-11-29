@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"RepairDrone\":{\"parts\":[{\"path\":\"ReplicatedStorage.BattleAssets.RepairDrone.body.body_geom\",\"name\":\"body_geom\",\"position\":\"0.00579071044921875, -0.000934600830078125, 0.00350189208984375\",\"mesh\":\"rbxassetid://84237450478803\",\"size\":\"4.170653343200684, 3, 3.0254111289978027\"},{\"path\":\"ReplicatedStorage.BattleAssets.RepairDrone.left front propeller.left front propeller_geom\",\"name\":\"left front propeller_geom\",\"position\":\"-0.6985025405883789, 0.7303390502929688, -0.202239990234375\",\"mesh\":\"rbxassetid://76620698985180\",\"size\":\"0.5058953762054443, 0.4300210475921631, 0.46737736463546753\"},{\"path\":\"ReplicatedStorage.BattleAssets.RepairDrone.right front propeller.right front propeller_geom\",\"name\":\"right front propeller_geom\",\"position\":\"1.0706677436828613, 0.7166709899902344, -0.24379730224609375\",\"mesh\":\"rbxassetid://90674993291485\",\"size\":\"1.1993963718414307, 0.4462469220161438, 0.621375560760498\"},{\"path\":\"ReplicatedStorage.BattleAssets.RepairDrone.left rear propeller.left rear propeller_geom\",\"name\":\"left rear propeller_geom\",\"position\":\"-1.1382708549499512, 0.6811714172363281, -0.13592529296875\",\"mesh\":\"rbxassetid://115082100095155\",\"size\":\"0.4818010926246643, 0.3776971101760864, 0.4090445637702942\"},{\"path\":\"ReplicatedStorage.BattleAssets.RepairDrone.right rear propeller.right rear propeller_geom\",\"name\":\"right rear propeller_geom\",\"position\":\"0.8682904243469238, 0.7181072235107422, -0.13475799560546875\",\"mesh\":\"rbxassetid://80343766229297\",\"size\":\"0.8311235904693604, 0.45152321457862854, 0.40724173188209534\"}],\"size\":\"4.170653820037842, 2.9998533725738525, 3.025336742401123\"}}"
+    }
+  ],
+  "isError": false,
+  "resultType": "complete"
+}

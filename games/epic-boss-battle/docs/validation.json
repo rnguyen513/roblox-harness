@@ -1,0 +1,62 @@
+{
+  "version": "0.16.0-mobile",
+  "changes": [
+    "Safe-area mobile combat layout, touch-sized menus and five-column unit paging.",
+    "Owned-touch firing; unobstructed native jump, support and gatling controls.",
+    "Lazy visible-row command models, throttled decorative animations and smaller cosmetic pellet budget on touch devices."
+  ],
+  "suites": [
+    {
+      "suite": "phone-native-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/phone-native-tests.json"
+    },
+    {
+      "suite": "phone-combat-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/phone-combat-tests.json"
+    },
+    {
+      "suite": "notched-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/notched-tests.json"
+    },
+    {
+      "suite": "desktop-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/desktop-tests.json"
+    },
+    {
+      "suite": "tablet-native-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/tablet-native-tests.json"
+    },
+    {
+      "suite": "touch-hold-tests",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/touch-hold-tests.json"
+    },
+    {
+      "suite": "build-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/build-verification.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/studio-source-verification.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v016/publication.png"
+    }
+  ],
+  "baselineValidation": "artifacts/checkpoints/epic-boss-battle-v0.15.0-prestige-models.tar.gz",
+  "preservedProfileStore": "EpicBossBattle_FusionReset_20261008",
+  "performanceNote": "Device simulator validates UI and touch input, not physical mobile frame rate, thermal behavior or battery life. No physical-device benchmark claimed.",
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.16.0-mobile.tar.gz",
+    "nativePlaceSha256": "516bc6e983fb87fd3fdf8f5b995e373d0d0727914f3e751d21305d10ad08421c"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "name": "Prism Palace walking, physical prompts and accessible VIP terrace",
+  "steps": [
+    {
+      "name": "Start physical-interaction test",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Character and welcome UI ready",
+      "lua": "local p=game.Players.LocalPlayer;return p.Character and p.Character:FindFirstChild('HumanoidRootPart') and p.PlayerGui:FindFirstChild('PrismUI')~=nil",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Remember spawn location",
+      "lua": "local p=game.Players:GetPlayers()[1];p:SetAttribute('QAStartPosition',p.Character.HumanoidRootPart.Position);return true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Walk through the world with W",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "W"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyUp",
+            "key_code": "W"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Keyboard movement changes real server character position",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p.Character.HumanoidRootPart.Position-p:GetAttribute('QAStartPosition')).Magnitude>5",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Walk to vacant plot claim pad",
+      "tool": "character_navigation",
+      "arguments": {
+        "datamodel_type": "Client",
+        "x": -65,
+        "y": 3,
+        "z": -8,
+        "speed_multiplier": 1
+      }
+    },
+    {
+      "name": "Hold E to claim through the physical prompt",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 500
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Physical claim owns exactly one plot",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('PlotId')==1 and workspace.PrismWorld.Plots.Plot1:GetAttribute('OwnerId')==p.UserId",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Walk to concierge desk",
+      "tool": "character_navigation",
+      "arguments": {
+        "datamodel_type": "Client",
+        "x": -78,
+        "y": 3,
+        "z": -14,
+        "speed_multiplier": 1
+      }
+    },
+    {
+      "name": "Use physical concierge with E",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Concierge awards cash through server",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('GuestsHosted')==1 and p:GetAttribute('Cash')==81",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Hosting button predicts the next reward",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('HostReward')==22 and p.PlayerGui.PrismUI.Canvas.Management.Host.Text=='WELCOME GUEST  +$22'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Fund only the geometry tour",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke('fund',p,10000000)",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Build completed palace for navigation coverage",
+      "lua": "local r=game.ReplicatedStorage.Prism.Remotes.Action;for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do r:FireServer('buy',item.id);task.wait(.25) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Twenty upgrades physically exist",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('BuiltCount')==20 and #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Walk down the outer casino aisle",
+      "tool": "character_navigation",
+      "arguments": {
+        "datamodel_type": "Client",
+        "x": -100.5,
+        "y": 3,
+        "z": -96,
+        "speed_multiplier": 1
+      }
+    },
+    {
+      "name": "Disable jumping to test the stairs as a walking route",
+      "lua": "local h=game.Players.LocalPlayer.Character.Humanoid;h.JumpPower=0;h.JumpHeight=0;return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Walk up VIP staircase without jumping",
+      "tool": "character_navigation",
+      "arguments": {
+        "datamodel_type": "Client",
+        "x": -100.5,
+        "y": 9,
+        "z": -114,
+        "speed_multiplier": 1
+      }
+    },
+    {
+      "name": "Character reached elevated VIP terrace",
+      "lua": "local p=game.Players:GetPlayers()[1];local v=p.Character.HumanoidRootPart.Position;return v.Y>7 and v.Z< -111 and v.X< -98",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Restore jumping after tour",
+      "lua": "local h=game.Players.LocalPlayer.Character.Humanoid;h.JumpPower=50;h.JumpHeight=7.2;return true",
+      "model": "Client",
+      "timeout": 8
+    }
+  ]
+}

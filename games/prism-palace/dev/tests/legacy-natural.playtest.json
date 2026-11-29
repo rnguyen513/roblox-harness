@@ -1,0 +1,59 @@
+{
+  "name": "Prism Palace full progression with only legitimately earned cash",
+  "steps": [
+    {
+      "name": "Start fresh earned-progression session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Normal initial balance and welcome UI",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "local p=game.Players.LocalPlayer;return p and p:GetAttribute('Cash')==60 and p.PlayerGui:FindFirstChild('PrismUI')~=nil"
+    },
+    {
+      "name": "Claim through the actual welcome button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Welcome.Claim"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Plot ownership replicated",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "return (game.Players.LocalPlayer:GetAttribute('PlotId') or 0)>0"
+    },
+    {
+      "name": "Play normally with hosting, passive income and purchases; no funding fixture",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal action=game.ReplicatedStorage.Prism.Remotes.Action\nassert(p:GetAttribute(\"Cash\")==60 and p:GetAttribute(\"BuiltCount\")==0 and p:GetAttribute(\"PlotId\")>0,\"Expected a newly claimed plot with normal starting funds\")\n_G.PrismNatural={status=\"running\",stages={},started=os.clock()}\ntask.spawn(function()\n local report=_G.PrismNatural\n local ok,err=pcall(function()\n  local expectedRate=0\n  for i,item in ipairs(C.Items) do\n   local stageStart=os.clock()\n   while p:GetAttribute(\"Cash\")<item.cost do\n    assert(os.clock()-stageStart<120,\"Progress stalled before \"..item.name)\n    action:FireServer(\"host\")\n    task.wait(.8)\n   end\n   task.wait(.2)\n   local before=p:GetAttribute(\"Cash\")\n   action:FireServer(\"buy\",item.id)\n   local deadline=os.clock()+5\n   repeat task.wait(.1) until (p:GetAttribute(\"BuiltCount\")==i and p:GetAttribute(\"Income\")==expectedRate+item.income) or os.clock()>deadline\n   assert(p:GetAttribute(\"BuiltCount\")==i,\"Purchase failed for \"..item.name)\n   expectedRate+=item.income\n   assert(p:GetAttribute(\"Income\")==expectedRate,\"Income mismatch after \"..item.name)\n   local bonus=i%5==0 and math.floor(item.cost*.2) or 0\n   local after=p:GetAttribute(\"Cash\")\n   assert(after>=before-item.cost+bonus and after<=before-item.cost+bonus+expectedRate*3,\"Unexpected purchase or milestone cash for \"..item.name)\n   local plot=workspace.PrismWorld.Plots:FindFirstChild(\"Plot\"..p:GetAttribute(\"PlotId\"))\n   local model=plot.Built:FindFirstChild(item.id)\n   assert(model and model:FindFirstChildWhichIsA(\"BasePart\",true),\"Missing physical model for \"..item.name)\n   local row={index=i,name=item.name,elapsed=math.floor(os.clock()-report.started),cashBefore=before,cost=item.cost,milestone=bonus,cashAfter=after,income=expectedRate}\n   table.insert(report.stages,row)\n   print(\"[Prism Natural] \"..game:GetService(\"HttpService\"):JSONEncode(row))\n   task.wait(.2)\n  end\n  local before=p:GetAttribute(\"Cash\");task.wait(3.2)\n  assert(p:GetAttribute(\"Cash\")>=before+expectedRate*2,\"Completed palace stopped producing passive income\")\n  assert(p.PlayerGui.PrismUI.Canvas.TopBar.Rank.Text==\"FIVE-STAR PALACE\",\"Completion UI did not update\")\n  report.status=\"passed\";report.elapsed=math.floor(os.clock()-report.started);report.hosted=p:GetAttribute(\"GuestsHosted\");report.finalIncome=expectedRate\n end)\n if not ok then report.status=\"failed\";report.error=tostring(err);warn(\"[Prism Natural] \"..report.error) end\nend)\nreturn true\n"
+    },
+    {
+      "name": "All twenty upgrades earned at real game speed",
+      "model": "Client",
+      "timeout": 720,
+      "lua": "local r=_G.PrismNatural;return r and r.status~='running'"
+    },
+    {
+      "name": "Record earned progression and pace",
+      "model": "Client",
+      "lua": "local r=_G.PrismNatural;print('[Prism Natural Complete] '..game:GetService('HttpService'):JSONEncode(r));assert(r.status=='passed',r.error);return #r.stages==20"
+    },
+    {
+      "name": "Server confirms twenty physical upgrades and full income",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'));return p:GetAttribute('BuiltCount')==20 and p:GetAttribute('Income')==46264 and #plot.Built:GetChildren()==20 and p:GetAttribute('Prestige')==0"
+    }
+  ]
+}

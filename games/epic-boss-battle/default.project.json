@@ -1,0 +1,63 @@
+{
+  "name": "Epic Boss Battle",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "EpicBossBattle": {
+        "$path": "src/shared"
+      },
+      "$ignoreUnknownInstances": true
+    },
+    "ServerScriptService": {
+      "EpicBossBattleServer": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "EpicBossBattleClient": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "Gravity": 196.2
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 17.2,
+        "Brightness": 2.2,
+        "Technology": "ShadowMap",
+        "LightingStyle": "Soft",
+        "PrioritizeLightingQuality": true,
+        "ExposureCompensation": 0.2,
+        "EnvironmentDiffuseScale": 0.55,
+        "EnvironmentSpecularScale": 0.7
+      },
+      "$ignoreUnknownInstances": true
+    },
+    "SoundService": {
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    },
+    "TextChatService": {
+      "$className": "TextChatService",
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "CreateDefaultCommands": true,
+        "CreateDefaultTextChannels": true
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": {
+        "ScreenOrientation": "LandscapeSensor"
+      },
+      "$ignoreUnknownInstances": true
+    }
+  }
+}

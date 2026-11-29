@@ -1,0 +1,43 @@
+from pathlib import Path
+p=Path('games/prism-palace/src/client/init.client.luau');s=p.read_text()
+s=s.replace('local G=require(RS.Prism.Activities)','local G=require(RS.Prism.Activities)\nlocal Layout=require(RS.Prism.Layout)')
+s=s.replace('local function send(verb,arg)','local guidance=require(script.Guidance).Start(canvas,settings)\nlocal function send(verb,arg)')
+s=s.replace('"BUILD  [B]"','"DIRECTORY  [B]"').replace('"MY PALACE"','"MY OFFICE"').replace('function() send("home") end','function() guidance.Mark("office") end')
+s=s.replace('"Build beautiful attractions. Play for mastery.\\nYour palace keeps earning while you\'re away."','"Walk to a palace entrance to claim it.\\nYour office and vault are already waiting."')
+s=s.replace('"CLAIM A FREE PLOT  →"','"FIND A VACANT PALACE  →"').replace('function() send("claim") end','function() guidance.Mark("claim") end')
+s=s.replace('"20 attractions • every one has something to play"','"Find your next destination • install and play at its physical location"')
+s=s.replace('Vector3.new(-item.x,-1.1,-item.z)','Vector3.new(-item.x,-1.1-(item.y or 0),-item.z)')
+start=s.index('previewAction.Activated:Connect(function()');end=s.index('prestigeConfirm.Activated:Connect',start)
+s=s[:start]+'''previewAction.Activated:Connect(function()
+ if selected<=attr("BuiltCount",0)+1 then guidance.Mark(C.Items[selected].id);closeMenus() end
+end)
+local function openPrestige()
+ local prestige=attr("Prestige",0);local nextFinish=C.LuxuryNames[C.Luxury(prestige+1)]
+ prestigeTitle.Text="Enter the "..nextFinish.." era";renderPreview(C.Items[1],prestige+1,prestigeWorld,prestigeCamera)
+ prestigeBody.Text="YOUR NEXT COLLECTION\\n\\n"..nextFinish.." craftsmanship.\\n+"..((prestige+1)*25).."% permanent income.\\n\\nRequires all 20 attractions, 20 mastery stars and 25 completed challenges."
+ prestigeConfirm.Text="BEGIN ERA "..(prestige+2);openMenu(prestigePanel)
+end
+buy.Activated:Connect(function()
+ local count=attr("BuiltCount",0)
+ if count<#C.Items then guidance.Mark(C.Items[count+1].id) else guidance.Mark("office");notify("Visit your office desk to begin a new era.",true) end
+end)
+'''+s[end:]
+s=s.replace('host.Activated:Connect(function() if not settings.activityOpen then send("host") end end)','host.Activated:Connect(function() if not settings.activityOpen then guidance.Mark("host") end end)')
+s=s.replace('claim.Text=ready and "FIND A VACANT PALACE  →"','claim.Text=ready and "FIND A VACANT PALACE  →"')
+s=s.replace('local mastery=decoded("Mastery");local completed=decoded("Goals")','local mastery=decoded("Mastery");local masteryXP=decoded("MasteryXP");local completed=decoded("Goals")')
+s=s.replace('"Claim a free plot. Your first attraction costs $100."','"Walk to an entrance. An office and vault come with your palace."')
+s=s.replace('"Open Aurora Slots"','"Open Aurora Arcade"').replace('"Welcome guests with F, then build your first attraction."','"Visit guest services in the entrance pavilion. Then walk to the marked installation site."')
+s=s.replace('"Walk to a machine and press E. Play for cash and mastery stars."','"Walk to your attraction and press E. Earn mastery XP and a service reward."')
+s=s.replace('"VISIT & PLAY  →"','"MARK PLAY LOCATION  →"').replace('"BUILD  "..C.Money(si.cost)','"MARK INSTALLATION  →"')
+s=s.replace('"BUILD  "..C.Money(nextItem.cost)','"FIND INSTALLATION  →"').replace('"BUILD  "..C.Money(item.cost)','"FIND INSTALLATION  →"')
+s=s.replace('"PRESTIGE  →"','"VISIT YOUR OFFICE  →"')
+s=s.replace('"WELCOME  +"..C.Money(attr("HostReward",21)).."  [F]"','"FIND GUEST SERVICES"')
+s=s.replace('"Concierge  /  welcome guests for cash"','"Guest services  /  welcome guests every 8 seconds"')
+s=s.replace('if input.KeyCode==Enum.KeyCode.F then send("host") elseif','if input.KeyCode==Enum.KeyCode.F then send("host") elseif')
+s=s.replace('"HostReward","ProfileReady"','"HostReward","HostReadyAt","MasteryXP","ProfileReady"')
+s=s.replace('Vector3.new(item.x,7,item.z)','Vector3.new(item.x,7+(item.y or 0),item.z)')
+s=s.replace(' if kind=="host" then',' if kind=="office" then\n  if attr("BuiltCount",0)==#C.Items then openPrestige() else openMenu(goalsPanel);notify("Owner operations · "..attr("BuiltCount",0).." / 20 installed · "..attr("MasteryStars",0).." mastery stars",true) end\n elseif kind=="host" then')
+s=s.replace('elseif kind=="prestige" then previewKey="" end','elseif kind=="prestige" then previewKey="";guidance.Mark("host") end')
+s=s.replace('if kind=="build" then burst(id);previewKey="";','if kind=="build" then burst(id);guidance.Mark(id);previewKey="";')
+s=s.replace('print("[Prism Palace] compact HUD • collection previews • interactive skill tables • offline welcome")','print("[Prism Palace] physical directory • enclosed resort • animated guests • cumulative mastery")')
+p.write_text(s)

@@ -1,0 +1,75 @@
+{
+  "version": "0.6.0-fusion",
+  "suites": [
+    {
+      "suite": "Core economy, reset defaults, conservation and conveyor geometry",
+      "passed": true,
+      "checks": 24,
+      "evidence": "artifacts/epic-boss-battle-v06/fusion-tests-report.json"
+    },
+    {
+      "suite": "Profile leases, save/rejoin, no offline income",
+      "passed": true,
+      "checks": 26,
+      "evidence": "artifacts/epic-boss-battle-v06/profile-tests-report.json"
+    },
+    {
+      "suite": "Real cloud roundtrip for cores, hints, purchases and paid jobs",
+      "passed": true,
+      "checks": 14,
+      "evidence": "artifacts/epic-boss-battle-v06/cloud-profile-tests-report.json"
+    },
+    {
+      "suite": "Navigation to every pad, armory, arena and credit cache",
+      "passed": true,
+      "checks": 26,
+      "evidence": "artifacts/epic-boss-battle-v06/spatial-audit-report.json"
+    },
+    {
+      "suite": "Actual client first hint, server acknowledgement and repeat suppression",
+      "passed": true,
+      "checks": 3,
+      "evidence": "artifacts/epic-boss-battle-v06/one-time-hints.json"
+    },
+    {
+      "suite": "Offline source and mesh build verification",
+      "passed": true,
+      "checks": 32,
+      "evidence": "artifacts/epic-boss-battle-v06/full-build-validation.json"
+    },
+    {
+      "suite": "Four clients with 80 soldiers and 32 machines",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v06/four-client-effects.json"
+    },
+    {
+      "suite": "Final client console without game errors",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v06/console-final.json"
+    },
+    {
+      "suite": "Studio source matches disk before publication",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v06/studio-source-verification.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v06/publication.png"
+    }
+  ],
+  "historicalValidation": "docs/validation-v05.json",
+  "progressReset": {
+    "namespace": "EpicBossBattle_FusionReset_20261008",
+    "oldDataPreserved": true,
+    "applies": "New v0.6 servers"
+  },
+  "limitations": [
+    "Physical mobile performance unverified.",
+    "Roblox capacity remains 12; game supports four foundries."
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.6.0-fusion.tar.gz",
+    "nativePlaceSha256": "9549bbc7fca8a01cbca05023cc25c9b613f8bc0a588eb78fa355ad9a550221b2"
+  }
+}

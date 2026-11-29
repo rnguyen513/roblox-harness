@@ -1,0 +1,69 @@
+{
+  "name": "Prism Palace close-camera direct navigation",
+  "steps": [
+    {
+      "name": "Start settings and house style test",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Player and UI ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute(\"ProfileReady\")==true and p.PlayerGui:FindFirstChild(\"PrismHUD\")~=nil"
+    },
+    {
+      "name": "Claim fixture plot from its physical entrance",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Plot claimed",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1"
+    },
+    {
+      "name": "Stand in the atrium away from the owner desk",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(12,4.5,22)));task.wait(.5);return true"
+    },
+    {
+      "name": "Click Navigation.Home",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Office destination has exactly one compact marker",
+      "lua": "local f=workspace.PrismWayfinding;return f.Destination.Marker.Size.X.Offset==32 and f.Destination.Marker:FindFirstChild('Name').Text=='\u25c6' and game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.Guidance.Destination.Text:find('OFFICE')~=nil",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Direct guide remains visible with the avatar behind a close first-person-style camera",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;local root=p.Character.HumanoidRootPart;local cam=workspace.CurrentCamera;cam.CameraType=Enum.CameraType.Scriptable;cam.CFrame=CFrame.lookAt(root.Position+Vector3.new(0,1.5,0),workspace.PrismWayfinding.Destination.Position);task.wait(.3);local point=cam:WorldToViewportPoint(workspace.PrismWayfinding.GuideOrigin.Position);local line=p.PlayerGui.PrismDirectGuide.DirectLine;print('[Prism guide camera] '..game.HttpService:JSONEncode({originDepth=point.Z,originY=point.Y,visible=line.Visible,length=line.Size.X.Offset}));return line.Visible and line.Size.X.Offset>10"
+    },
+    {
+      "name": "A destination behind the camera produces a finite direct edge guide",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;local cam=workspace.CurrentCamera;local head=p.Character.HumanoidRootPart.Position+Vector3.new(0,1.5,0);local target=workspace.PrismWayfinding.Destination.Position;cam.CameraType=Enum.CameraType.Scriptable;cam.CFrame=CFrame.lookAt(head,head-(target-head).Unit*10);task.wait(.3);local line=p.PlayerGui.PrismDirectGuide.DirectLine;local v=cam.ViewportSize;return line.Visible and line.Size.X.Offset>10 and line.Size.X.Offset<math.max(v.X,v.Y)*2 and line.Rotation==line.Rotation"
+    },
+    {
+      "name": "A destination beside the camera never produces invalid projected coordinates",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;local cam=workspace.CurrentCamera;local head=p.Character.HumanoidRootPart.Position+Vector3.new(0,1.5,0);local target=workspace.PrismWayfinding.Destination.Position;cam.CameraType=Enum.CameraType.Scriptable;cam.CFrame=CFrame.lookAt(head,head+Vector3.new((target-head).Z,0,-(target-head).X));task.wait(.3);local line=p.PlayerGui.PrismDirectGuide.DirectLine;local v=cam.ViewportSize;return line.Visible and line.Size.X.Offset>10 and line.Size.X.Offset<math.max(v.X,v.Y)*2 and line.Rotation==line.Rotation"
+    }
+  ]
+}

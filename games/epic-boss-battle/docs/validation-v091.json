@@ -1,0 +1,31 @@
+{
+  "version": "0.9.1-arena-light",
+  "change": "Four dim downward floor lights make arena deck and rubble easier to read at night. Global ambience and tracking boss lights retained.",
+  "validation": "Nighttime before/after visual review; no Play console errors. Gameplay unchanged.",
+  "inheritedGameplayValidation": "docs/validation-v09.json",
+  "suites": [
+    {
+      "suite": "Studio sources match disk",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v091/studio-source-verification.json"
+    },
+    {
+      "suite": "Night arena visual review",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v091/after.jpg"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v091/publication.png"
+    }
+  ],
+  "screenshots": [
+    "artifacts/epic-boss-battle-v091/before.jpg",
+    "artifacts/epic-boss-battle-v091/after.jpg"
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.9.1-arena-light.tar.gz",
+    "nativePlaceSha256": "01d183ee44787b7245414a5b08861bdaefe9f171f5745a975969121024a1db2b"
+  }
+}

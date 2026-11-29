@@ -1,0 +1,149 @@
+{
+  "name": "Prism Palace v4 earned walking progression: all 20 attractions and first prestige",
+  "steps": [
+    {
+      "name": "Start honest progression session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Fresh profile without test funding",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "local p=game.Players.LocalPlayer;return p and p:GetAttribute('ProfileReady') and p:GetAttribute('Cash')==250 and p:GetAttribute('BuiltCount')==0 and p.Character and p.Character:FindFirstChild('HumanoidRootPart')~=nil"
+    },
+    {
+      "name": "Walk, earn, build and play from opening to prestige",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer\nlocal R=game.ReplicatedStorage.Prism.Remotes\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal G=require(game.ReplicatedStorage.Prism.Activities)\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal Http=game.HttpService\np:SetAttribute('QANatural','running')\ntask.spawn(function()\n local started=os.clock();local reports={};local state,result;local plot,origin\n local root=p.Character.HumanoidRootPart;local hum=p.Character:FindFirstChildOfClass('Humanoid')\n hum.JumpPower=0;hum.JumpHeight=0;hum.AutoJumpEnabled=false\n local con=R.Activity.OnClientEvent:Connect(function(event,data)\n  if event=='start' then state=data;state.index=1;result=nil\n  elseif event=='step' and state then state.index=data.index;state.startAt=data.startAt\n  elseif event=='result' then result=data\n  elseif event=='close' then state=nil end\n end)\n local function waitFor(fn,timeout,label)\n  local deadline=os.clock()+timeout\n  repeat if fn() then return end;task.wait(.02) until os.clock()>deadline\n  error('Timed out '..(label or '')..' activity '..tostring(state and state.id)..' / '..tostring(state and state.index))\n end\n local function move(point,label)\n  local deadline=os.clock()+math.max(9,(point-root.Position).Magnitude/hum.WalkSpeed*3)\n  repeat\n   hum:MoveTo(point+Vector3.new(0,2.9,0));task.wait(.1)\n   local v=root.Position-point\n   if Vector3.new(v.X,0,v.Z).Magnitude<2.5 and math.abs(v.Y)<5 then return end\n  until os.clock()>deadline\n  error('Blocked '..label..' from '..tostring(root.Position)..' toward '..tostring(point))\n end\n local function visit(dest,label)\n  for i,node in ipairs(L.Route(root.Position-origin,dest)) do move(origin+node,label..' node '..i) end\n  hum:MoveTo(root.Position);task.wait(.25)\n end\n local function solve(r)\n  if r.kind=='memory' then return r.sequence[r.step]\n  elseif r.kind=='recipe' then return r.recipe[r.step]\n  elseif r.kind=='rhythm' then return r.lane end\n  for i,choice in ipairs(r.options or {}) do\n   if r.kind=='twentyone' then local cards=table.clone(r.hand);table.insert(cards,choice);if G.Total21(cards)==21 then return i end\n   elseif r.kind=='patterns' and choice==G.Pattern(r.hand) then return i\n   elseif r.kind=='solitaire' and G.CanStack(choice,r.top) then return i\n   elseif r.kind=='dice' and choice.a+choice.b==r.target then return i\n   elseif r.kind=='service' and choice==math.ceil(r.party/2)*2 then return i\n   elseif r.kind=='circuit' then local ports={{'N','E'},{'E','S'},{'S','W'},{'W','N'}};if ports[choice][1]==r.ports[1] and ports[choice][2]==r.ports[2] then return i end\n   elseif r.kind=='blueprint' then local match=true;for row=0,2 do for col=1,3 do if choice[row*3+col]~=r.pattern[row*3+4-col] then match=false end end end;if match then return i end end\n  end\n  error('No visible solution for '..r.kind)\n end\n local function play(item)\n  visit(L.Interaction(item)-Vector3.new(0,1.6,0),item.id)\n  state=nil;result=nil\n  for attempt=1,4 do\n   R.Action:FireServer('play',item.id);task.wait(.6)\n   if state and state.id==item.id then break end\n  end\n  waitFor(function() return state and state.id==item.id end,8,'start '..item.id)\n  for i,r in ipairs(state.challenge.rounds) do\n   waitFor(function() return state and state.index==i end,6,'step')\n   waitFor(function() return workspace:GetServerTimeNow()>state.startAt+G.ReadyDelay(r)+.08 end,12,'ready')\n   if r.kind=='timing' then waitFor(function() return math.abs(G.Position(workspace:GetServerTimeNow()-state.startAt,r.period)-r.target)<.018 end,9,'timing')\n   elseif r.kind=='rhythm' then waitFor(function() return workspace:GetServerTimeNow()>=state.startAt+r.beat end,6,'beat') end\n   R.Action:FireServer('answer',{token=state.token,index=i,choice=r.kind~='timing' and solve(r) or nil,at=workspace:GetServerTimeNow()});task.wait(.27)\n  end\n  waitFor(function() return result end,8,'result')\n  assert(result.score>=95,'unexpected score '..result.score..' / '..item.id)\n  local scored=result.score;R.Action:FireServer('cancel');task.wait(1.3)\n  return scored\n end\n local ok,err=pcall(function()\n  -- Walk from the central arrival plaza along the public boulevard.\n  for _,point in ipairs({Vector3.new(12,1.1,19),Vector3.new(12,1.1,-43),Vector3.new(-110,1.1,-43),Vector3.new(-110,1.1,-48)}) do move(point,'arrival') end\n  R.Action:FireServer('claim');waitFor(function() return (p:GetAttribute('PlotId') or 0)>0 end,10,'claim')\n  plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'));origin=plot:GetAttribute('Origin');task.wait(1)\n  for _,item in ipairs(C.Items) do\n   if p:GetAttribute('Cash')<item.cost then\n    visit(Vector3.new(-17,1.2,43),'guest services')\n    while p:GetAttribute('Cash')<item.cost do\n     if workspace:GetServerTimeNow()>=(p:GetAttribute('HostReadyAt') or 0)+.1 then R.Action:FireServer('host') end\n     task.wait(.3)\n    end\n   end\n   visit(L.Interaction(item)-Vector3.new(0,1.6,0),'install '..item.id)\n   R.Action:FireServer('buy',item.id);waitFor(function() return p:GetAttribute('BuiltCount')==item.index end,10,'purchase '..item.id)\n   task.wait(.6);local score=play(item)\n   table.insert(reports,{id=item.id,elapsed=os.clock()-started,cash=p:GetAttribute('Cash'),income=p:GetAttribute('Income'),score=score,stars=p:GetAttribute('MasteryStars'),hosted=p:GetAttribute('GuestsHosted')})\n   p:SetAttribute('QANaturalCount',#reports);p:SetAttribute('QANaturalReport',Http:JSONEncode(reports))\n   print('[Prism natural milestone] '..Http:JSONEncode(reports[#reports]))\n  end\n  while p:GetAttribute('RoundsPlayed')<25 do play(C.Items[1]) end\n  assert(p:GetAttribute('MasteryStars')>=20,'mastery requirement')\n  visit(Vector3.new(-75,1.2,15),'office')\n  R.Action:FireServer('prestige');waitFor(function() return p:GetAttribute('Prestige')==1 end,10,'prestige')\n  assert(p:GetAttribute('BuiltCount')==0,'era should reset installations')\n  p:SetAttribute('QANaturalSeconds',os.clock()-started)\n end)\n con:Disconnect();p:SetAttribute('QANatural',ok and 'passed' or tostring(err));print('[Prism natural] '..(ok and 'passed '..(os.clock()-started)..' seconds' or tostring(err)))\nend)\nreturn true\n"
+    },
+    {
+      "name": "Naturally earned attraction 1",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=1"
+    },
+    {
+      "name": "Naturally earned attraction 2",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=2"
+    },
+    {
+      "name": "Naturally earned attraction 3",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=3"
+    },
+    {
+      "name": "Naturally earned attraction 4",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=4"
+    },
+    {
+      "name": "Naturally earned attraction 5",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=5"
+    },
+    {
+      "name": "Naturally earned attraction 6",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=6"
+    },
+    {
+      "name": "Naturally earned attraction 7",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=7"
+    },
+    {
+      "name": "Naturally earned attraction 8",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=8"
+    },
+    {
+      "name": "Naturally earned attraction 9",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=9"
+    },
+    {
+      "name": "Naturally earned attraction 10",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=10"
+    },
+    {
+      "name": "Naturally earned attraction 11",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=11"
+    },
+    {
+      "name": "Naturally earned attraction 12",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=12"
+    },
+    {
+      "name": "Naturally earned attraction 13",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=13"
+    },
+    {
+      "name": "Naturally earned attraction 14",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=14"
+    },
+    {
+      "name": "Naturally earned attraction 15",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=15"
+    },
+    {
+      "name": "Naturally earned attraction 16",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=16"
+    },
+    {
+      "name": "Naturally earned attraction 17",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=17"
+    },
+    {
+      "name": "Naturally earned attraction 18",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=18"
+    },
+    {
+      "name": "Naturally earned attraction 19",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=19"
+    },
+    {
+      "name": "Naturally earned attraction 20",
+      "model": "Client",
+      "timeout": 700,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QANatural');if state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QANaturalCount') or 0)>=20"
+    },
+    {
+      "name": "Earned first prestige without funding or teleporting",
+      "model": "Client",
+      "timeout": 240,
+      "lua": "local p=game.Players.LocalPlayer;local s=p:GetAttribute('QANatural');if s~='running' and s~='passed' then error(s) end;return s=='passed' and p:GetAttribute('Prestige')==1"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": "0.10.1-seismic",
+  "changes": [
+    "100 living units per player; paid assembly jobs pause at capacity",
+    "All deployed NPCs die on seismic slams and spawn landings regardless of HP",
+    "Other attacks deal twice prior NPC damage",
+    "180-stud nuclear fireball, 165-stud shockwave radius, larger mushroom cloud"
+  ],
+  "suites": [
+    {
+      "suite": "seismic-cap",
+      "passed": true,
+      "checks": 13,
+      "evidence": "artifacts/epic-boss-battle-v0101/seismic-cap-report.json"
+    },
+    {
+      "suite": "nuclear-scale",
+      "passed": true,
+      "checks": 10,
+      "evidence": "artifacts/epic-boss-battle-v0101/nuclear-scale-report.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0101/studio-source-verification.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0101/full-build-validation.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0101/publication.png"
+    }
+  ],
+  "inheritedValidation": "docs/validation-v010.json",
+  "screenshots": [
+    "artifacts/epic-boss-battle-v0101/nuclear-blast.png",
+    "artifacts/epic-boss-battle-v0101/nuclear-cloud.png"
+  ],
+  "limitations": [
+    "Single-client Studio tests; no new four-client or physical mobile performance test.",
+    "Earlier 90\u2013120-second pacing simulation is historical and does not model these guaranteed army wipes."
+  ],
+  "profileStore": "EpicBossBattle_FusionReset_20261008",
+  "progressReset": false,
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.10.1-seismic.tar.gz",
+    "nativePlaceSha256": "3103417219c3b3a5cffd100d120320cb142657a5e5fcd6db336952cec530a4af"
+  }
+}

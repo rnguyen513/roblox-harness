@@ -1,0 +1,41 @@
+{
+  "name": "Prism Palace",
+  "published_utc": "2026-10-07T21:08:30.708829+00:00",
+  "place_id": 79311361438051,
+  "universe_id": 10769443657,
+  "owner_username": "rnguyen513",
+  "owner_user_id": 8704762681,
+  "visibility": "Private",
+  "visibility_evidence": "artifacts/prism-v8/publish-final.png",
+  "play_url": "https://www.roblox.com/games/79311361438051/Prism-Palace",
+  "creator_hub_url": "https://create.roblox.com/dashboard/creations/experiences/10769443657/overview",
+  "devices": [
+    "Computer"
+  ],
+  "team_create": false,
+  "data_sharing": false,
+  "source_verification": "artifacts/prism-v8/reopened-source.json",
+  "local_place": {
+    "path": "games/prism-palace/PrismPalace.rbxl",
+    "bytes": 297567,
+    "sha256": "1adbb36ba84f543c9d37d588b6544662c1bfc5739f595753823110f4a563b4aa"
+  },
+  "launcher_tested": false,
+  "cloud_persistence_tested": false,
+  "notes": [
+    "Studio confirmed private publication to the existing experience.",
+    "External launcher was not exercised.",
+    "Schema4 cloud round-trip was not rerun; current persistence was tested through the production store abstraction.",
+    "Set place capacity to four before wider access."
+  ],
+  "version": "prism-5.3",
+  "studio_api_access": false,
+  "description_updated": true,
+  "published_source_verification": "artifacts/prism-v8/published-source.json",
+  "saved_world_verification": "artifacts/prism-v8/handoff.json",
+  "handoff": "artifacts/prism-v8/handoff.json",
+  "description_evidence": "artifacts/prism-v3/description-saved-final.png",
+  "studio_api_access_evidence": "artifacts/prism-v3/api-disabled-final.png",
+  "prior_cloud_persistence_evidence": "artifacts/prism-v3",
+  "persistence_schema": 4
+}

@@ -1,0 +1,144 @@
+{
+  "name": "Prism Palace v3 distance, malformed input, replay and timing validation",
+  "steps": [
+    {
+      "name": "Start physical action security tests",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile ready",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('ProfileReady')==true",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Claim near entrance",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned plot",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('PlotId')==1",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Seed four attractions for security coverage",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{cash=100000,count=4})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Observe client activity acknowledgements",
+      "lua": "game.ReplicatedStorage.Prism.Remotes.Activity.OnClientEvent:Connect(function(e,d) if e=='start' then _G.State=d;_G.State.index=1 elseif e=='step' then _G.State.index=d.index;_G.State.startAt=d.startAt end end);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Distant play, purchase and hosting requests",
+      "lua": "local R=game.ReplicatedStorage.Prism.Remotes.Action;for _,v in ipairs({{'play','slots'},{'buy','carpet'},{'host'},{'prestige'}}) do R:FireServer(v[1],v[2]);task.wait(.2) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Office distance prevents all remote floor actions",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('BuiltCount')==4 and p:GetAttribute('GuestsHosted')==0 and p:GetAttribute('ActivityId')==nil and p:GetAttribute('Prestige')==0",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Reach circuit station and start",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.Built.slots.Interaction.Position+Vector3.new(0,1.5,1)));task.wait(.7);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','slots');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Activity seated and ready",
+      "lua": "local p=game.Players.LocalPlayer;return _G.State and _G.State.id=='slots' and p.Character.Humanoid.SeatPart~=nil",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Send malformed, forged, nonfinite, out-of-order and oversized choices",
+      "lua": "local r=game.ReplicatedStorage.Prism.Remotes.Action;for _,a in ipairs({'bad',{token='forged',index=1,choice=1},{token=_G.State.token,index=99,choice=1},{token=_G.State.token,index=1,choice=0/0},{token=_G.State.token,index=1,choice=math.huge},{token=_G.State.token,index=1,choice=5},{token=_G.State.token,index=1,choice=1.5}}) do r:FireServer('answer',a);task.wait(.25) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Malformed answers do not advance or award mastery",
+      "lua": "local p=game.Players:GetPlayers()[1];local a=game.ServerScriptService.PrismServer.StudioQA:Invoke('activity',p);return a.index==1 and p:GetAttribute('RoundsPlayed')==0 and p:GetAttribute('MasteryStars')==0",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Submit one visible valid circuit answer",
+      "lua": "local r=_G.State.challenge.rounds[1];local pairs={{'N','E'},{'E','S'},{'S','W'},{'W','N'}};local answer;for i,n in ipairs(r.options) do if pairs[n][1]==r.ports[1] and pairs[n][2]==r.ports[2] then answer=i end end;_G.Answer={token=_G.State.token,index=1,choice=answer};game.ReplicatedStorage.Prism.Remotes.Action:FireServer('answer',_G.Answer);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "One valid answer advances exactly once",
+      "lua": "return _G.State.index==2",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Replay the accepted answer after throttle expires",
+      "lua": "task.wait(.4);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('answer',_G.Answer);task.wait(.4);return _G.State.index==2",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Cancel partial challenge",
+      "lua": "game.ReplicatedStorage.Prism.Remotes.Action:FireServer('cancel');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Cancellation releases seat without rewards",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and p:GetAttribute('RoundsPlayed')==0",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Reach timing station",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.Built.roulette.Interaction.Position+Vector3.new(0,1.5,1)));task.wait(.7);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','roulette');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Timing session acknowledged",
+      "lua": "return _G.State and _G.State.id=='roulette'",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Reject forged timing timestamps",
+      "lua": "task.wait(2);local r=game.ReplicatedStorage.Prism.Remotes.Action;for _,at in ipairs({0/0,math.huge,workspace:GetServerTimeNow()+50,workspace:GetServerTimeNow()-50}) do r:FireServer('answer',{token=_G.State.token,index=1,at=at});task.wait(.25) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Timing challenge is still on its first calibration",
+      "lua": "return _G.State.index==1",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave range then answer",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(-75,4.5,15)));task.wait(.6);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('answer',{token=_G.State.token,index=1,at=workspace:GetServerTimeNow()});return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Server ends activity when player leaves its physical location",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and p:GetAttribute('RoundsPlayed')==0 and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    }
+  ]
+}

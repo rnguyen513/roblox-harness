@@ -1,0 +1,44 @@
+{
+  "version": "prism-5.3",
+  "verified_utc": "2026-10-07T21:08:30.708829+00:00",
+  "status": "passed",
+  "suites": {
+    "tour": {
+      "status": "passed",
+      "steps": 30,
+      "report": "artifacts/prism-v8/tour/result.json",
+      "console": "artifacts/prism-v8/tour/console.json"
+    },
+    "edges": {
+      "status": "passed",
+      "steps": 21,
+      "report": "artifacts/prism-v8/edges/result.json",
+      "console": "artifacts/prism-v8/edges/console.json"
+    },
+    "multiplayer": {
+      "status": "passed",
+      "steps": 4,
+      "report": "artifacts/prism-v8/multiplayer/result.json",
+      "console": "artifacts/prism-v8/multiplayer/console.json"
+    }
+  },
+  "total_steps": 55,
+  "scope": [
+    "Five animated, noncolliding table dealers, separate from welcomed guest cap; grounded and facing players, removed with stations.",
+    "Server-owned claim tile visibility and lettering hide on claim and return on vacancy.",
+    "Four-stop, fully furnished local showroom: required cyan structures, optional purple decoration tiles, guest services and stations.",
+    "Native Next, Finish, Skip and Replay buttons; camera and prompts restored, preview does not mutate server money or ownership.",
+    "Reduced motion cuts between camera positions; respawn cleans up tour.",
+    "Tutorial-seen flag normalizes and persists through the production profile store.",
+    "Two real local clients retain separate plots, guest counts and playable ownership."
+  ],
+  "source_verification": "artifacts/prism-v8/reopened-source.json",
+  "published_source_verification": "artifacts/prism-v8/published-source.json",
+  "screenshots": "artifacts/prism-v8/gallery",
+  "console_review": "No game-script runtime errors in passing suites. The tour runner recorded three Studio CoreGUI mouse-path warnings; every target click and resulting state assertion passed.",
+  "limitations": [
+    "External Roblox launcher and live cloud save round-trip not exercised for this release.",
+    "Mobile and low-end performance not tested.",
+    "Prior full-density performance and spatial regression evidence remains under artifacts/prism-v7."
+  ]
+}

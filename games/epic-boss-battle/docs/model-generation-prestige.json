@@ -1,0 +1,296 @@
+[
+  {
+    "id": "PrestigeArcStrider",
+    "triangles": 8500,
+    "size": {
+      "x": 10,
+      "y": 8,
+      "z": 10
+    },
+    "prompt": "Polished sci-fi spider assault walker, four thick hydraulic legs with broad feet, beveled gunmetal beetle carapace, bronze armor, twin tall Tesla coil emitters, front energy cannon, amber optics. Detailed metal textures, inset seams, pistons and copper vents, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+    "job": {
+      "jobId": "282c918d-3d2c-4c3e-8d3b-c469423cd0c3",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "01277955-553c-426d-8972-58dc57a32a2e",
+          "generationName": "Polished sci-fi spider assault walker, four thick hydraulic legs with broad feet, beveled gunmetal beetle carapace, bronze armor, twin tall Tesla coil emitters, front energy cannon, amber optics. Detailed metal textures, inset seams, pistons and copper vents, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+          "publishedAssetId": "96133459033970",
+          "tag": "Assistant-44749480-0e28-4a98-8214-4a5546c20af4"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Polished sci-fi spider assault walker, four thick hydraulic legs with broad feet, beveled gunmetal beetle carapace, bronze armor, twin tall Tesla coil emitters, front energy cannon, amber optics. Detailed metal textures, inset seams, pistons and copper vents, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.\",\"tag\":\"Assistant-44749480-0e28-4a98-8214-4a5546c20af4\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "PrestigeSiegeRoller",
+    "triangles": 8000,
+    "size": {
+      "x": 9,
+      "y": 7,
+      "z": 11
+    },
+    "prompt": "Polished sci-fi siege robot: large spherical segmented steel hull inside a heavy armored tracked chassis, thick equatorial magnetic drive ring, two wide caterpillar tracks, paired forward impact lances, orange reactor port. Detailed beveled silver armor, inset seams, vents and subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+    "job": {
+      "jobId": "f8f0d7d0-60f5-4d06-8d47-6195b5d1ee8a",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "bad9fb97-b71f-4b0a-8928-efd0db1d4790",
+          "generationName": "Polished sci-fi siege robot: large spherical segmented steel hull inside a heavy armored tracked chassis, thick equatorial magnetic drive ring, two wide caterpillar tracks, paired forward impact lances, orange reactor port. Detailed beveled silver armor, inset seams, vents and subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+          "publishedAssetId": "108096057382549",
+          "tag": "Assistant-542dfb1f-470a-4bdf-8549-55f4bb22d88a"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Polished sci-fi siege robot: large spherical segmented steel hull inside a heavy armored tracked chassis, thick equatorial magnetic drive ring, two wide caterpillar tracks, paired forward impact lances, orange reactor port. Detailed beveled silver armor, inset seams, vents and subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.\",\"tag\":\"Assistant-542dfb1f-470a-4bdf-8549-55f4bb22d88a\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "PrestigeSunLance",
+    "triangles": 8500,
+    "size": {
+      "x": 15,
+      "y": 6,
+      "z": 12
+    },
+    "prompt": "Futuristic military aircraft with a long central forward railgun, six swept gold solar collector wings, compact gunmetal fuselage and four hover engines. Gold armored solar gunship, cyan exhaust, circular lens at cannon tip. Polished hard-surface textured metal, beveled edges, inset panel seams, detailed vents. Full symmetrical aircraft, Y up, facing negative Z, no base or scenery.",
+    "job": {
+      "jobId": "dda76e77-eb38-42a9-ace0-14a4bb6e50f1",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "previousSegmentationResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Auto-segmentation failed: could not derive part names for prompt \"Polished sci-fi solar artillery gunship, streamlined gunmetal hull, long forward gold railgun with circular lens, six swept gold solar collector wings, four armored hover engines, cyan exhaust. Detailed beveled metal panels, inset seams, photovoltaic textures, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.\". Retry, or pass segmentation=\"none\", or pass segmentation=\"explicit\" with partNames.",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "06343e1b-c429-4d04-8545-1e53872813a2",
+          "generationName": "Futuristic military aircraft with a long central forward railgun, six swept gold solar collector wings, compact gunmetal fuselage and four hover engines. Gold armored solar gunship, cyan exhaust, circular lens at cannon tip. Polished hard-surface textured metal, beveled edges, inset panel seams, detailed vents. Full symmetrical aircraft, Y up, facing negative Z, no base or scenery.",
+          "publishedAssetId": "75738747498564",
+          "tag": "Assistant-03603b0d-163c-4c06-8de3-a3075db0787c"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Futuristic military aircraft with a long central forward railgun, six swept gold solar collector wings, compact gunmetal fuselage and four hover engines. Gold armored solar gunship, cyan exhaust, circular lens at cannon tip. Polished hard-surface textured metal, beveled edges, inset panel seams, detailed vents. Full symmetrical aircraft, Y up, facing negative Z, no base or scenery.\",\"tag\":\"Assistant-03603b0d-163c-4c06-8de3-a3075db0787c\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "PrestigeTempestCarrier",
+    "triangles": 9500,
+    "size": {
+      "x": 8,
+      "y": 7,
+      "z": 15
+    },
+    "prompt": "Polished sci-fi missile crawler, three articulated armored hull sections on heavy caterpillar tracks, six angled rocket pods with recessed missile tubes, platinum armor and cyan optics, front command cockpit, cooling grilles. Detailed beveled armor, inset seams, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+    "job": {
+      "jobId": "2bb67fc4-a803-4c67-aba2-9e49e4ee4adc",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "1e27b3ea-2f13-4727-a32b-46620129f3bf",
+          "generationName": "Polished sci-fi missile crawler, three articulated armored hull sections on heavy caterpillar tracks, six angled rocket pods with recessed missile tubes, platinum armor and cyan optics, front command cockpit, cooling grilles. Detailed beveled armor, inset seams, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+          "publishedAssetId": "131169383735458",
+          "tag": "Assistant-26c49b8e-36cd-40ce-8782-0c115bf63911"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Polished sci-fi missile crawler, three articulated armored hull sections on heavy caterpillar tracks, six angled rocket pods with recessed missile tubes, platinum armor and cyan optics, front command cockpit, cooling grilles. Detailed beveled armor, inset seams, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.\",\"tag\":\"Assistant-26c49b8e-36cd-40ce-8782-0c115bf63911\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "PrestigeGravityWarden",
+    "triangles": 8500,
+    "size": {
+      "x": 11,
+      "y": 10,
+      "z": 11
+    },
+    "prompt": "Polished military sci-fi gravity drone, hovering black spherical reactor inside three interlocking armored metal containment hoops, four floating angular diamond-blue shield pylons, machined steel clamps, copper cabling, glowing cyan inlays. Detailed gunmetal hard-surface armor with beveled edges, inset seams and subtle wear. Strong circular silhouette, complete symmetrical vehicle, Y up, facing negative Z, no ground, pedestal, text or background.",
+    "job": {
+      "jobId": "6788bb4c-6cc3-4d41-aa15-1906e11bcd8d",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "caee7633-e2ea-4bd3-affb-6ac7ea215f82",
+          "generationName": "Polished military sci-fi gravity drone, hovering black spherical reactor inside three interlocking armored metal containment hoops, four floating angular diamond-blue shield pylons, machined steel clamps, copper cabling, glowing cyan inlays. Detailed gunmetal hard-surface armor with beveled edges, inset seams and subtle wear. Strong circular silhouette, complete symmetrical vehicle, Y up, facing negative Z, no ground, pedestal, text or background.",
+          "publishedAssetId": "101783058964558",
+          "tag": "Assistant-ddf3bbc4-25cf-4d75-b550-fa7a51f68bc3"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Polished military sci-fi gravity drone, hovering black spherical reactor inside three interlocking armored metal containment hoops, four floating angular diamond-blue shield pylons, machined steel clamps, copper cabling, glowing cyan inlays. Detailed gunmetal hard-surface armor with beveled edges, inset seams and subtle wear. Strong circular silhouette, complete symmetrical vehicle, Y up, facing negative Z, no ground, pedestal, text or background.\",\"tag\":\"Assistant-ddf3bbc4-25cf-4d75-b550-fa7a51f68bc3\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "PrestigeDreadnought",
+    "triangles": 11000,
+    "size": {
+      "x": 15,
+      "y": 13,
+      "z": 18
+    },
+    "prompt": "Detailed armored military robot walking on six thick mechanical legs. Wide fortress hull, obsidian beveled armor plates, violet reactor seams, command tower, two long parallel siege cannons, shoulder rocket pods, piston joints and broad claws. Polished textured science-fiction war machine, full body, Y up, facing negative Z, no base or environment.",
+    "job": {
+      "jobId": "f24e4bbd-d1dd-4f46-9c03-97bdceb9a7dc",
+      "status": "Running"
+    },
+    "studio": "46d85952-94d8-44fb-a76a-8218a0d2c651",
+    "previousResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Mesh generation failed with error: Character limit exceeded",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "previousSegmentationResult": {
+      "status": "Failed",
+      "jobResult": {
+        "content": [
+          {
+            "text": "Auto-segmentation failed: could not derive part names for prompt \"Polished massive sci-fi six-legged fortress walker, thick hydraulic legs and broad claws, layered obsidian citadel armor, violet reactor seams, central command tower, two long parallel siege cannons, shoulder rocket batteries, cooling banks. Detailed beveled metal textures, inset seams, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.\". Retry, or pass segmentation=\"none\", or pass segmentation=\"explicit\" with partNames.",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "b4d148ef-45d1-407c-8d0d-37a40d8c0e69",
+          "generationName": "Detailed armored military robot walking on six thick mechanical legs. Wide fortress hull, obsidian beveled armor plates, violet reactor seams, command tower, two long parallel siege cannons, shoulder rocket pods, piston joints and broad claws. Polished textured science-fiction war machine, full body, Y up, facing negative Z, no base or environment.",
+          "publishedAssetId": "136422494007173",
+          "tag": "Assistant-4b803fb7-16a3-4051-9180-00a8f44d0145"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Detailed armored military robot walking on six thick mechanical legs. Wide fortress hull, obsidian beveled armor plates, violet reactor seams, command tower, two long parallel siege cannons, shoulder rocket pods, piston joints and broad claws. Polished textured science-fiction war machine, full body, Y up, facing negative Z, no base or environment.\",\"tag\":\"Assistant-4b803fb7-16a3-4051-9180-00a8f44d0145\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "Remote counter client/server integration",
+  "steps": [
+    { "name": "Shared module and server script loaded", "lua": "return game.ReplicatedStorage.Shared:FindFirstChild('Settings') ~= nil and game.ServerScriptService:FindFirstChild('CounterServer') ~= nil" },
+    { "name": "Start play", "tool": "start_stop_play", "arguments": { "is_start": true } },
+    { "name": "Client UI ready", "model": "Client", "timeout": 20, "lua": "local p=game.Players.LocalPlayer; return p ~= nil and p.PlayerGui:FindFirstChild('CounterUI') ~= nil and p.PlayerGui.CounterUI.Add.Text == 'Count: 0'" },
+    { "name": "Click the game button", "tool": "user_mouse_input", "arguments": { "datamodel_type": "Client", "actions": [{ "action": "mouseButtonClick", "mouse_button": "left", "instance_path": "LocalPlayer.PlayerGui.CounterUI.Add" }] } },
+    { "name": "Server applied shared configuration", "model": "Server", "timeout": 10, "lua": "local p=game.Players:GetPlayers()[1]; return p ~= nil and p:GetAttribute('Count') == require(game.ReplicatedStorage.Shared.Settings).Increment" },
+    { "name": "Client observed replicated result", "model": "Client", "timeout": 10, "lua": "return game.Players.LocalPlayer.PlayerGui.CounterUI.Add.Text == 'Count: ' .. tostring(require(game.ReplicatedStorage.Shared.Settings).Increment)" }
+  ]
+}

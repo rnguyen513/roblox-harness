@@ -1,0 +1,192 @@
+{
+  "name": "All 20 activities in rotated four-floor palace",
+  "steps": [
+    {
+      "name": "Start four-floor regression",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position server-owned fixture at rotated claim pad",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach rotated plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(.8);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Restore complete furnished palace test fixture",
+      "lua": "local s,d={},{};local D=require(game.ReplicatedStorage.Prism.Development);for _,def in ipairs(D.Structures) do s[def.id]=true end;for _,def in ipairs(D.Decorations) do d[def.id]=true end;local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=1000000,count=20,prestige=3,structures=s,decorations=d});p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(workspace.PrismWorld.Plots.Plot1)*CFrame.new(0,4.5,40));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Install temporary server-authoritative positioning fixture",
+      "lua": "assert(game:GetService('RunService'):IsStudio());local f=Instance.new('RemoteFunction');f.Name='V3PositionFixture';f.Parent=game.ReplicatedStorage;f.OnServerInvoke=function(p,id) local plot=workspace.PrismWorld.Plots['Plot'..p:GetAttribute('PlotId')];local a=plot.Built[id].Interaction;local c=p.Character;c.Humanoid.Sit=false;c.Humanoid:Move(Vector3.zero);c:PivotTo(CFrame.new(a.Position+Vector3.new(0,2.5,0)));c.HumanoidRootPart.AssemblyLinearVelocity=Vector3.zero;c.HumanoidRootPart.AssemblyAngularVelocity=Vector3.zero;return true end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Play all twenty full challenges through real client/server remotes",
+      "lua": "local p=game.Players.LocalPlayer\nlocal R=game.ReplicatedStorage.Prism.Remotes\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal G=require(game.ReplicatedStorage.Prism.Activities)\nlocal Http=game:GetService('HttpService')\np:SetAttribute('QAActivities','running')\ntask.spawn(function()\n local state,result;local reports={};local phase='setup';local notices={}\n local noticesConnection=R.Notice.OnClientEvent:Connect(function(msg) table.insert(notices,tostring(msg)) end)\n local con=R.Activity.OnClientEvent:Connect(function(event,data)\n  if event=='start' then state=data;state.index=1;result=nil\n  elseif event=='step' and state then state.index=data.index;state.startAt=data.startAt\n  elseif event=='result' then result=data\n  elseif event=='close' then state=nil end\n end)\n local function waitFor(fn,timeout)\n  local deadline=os.clock()+timeout\n  repeat if fn() then return end;task.wait(.015) until os.clock()>deadline\n  error('Timed out '..phase..': '..tostring(state and state.id)..' / '..tostring(state and state.index)..' root='..tostring(p.Character.HumanoidRootPart.Position)..' messages='..Http:JSONEncode(notices))\n end\n local function solve(r)\n  if r.kind=='memory' then return r.sequence[r.step]\n  elseif r.kind=='recipe' then return r.recipe[r.step]\n  elseif r.kind=='rhythm' then return r.lane end\n  for i,choice in ipairs(r.options or {}) do\n   if r.kind=='twentyone' then local cards=table.clone(r.hand);table.insert(cards,choice);if G.Total21(cards)==21 then return i end\n   elseif r.kind=='patterns' and choice==G.Pattern(r.hand) then return i\n   elseif r.kind=='solitaire' and G.CanStack(choice,r.top) then return i\n   elseif r.kind=='dice' and choice.a+choice.b==r.target then return i\n   elseif r.kind=='service' and choice==math.ceil(r.party/2)*2 then return i\n   elseif r.kind=='circuit' then local ports={{'N','E'},{'E','S'},{'S','W'},{'W','N'}};if ports[choice][1]==r.ports[1] and ports[choice][2]==r.ports[2] then return i end\n   elseif r.kind=='blueprint' then local match=true;for row=0,2 do for col=1,3 do if choice[row*3+col]~=r.pattern[row*3+4-col] then match=false end end end;if match then return i end end\n  end\n  error('No visible solution for '..r.kind)\n end\n local ok,err=pcall(function()\n  for _,item in ipairs(C.Items) do\n   state=nil;result=nil;local started=os.clock();phase='start '..item.id;notices={}\n   local plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'))\n   local anchor=plot.Built[item.id].Interaction\n   game.ReplicatedStorage:WaitForChild('V3PositionFixture'):InvokeServer(item.id)\n   task.wait(.8)\n   for attempt=1,4 do R.Action:FireServer('play',item.id);task.wait(.6);if state and state.id==item.id then break end end\n   waitFor(function() return state and state.id==item.id end,8)\n   phase='play '..item.id\n   assert(p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible,'UI absent: '..item.id)\n   for i,r in ipairs(state.challenge.rounds) do\n    assert(r.answer==nil,'server leaked answer')\n    waitFor(function() return state.index==i end,6)\n    waitFor(function() return workspace:GetServerTimeNow()>state.startAt+G.ReadyDelay(r)+.08 end,12)\n    if r.kind=='timing' then waitFor(function() return math.abs(G.Position(workspace:GetServerTimeNow()-state.startAt,r.period)-r.target)<.014 end,9)\n    elseif r.kind=='rhythm' then waitFor(function() return workspace:GetServerTimeNow()>=state.startAt+r.beat end,6) end\n    R.Action:FireServer('answer',{token=state.token,index=i,choice=r.kind~='timing' and solve(r) or nil,at=workspace:GetServerTimeNow()})\n    task.wait(.27)\n   end\n   waitFor(function() return result~=nil end,6)\n   assert(result.score>=95,'perfect solver score '..item.id..' '..result.score)\n   assert(result.reward>0 and result.xp>=95 and result.best>=1,'reward/mastery missing')\n   assert(p.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage:FindFirstChild('Experience'),'XP display missing')\n   table.insert(reports,{id=item.id,mode=state.challenge.mode,rounds=#state.challenge.rounds,score=result.score,xp=result.xp,permanentStars=result.best,seconds=os.clock()-started,reward=result.reward})\n   R.Action:FireServer('cancel');task.wait(1.2)\n   assert(workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and workspace.CurrentCamera.CameraSubject==p.Character.Humanoid,'exploration camera was not restored after '..item.id)\n   p:SetAttribute('QAActivityCount',#reports)\n  end\n end)\n if not ok then warn('[Prism v3 activity failure] '..tostring(err)) end\n con:Disconnect();noticesConnection:Disconnect();print('[Prism v3 activities] '..Http:JSONEncode(reports));p:SetAttribute('QAActivityReport',Http:JSONEncode(reports));p:SetAttribute('QAActivities',ok and 'passed' or tostring(err))\nend)\nreturn true\n",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Activity 1 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=1",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 2 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=2",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 3 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=3",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 4 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=4",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 5 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=5",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 6 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=6",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 7 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=7",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 8 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=8",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 9 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=9",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 10 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=10",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 11 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=11",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 12 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=12",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 13 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=13",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 14 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=14",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 15 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=15",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 16 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=16",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 17 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=17",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 18 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=18",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 19 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=19",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "Activity 20 completed and credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>=20",
+      "model": "Server",
+      "timeout": 100
+    },
+    {
+      "name": "All games passed and XP saved on the server",
+      "lua": "local p=game.Players:GetPlayers()[1];local d=game.ServerScriptService.PrismServer.StudioQA:Invoke('snapshot',p);return p:GetAttribute('RoundsPlayed')==20 and p:GetAttribute('MasteryStars')>=20 and p:GetAttribute('MasteryStars')<60",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Allow final camera restoration without client RPC interference",
+      "lua": "task.wait(3);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Save final activity evidence",
+      "lua": "local p=game.Players.LocalPlayer;assert(p:GetAttribute('QAActivities')=='passed',tostring(p:GetAttribute('QAActivities')));print('[Prism v3 activity report] '..p:GetAttribute('QAActivityReport'));return true",
+      "model": "Client",
+      "timeout": 0
+    }
+  ]
+}

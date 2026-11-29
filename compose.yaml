@@ -1,0 +1,23 @@
+services:
+  studio:
+    build:
+      context: .
+    image: roblox-studio-dev:local
+    container_name: roblox-studio-dev
+    init: true
+    gpus: all
+    environment:
+      WINEDEBUG: "${ROBLOX_WINEDEBUG:--all}"
+      ROBLOX_MODE: "${ROBLOX_MODE:-rojo}"
+      ROBLOX_PROJECT_FILE: "${ROBLOX_PROJECT_FILE:-default.project.json}"
+      ROBLOX_PLACE_FILE: "${ROBLOX_PLACE_FILE:-}"
+    shm_size: 2gb
+    tmpfs:
+      - /tmp:mode=1777
+    ports:
+      - "127.0.0.1:${ROBLOX_DESKTOP_PORT:-6080}:6080"
+    volumes:
+      - .:/workspace
+      - ${ROBLOX_PROJECT_DIR:-.}:/project
+      - ./.container-state:/state
+    stop_grace_period: 30s

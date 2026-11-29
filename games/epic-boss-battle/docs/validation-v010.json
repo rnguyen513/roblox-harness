@@ -1,0 +1,114 @@
+{
+  "version": "0.10.0-battle-pace",
+  "changes": [
+    "90\u2013120-second target pacing with stronger level damage",
+    "Uncapped living armies",
+    "B-2 nuclear strike",
+    "AC-130 cannon, minigun and guided rockets",
+    "Cinematic orbit and friendly unit focus",
+    "Dedicated boss audio mix",
+    "Fires, flares and brighter floor fill",
+    "Bosses grow from 70% to full size by level ten"
+  ],
+  "suites": [
+    {
+      "suite": "air-armament-tests-report",
+      "passed": true,
+      "checks": 7,
+      "evidence": "artifacts/epic-boss-battle-v010/air-armament-tests-report.json"
+    },
+    {
+      "suite": "ambience-audio-tests-report",
+      "passed": true,
+      "checks": 23,
+      "evidence": "artifacts/epic-boss-battle-v010/ambience-audio-tests-report.json"
+    },
+    {
+      "suite": "battle-pace-tests-report",
+      "passed": true,
+      "checks": 52,
+      "evidence": "artifacts/epic-boss-battle-v010/battle-pace-tests-report.json"
+    },
+    {
+      "suite": "boss-size-tests-report",
+      "passed": true,
+      "checks": 20,
+      "evidence": "artifacts/epic-boss-battle-v010/boss-size-tests-report.json"
+    },
+    {
+      "suite": "boss-vocal-tests-report",
+      "passed": true,
+      "checks": 29,
+      "evidence": "artifacts/epic-boss-battle-v010/boss-vocal-tests-report.json"
+    },
+    {
+      "suite": "cinematic-native-report",
+      "passed": true,
+      "checks": 0,
+      "evidence": "artifacts/epic-boss-battle-v010/cinematic-native-report.json"
+    },
+    {
+      "suite": "cloud-profile-tests-report",
+      "passed": true,
+      "checks": 19,
+      "evidence": "artifacts/epic-boss-battle-v010/cloud-profile-tests-report.json"
+    },
+    {
+      "suite": "fire-support-tests-report",
+      "passed": true,
+      "checks": 42,
+      "evidence": "artifacts/epic-boss-battle-v010/fire-support-tests-report.json"
+    },
+    {
+      "suite": "gatling-progression-tests-report",
+      "passed": true,
+      "checks": 63,
+      "evidence": "artifacts/epic-boss-battle-v010/gatling-progression-tests-report.json"
+    },
+    {
+      "suite": "lighting-ui-tests-report",
+      "passed": true,
+      "checks": 33,
+      "evidence": "artifacts/epic-boss-battle-v010/lighting-ui-tests-report.json"
+    },
+    {
+      "suite": "uncapped-bomber-tests-report",
+      "passed": true,
+      "checks": 15,
+      "evidence": "artifacts/epic-boss-battle-v010/uncapped-bomber-tests-report.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v010/studio-source-verification.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v010/full-build-validation.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v010/publication.png"
+    }
+  ],
+  "limitations": [
+    "Pacing evidence is 192 seeded event simulations, not 192 human playtests. Skill, upgrades and unit survival affect real duration.",
+    "This revision used one live Studio client; no fresh four-client or physical-device performance run.",
+    "Boss sound loading, playback, attenuation and mute were verified programmatically; final perceived balance needs player listening.",
+    "Unlimited deployed units can increase client rendering load.",
+    "Roblox platform controls may remain visible during cinematic mode."
+  ],
+  "screenshots": [
+    "artifacts/epic-boss-battle-v010/cinematic-night-final.png",
+    "artifacts/epic-boss-battle-v010/b2-flyover.png",
+    "artifacts/epic-boss-battle-v010/nuclear-impact.png"
+  ],
+  "profileStore": "EpicBossBattle_FusionReset_20261008",
+  "progressReset": false,
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.10.0-battle-pace.tar.gz",
+    "nativePlaceSha256": "11847a0c53330e900a789cd465e99add65f56f13b0f5b6c6ee892afecc41c345"
+  }
+}

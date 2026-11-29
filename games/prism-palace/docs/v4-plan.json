@@ -1,0 +1,50 @@
+{
+  "objective": "Two-hour modernization pass referencing leading Roblox UI/style patterns.",
+  "started_utc": "2026-10-06T17:37:43.437052+00:00",
+  "baseline": "prism-3.1",
+  "requirements": [
+    "Research official game references and visually inspect reference UI",
+    "Modern collection catalog with visual tiles, search and contextual filtering",
+    "One contextual interaction panel with physical prompts and hold feedback",
+    "Refresh HUD, goals, activity presentation and reward feedback",
+    "Upgrade resort architecture, public space and machine finishing as a cohesive modern jewel-toned style",
+    "Preserve physical interactions, direct guide, transparent windows, progression, mastery and quarter-rate persistence",
+    "Playtest actual server/client interactions, screenshots, all activity families, walking, adaptive layout and full-density performance",
+    "Save and reopen authored place, verify sources, publish private update and leave Studio playable"
+  ],
+  "sources": [
+    {
+      "url": "https://www.biggames.io/post/pet-simulator-99-update-1",
+      "evidence": "Official screenshots inspected: visual collection tiles, clear selected tabs, progression map, contextual detail."
+    },
+    {
+      "url": "https://www.roblox.com/games/15101393044/Dress-To-Impress",
+      "evidence": "Official description emphasizes styling and showcasing a personal look; apply stronger house identity, not copied assets."
+    },
+    {
+      "url": "https://www.roblox.com/games/126884695634066/Grow-a-Garden",
+      "evidence": "Simple earning loop and offline growth; clarify next installation and ongoing earnings."
+    },
+    {
+      "url": "https://create.roblox.com/docs/production/game-design/ui-ux-design",
+      "evidence": "Contextual disclosure, recognizable icons, legible hierarchy and visible feedback."
+    },
+    {
+      "url": "https://create.roblox.com/docs/production/publishing/adaptive-design",
+      "evidence": "Screen-size and input-aware interfaces."
+    }
+  ],
+  "research_limit": "Charts text access is incomplete; these are established reference games, not a verified real-time ranking. Design observations are hypotheses, not proven retention improvements.",
+  "additional_source": {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance",
+    "applied": "Runtime PBR tint on generated lounge upholstery and prestige metal details."
+  },
+  "final_refinements": [
+    "Moved wall art to solid partitions and removed facade ribs crossing glass.",
+    "Aligned vault partition with a solid window pier.",
+    "Added structural pavilion roof bearers and headers after screenshot review.",
+    "Removed font-dependent symbols from round feedback labels."
+  ],
+  "status": "verified_private_playable_release",
+  "completed_utc": "2026-10-06T19:49:02.559778+00:00"
+}

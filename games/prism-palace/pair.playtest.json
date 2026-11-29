@@ -1,0 +1,111 @@
+{
+  "name": "Prism Palace 3.0: physical resort, mechanics, twenty full challenges and cumulative mastery",
+  "steps": [
+    {
+      "name": "Enclosed authored world and four plots saved in Edit",
+      "lua": "return workspace:GetAttribute('PrismVersion')=='prism-4.0' and #workspace.PrismWorld.Plots:GetChildren()==4 and workspace.PrismWorld.Plots.Plot1:FindFirstChild('GrandStair')~=nil",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Start fresh resort session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Fresh profile and welcome UI ready",
+      "lua": "local p=game.Players.LocalPlayer;return p and p:GetAttribute('ProfileReady') and p:GetAttribute('Cash')==250 and p.PlayerGui:FindFirstChild('PrismHUD')~=nil",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Card rules, generated puzzles, migration and progression pacing",
+      "lua": "local RS=game.ReplicatedStorage\nlocal G=require(RS.Prism.Activities)\nlocal C=require(RS.Prism.Config)\nlocal P=require(game.ServerScriptService.PrismServer.ProfileStore)\nlocal function cards(values,suits) local t={};for i,v in ipairs(values) do t[i]={rank=v,suit=suits and suits[i] or (i-1)%4+1} end;return t end\nassert(G.Total21(cards({14,14,9}))==21,'multiple aces')\nassert(G.Total21(cards({14,10,10}))==21,'hard ace')\nassert(G.Total21(cards({14,6}))==17,'soft ace')\nassert(G.CanStack({rank=14,suit=1},{rank=2,suit=2}),'ace below a red two')\nassert(not G.CanStack({rank=13,suit=2},{rank=14,suit=1}),'ace is the bottom of a tableau')\nassert(G.Total21(cards({13,14}))==21,'face card and ace')\nlocal cases={\n {{2,4,7,10,13},nil,'HIGH CARD'},{{7,7,2,10,13},nil,'ONE PAIR'},{{5,5,9,9,13},nil,'TWO PAIR'},\n {{6,6,6,3,12},nil,'THREE OF A KIND'},{{5,6,7,8,9},nil,'STRAIGHT'},{{14,2,3,4,5},nil,'STRAIGHT'},\n {{2,4,7,10,13},{2,2,2,2,2},'FLUSH'},{{4,4,4,11,11},{1,2,3,1,2},'FULL HOUSE'},\n {{8,8,8,8,3},nil,'FOUR OF A KIND'},{{8,9,10,11,12},{2,2,2,2,2},'STRAIGHT FLUSH'},\n}\nfor _,v in ipairs(cases) do assert(G.Pattern(cards(v[1],v[2]))==v[3],v[3]) end\nlocal generated=0\nfor seed=1,40 do\n for _,id in ipairs({'blackjack','poker','baccarat','craps','columns','slots','bar','crown','stage'}) do\n  local ch=G.Make(id,seed,seed%4);local public=G.Public(ch)\n  assert(#ch.rounds>=9)\n  for i,r in ipairs(ch.rounds) do\n   assert(public.rounds[i].answer==nil,'answer leaked to client')\n   if r.kind=='twentyone' then\n    local valid=0\n    for _,card in ipairs(r.options) do local hand=table.clone(r.hand);table.insert(hand,card);if G.Total21(hand)==21 then valid+=1 end end\n    assert(valid==1,'21 puzzle must have exactly one solution')\n   elseif r.kind=='solitaire' then\n    local valid=0;for _,card in ipairs(r.options) do if G.CanStack(card,r.top) then valid+=1 end end\n    assert(valid==1,'solitaire has exactly one legal move')\n   elseif r.kind=='patterns' then assert(r.options[r.answer]==G.Pattern(r.hand),'hand category mismatch')\n   elseif r.kind=='dice' then local valid=0;for _,pair in ipairs(r.options) do if pair.a+pair.b==r.target then valid+=1 end end;assert(valid==1,'dice puzzle ambiguity') end\n   generated+=1\n  end\n end\nend\nlocal old=P.Normalize({schema=2,cash=765432,count=9,prestige=2,mastery={slots=3,blackjack=2},goals={welcome=true},theme=4})\nassert(old.cash==765432 and old.count==9 and old.prestige==2 and old.theme==4,'migration lost progress')\nassert(old.mastery.slots==3 and old.masteryXP.slots>=800 and old.masteryXP.blackjack>=350,'legacy mastery lost')\nassert(old.goals.welcome,'legacy goal lost')\nlocal seconds=0\nfor i=2,#C.Items do assert(C.Items[i].cost>C.Items[i-1].cost);seconds+=C.Items[i].cost/C.Income(i-1,0) end\nassert(seconds>4000 and seconds<7000,'progression pacing out of target band')\nassert(C.OfflineMultiplier==.25)\nprint('[Prism v3 mechanics] '..game.HttpService:JSONEncode({generatedRounds=generated,cardCases=#cases,passivePurchaseSeconds=seconds,legacyMigration=true,publicAnswersHidden=true}))\nreturn true\n",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Remote claim from arrival cannot claim a distant palace",
+      "lua": "game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Distant claim did not assign ownership",
+      "lua": "task.wait(.3);return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==0",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Move to physical entrance for fixture setup",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Claim near entrance",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Office start and automatic entrance doors",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('PlotId')==1 and (p.Character.HumanoidRootPart.Position-(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(-71,4.5,11))).Magnitude<5",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Reject purchase from office despite sufficient funds",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('fund',p,100000);game.ServerScriptService.PrismServer.StudioQA:Invoke('buy',p,'slots');return p:GetAttribute('BuiltCount')==0",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Legacy visit remote cannot teleport to a machine",
+      "lua": "local p=game.Players.LocalPlayer;p:SetAttribute('QABefore',p.Character.HumanoidRootPart.Position);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('visitPlay','slots');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Player stayed in office and no game started",
+      "lua": "task.wait(.4);local p=game.Players.LocalPlayer;return (p.Character.HumanoidRootPart.Position-p:GetAttribute('QABefore')).Magnitude<2 and p:GetAttribute('ActivityId')==nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Install all attractions through Studio-only setup fixture",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{cash=100000,count=20,prestige=1})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "All twenty models replicated with their correct floor heights",
+      "lua": "local p=game.Players.LocalPlayer;local plot=workspace.PrismWorld.Plots.Plot1;if #plot.Built:GetChildren()~=20 then return false end;for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do local m=plot.Built[item.id];if not m or not m:FindFirstChild('Interaction') then return false end end;return plot.Built.diamond.Interaction.Position.Y>20",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Exercise final pair",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer\nlocal R=game.ReplicatedStorage.Prism.Remotes\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal G=require(game.ReplicatedStorage.Prism.Activities)\nlocal Http=game:GetService('HttpService')\np:SetAttribute('QAActivities','running')\ntask.spawn(function()\n local state,result;local reports={};local phase='setup';local notices={}\n local noticesConnection=R.Notice.OnClientEvent:Connect(function(msg) table.insert(notices,tostring(msg)) end)\n local con=R.Activity.OnClientEvent:Connect(function(event,data)\n  if event=='start' then state=data;state.index=1;result=nil\n  elseif event=='step' and state then state.index=data.index;state.startAt=data.startAt\n  elseif event=='result' then result=data\n  elseif event=='close' then state=nil end\n end)\n local function waitFor(fn,timeout)\n  local deadline=os.clock()+timeout\n  repeat if fn() then return end;task.wait(.015) until os.clock()>deadline\n  error('Timed out '..phase..': '..tostring(state and state.id)..' / '..tostring(state and state.index)..' root='..tostring(p.Character.HumanoidRootPart.Position)..' messages='..Http:JSONEncode(notices))\n end\n local function solve(r)\n  if r.kind=='memory' then return r.sequence[r.step]\n  elseif r.kind=='recipe' then return r.recipe[r.step]\n  elseif r.kind=='rhythm' then return r.lane end\n  for i,choice in ipairs(r.options or {}) do\n   if r.kind=='twentyone' then local cards=table.clone(r.hand);table.insert(cards,choice);if G.Total21(cards)==21 then return i end\n   elseif r.kind=='patterns' and choice==G.Pattern(r.hand) then return i\n   elseif r.kind=='solitaire' and G.CanStack(choice,r.top) then return i\n   elseif r.kind=='dice' and choice.a+choice.b==r.target then return i\n   elseif r.kind=='service' and choice==math.ceil(r.party/2)*2 then return i\n   elseif r.kind=='circuit' then local ports={{'N','E'},{'E','S'},{'S','W'},{'W','N'}};if ports[choice][1]==r.ports[1] and ports[choice][2]==r.ports[2] then return i end\n   elseif r.kind=='blueprint' then local match=true;for row=0,2 do for col=1,3 do if choice[row*3+col]~=r.pattern[row*3+4-col] then match=false end end end;if match then return i end end\n  end\n  error('No visible solution for '..r.kind)\n end\n local ok,err=pcall(function()\n  for _,item in ipairs({C.Items[19],C.Items[20]}) do\n   state=nil;result=nil;local started=os.clock();phase='start '..item.id;notices={}\n   local plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'))\n   local anchor=plot.Built[item.id].Interaction\n   p.Character.Humanoid:Move(Vector3.zero);p.Character:PivotTo(CFrame.new(anchor.Position+Vector3.new(0,2.5,0)));p.Character.HumanoidRootPart.AssemblyLinearVelocity=Vector3.zero;p.Character.HumanoidRootPart.AssemblyAngularVelocity=Vector3.zero\n   task.wait(.8)\n   for attempt=1,4 do R.Action:FireServer('play',item.id);task.wait(.6);if state and state.id==item.id then break end end\n   waitFor(function() return state and state.id==item.id end,8)\n   phase='play '..item.id\n   assert(p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible,'UI absent: '..item.id)\n   for i,r in ipairs(state.challenge.rounds) do\n    assert(r.answer==nil,'server leaked answer')\n    waitFor(function() return state.index==i end,6)\n    waitFor(function() return workspace:GetServerTimeNow()>state.startAt+G.ReadyDelay(r)+.08 end,12)\n    if r.kind=='timing' then waitFor(function() return math.abs(G.Position(workspace:GetServerTimeNow()-state.startAt,r.period)-r.target)<.014 end,9)\n    elseif r.kind=='rhythm' then waitFor(function() return workspace:GetServerTimeNow()>=state.startAt+r.beat end,6) end\n    R.Action:FireServer('answer',{token=state.token,index=i,choice=r.kind~='timing' and solve(r) or nil,at=workspace:GetServerTimeNow()})\n    task.wait(.27)\n   end\n   waitFor(function() return result~=nil end,6)\n   assert(result.score>=95,'perfect solver score '..item.id..' '..result.score)\n   assert(result.reward>0 and result.xp>=95 and result.best>=1,'reward/mastery missing')\n   assert(p.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage:FindFirstChild('Experience'),'XP display missing')\n   table.insert(reports,{id=item.id,mode=state.challenge.mode,rounds=#state.challenge.rounds,score=result.score,xp=result.xp,permanentStars=result.best,seconds=os.clock()-started,reward=result.reward})\n   R.Action:FireServer('cancel');task.wait(1.2)\n   assert(workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and workspace.CurrentCamera.CameraSubject==p.Character.Humanoid,'exploration camera was not restored after '..item.id)\n   p:SetAttribute('QAActivityCount',#reports)\n  end\n end)\n if not ok then warn('[Prism v3 activity failure] '..tostring(err)) end\n con:Disconnect();noticesConnection:Disconnect();print('[Prism v3 activities] '..Http:JSONEncode(reports));p:SetAttribute('QAActivityReport',Http:JSONEncode(reports));p:SetAttribute('QAActivities',ok and 'passed' or tostring(err))\nend)\nreturn true\n"
+    },
+    {
+      "name": "Pair credited",
+      "model": "Server",
+      "timeout": 100,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('RoundsPlayed')==2"
+    },
+    {
+      "name": "Camera settling",
+      "model": "Server",
+      "lua": "task.wait(3);return true"
+    },
+    {
+      "name": "Driver and camera succeeded",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;assert(p:GetAttribute('QAActivities')=='passed',tostring(p:GetAttribute('QAActivities')));return true"
+    }
+  ]
+}

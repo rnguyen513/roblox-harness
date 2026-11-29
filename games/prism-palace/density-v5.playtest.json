@@ -1,0 +1,62 @@
+{
+  "name": "Four completed four-floor palaces, 80 attractions and 256 furnishings",
+  "steps": [
+    {
+      "name": "Start four-palace density check",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute(\"ProfileReady\")==true"
+    },
+    {
+      "name": "Position server fixture for ownership",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true"
+    },
+    {
+      "name": "Claim own plot",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Claim acknowledged",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1"
+    },
+    {
+      "name": "Populate all four palaces with twenty attractions each",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local D=require(game.ReplicatedStorage.Prism.Development);local S=require(game.ReplicatedStorage.Prism.Construction);local A=require(game.ReplicatedStorage.Prism.Architecture);local C=require(game.ReplicatedStorage.Prism.Config);local s,d={},{};for _,v in ipairs(D.Structures) do s[v.id]=true end;for _,v in ipairs(D.Decorations) do d[v.id]=true end;game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=100,count=20,prestige=3,structures=s,decorations=d});for i=2,4 do local plot=workspace.PrismWorld.Plots['Plot'..i];plot:SetAttribute('OwnerId',-100-i);for _,item in ipairs(C.Items) do A.BuildItem(plot,item,i-1) end;for _,def in ipairs(D.Decorations) do S.Furnish(plot,def,i-1) end;S.Apply(plot,s,d,i-1,20) end;return true"
+    },
+    {
+      "name": "All eighty attractions replicated",
+      "model": "Client",
+      "timeout": 15,
+      "lua": "local total=0;for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do total+=#plot.Built:GetChildren() end;return total==80"
+    },
+    {
+      "name": "Sample actual client frame times at full density",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(workspace.PrismWorld.Plots.Plot1)*CFrame.new(12,4.5,22));task.wait(1);task.spawn(function()\n task.wait(3);local frames={};local parts=0;for _,v in ipairs(workspace.PrismWorld:GetDescendants()) do if v:IsA(\"BasePart\") then parts+=1 end end\n for i=1,240 do table.insert(frames,game:GetService(\"RunService\").RenderStepped:Wait()) end\n table.sort(frames);local result={frames=#frames,baseParts=parts,attractions=80,medianFPS=1/frames[120],p95FrameMs=frames[228]*1000,memoryMB=game:GetService(\"Stats\"):GetTotalMemoryUsageMb()}\n print(\"[Prism density] \"..game:GetService(\"HttpService\"):JSONEncode(result));game.Players.LocalPlayer:SetAttribute(\"QADensityPassed\",result.medianFPS>=20 and result.p95FrameMs<150)\nend);return true"
+    },
+    {
+      "name": "Four completed palaces remain interactive in this Studio environment",
+      "model": "Client",
+      "timeout": 45,
+      "lua": "return game.Players.LocalPlayer:GetAttribute(\"QADensityPassed\")==true"
+    },
+    {
+      "name": "UI stays clear of chat and inside the screen",
+      "model": "Client",
+      "timeout": 5,
+      "lua": "local c=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas;local chat=game.TextChatService.ChatInputBarConfiguration;return c.Wallet.AbsolutePosition.Y>=chat.AbsolutePosition.Y+chat.AbsoluteSize.Y+8 and c.Objective.AbsolutePosition.Y+c.Objective.AbsoluteSize.Y<c.Host.AbsolutePosition.Y and c.Navigation.AbsolutePosition.X+c.Navigation.AbsoluteSize.X<workspace.CurrentCamera.ViewportSize.X"
+    }
+  ]
+}

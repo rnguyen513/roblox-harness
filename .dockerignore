@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!container/
+!container/**
+!scripts/
+!scripts/install_studio.py
+!scripts/requirements.lock
+container/__pycache__/

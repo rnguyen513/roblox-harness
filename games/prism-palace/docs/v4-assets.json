@@ -1,0 +1,19 @@
+{
+  "method": "Original assets generated through Roblox Studio MCP, owned/published by the signed-in creator. Templates and authored placements are saved in PrismPalace.rbxl, ReplicatedStorage.PrismAssets.",
+  "assets": [
+    {
+      "name": "LoungeChair",
+      "published_asset_id": 130828939749880,
+      "generation_id": "15d60796-b021-42db-85c5-abd972ece77f",
+      "triangle_budget": 5500
+    },
+    {
+      "name": "Monstera",
+      "published_asset_id": 90327372749847,
+      "generation_id": "358e413e-05e5-46fd-988d-fe13d9d8df3e",
+      "triangle_budget": 4500
+    }
+  ],
+  "rojo_preservation": "Game project ReplicatedStorage ignores unknown instances so Studio-authored PrismAssets survives source sync.",
+  "fallback": "Source-only Rojo builds retain primitive furniture if templates are absent. The verified published place includes both templates."
+}

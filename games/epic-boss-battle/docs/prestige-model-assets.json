@@ -1,0 +1,258 @@
+{
+  "source": "Original models generated in Roblox Studio for Epic Boss Battle",
+  "version": "0.15.0-prestige-models",
+  "baseMeshParts": 57,
+  "baseTemplates": 13,
+  "templates": {
+    "PrestigeArcStrider": {
+      "assetId": "96133459033970",
+      "generationId": "01277955-553c-426d-8972-58dc57a32a2e",
+      "triangleBudget": 8500,
+      "prompt": "Polished sci-fi spider assault walker, four thick hydraulic legs with broad feet, beveled gunmetal beetle carapace, bronze armor, twin tall Tesla coil emitters, front energy cannon, amber optics. Detailed metal textures, inset seams, pistons and copper vents, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeArcStrider.legs.legs_geom",
+            "name": "legs_geom",
+            "position": "0.015689849853515625, -1.443603515625, 0.189208984375",
+            "mesh": "rbxassetid://84761392208103",
+            "size": "9.459733009338379, 5.116745948791504, 7.809037685394287"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeArcStrider.body.body_geom",
+            "name": "body_geom",
+            "position": "0.012691497802734375, 0.6019287109375, 1.580657958984375",
+            "mesh": "rbxassetid://132313905587390",
+            "size": "3.773599624633789, 3.97824764251709, 6.725068092346191"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeArcStrider.weapons.weapons_geom",
+            "name": "weapons_geom",
+            "position": "0.006500244140625, 0.58837890625, -0.612335205078125",
+            "mesh": "rbxassetid://104945942333957",
+            "size": "4.787192344665527, 6.81927490234375, 8.594344139099121"
+          }
+        ],
+        "size": "9.459609031677246, 7.999867916107178, 9.852279663085938"
+      }
+    },
+    "PrestigeSiegeRoller": {
+      "assetId": "108096057382549",
+      "generationId": "bad9fb97-b71f-4b0a-8928-efd0db1d4790",
+      "triangleBudget": 8000,
+      "prompt": "Polished sci-fi siege robot: large spherical segmented steel hull inside a heavy armored tracked chassis, thick equatorial magnetic drive ring, two wide caterpillar tracks, paired forward impact lances, orange reactor port. Detailed beveled silver armor, inset seams, vents and subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.torso.torso_geom",
+            "name": "torso_geom",
+            "position": "0.0205078125, -1.5401535034179688, -0.349365234375",
+            "mesh": "rbxassetid://73580078355979",
+            "size": "3.1818368434906006, 1.7958581447601318, 3.7038097381591797"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.head.head_geom",
+            "name": "head_geom",
+            "position": "0.01123046875, 1.2391281127929688, 0.13916015625",
+            "mesh": "rbxassetid://79855962225300",
+            "size": "3.864461898803711, 4.501185417175293, 6.566765308380127"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.left arm.left arm_geom",
+            "name": "left arm_geom",
+            "position": "-2.6182861328125, 0.8380661010742188, -0.916015625",
+            "mesh": "rbxassetid://127661474921197",
+            "size": "1.8978990316390991, 3.1214466094970703, 4.9727253913879395"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.right arm.right arm_geom",
+            "name": "right arm_geom",
+            "position": "2.6524658203125, 0.8379135131835938, -0.9228515625",
+            "mesh": "rbxassetid://80772457607499",
+            "size": "1.8640040159225464, 3.1109564304351807, 4.9299211502075195"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.left leg.left leg_geom",
+            "name": "left leg_geom",
+            "position": "-2.0870361328125, -2.2518844604492188, -0.4892578125",
+            "mesh": "rbxassetid://132107269132601",
+            "size": "2.5516350269317627, 2.513765335083008, 3.777744770050049"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSiegeRoller.right leg.right leg_geom",
+            "name": "right leg_geom",
+            "position": "2.11376953125, -2.2538223266601562, -0.489501953125",
+            "mesh": "rbxassetid://125374304343000",
+            "size": "2.5482282638549805, 2.5129075050354004, 3.775402545928955"
+          }
+        ],
+        "size": "7.151703834533691, 6.999997615814209, 6.824698448181152"
+      }
+    },
+    "PrestigeSunLance": {
+      "assetId": "75738747498564",
+      "generationId": "06343e1b-c429-4d04-8545-1e53872813a2",
+      "triangleBudget": 8500,
+      "prompt": "Futuristic military aircraft with a long central forward railgun, six swept gold solar collector wings, compact gunmetal fuselage and four hover engines. Gold armored solar gunship, cyan exhaust, circular lens at cannon tip. Polished hard-surface textured metal, beveled edges, inset panel seams, detailed vents. Full symmetrical aircraft, Y up, facing negative Z, no base or scenery.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSunLance.fuselage.fuselage_geom",
+            "name": "fuselage_geom",
+            "position": "0.0076904296875, -0.00516510009765625, 0.01708984375",
+            "mesh": "rbxassetid://78438388569427",
+            "size": "5.926811218261719, 6, 6.640363693237305"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSunLance.wings.wings_geom",
+            "name": "wings_geom",
+            "position": "0.013671875, -1.5646800994873047, 1.371826171875",
+            "mesh": "rbxassetid://101681637296303",
+            "size": "9.323938369750977, 0.8685176372528076, 3.808011531829834"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeSunLance.railgun.railgun_geom",
+            "name": "railgun_geom",
+            "position": "0.0113525390625, -1.8660106658935547, 1.49755859375",
+            "mesh": "rbxassetid://98962095973450",
+            "size": "5.912832736968994, 1.6528332233428955, 2.903660774230957"
+          }
+        ],
+        "size": "9.32394027709961, 5.999853134155273, 6.640362739562988"
+      }
+    },
+    "PrestigeTempestCarrier": {
+      "assetId": "131169383735458",
+      "generationId": "1e27b3ea-2f13-4727-a32b-46620129f3bf",
+      "triangleBudget": 9500,
+      "prompt": "Polished sci-fi missile crawler, three articulated armored hull sections on heavy caterpillar tracks, six angled rocket pods with recessed missile tubes, platinum armor and cyan optics, front command cockpit, cooling grilles. Detailed beveled armor, inset seams, subtle wear. Complete symmetrical military vehicle, Y up, facing negative Z, no base or scenery.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeTempestCarrier.tracks.tracks_geom",
+            "name": "tracks_geom",
+            "position": "0.0224609375, -1.9335403442382812, -0.01220703125",
+            "mesh": "rbxassetid://90540955438697",
+            "size": "7.599046230316162, 3.2280044555664062, 6.136507987976074"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeTempestCarrier.hull.hull_geom",
+            "name": "hull_geom",
+            "position": "0.0406494140625, 0.6324615478515625, 0.00732421875",
+            "mesh": "rbxassetid://113192679662251",
+            "size": "4.467102527618408, 5.6332688331604, 6.542479991912842"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeTempestCarrier.missile pods.missile pods_geom",
+            "name": "missile pods_geom",
+            "position": "0.0179443359375, 1.9120864868164062, 0.901611328125",
+            "mesh": "rbxassetid://132282027369152",
+            "size": "6.989731788635254, 3.0807547569274902, 4.312000751495361"
+          }
+        ],
+        "size": "7.599047660827637, 7.000006675720215, 6.542394161224365"
+      }
+    },
+    "PrestigeGravityWarden": {
+      "assetId": "101783058964558",
+      "generationId": "caee7633-e2ea-4bd3-affb-6ac7ea215f82",
+      "triangleBudget": 8500,
+      "prompt": "Polished military sci-fi gravity drone, hovering black spherical reactor inside three interlocking armored metal containment hoops, four floating angular diamond-blue shield pylons, machined steel clamps, copper cabling, glowing cyan inlays. Detailed gunmetal hard-surface armor with beveled edges, inset seams and subtle wear. Strong circular silhouette, complete symmetrical vehicle, Y up, facing negative Z, no ground, pedestal, text or background.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeGravityWarden.body.body_geom",
+            "name": "body_geom",
+            "position": "0.0313262939453125, -0.011079788208007812, 0.0180511474609375",
+            "mesh": "rbxassetid://116533057021326",
+            "size": "11, 6.873676300048828, 10.977027893066406"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeGravityWarden.left front propeller.left front propeller_geom",
+            "name": "left front propeller_geom",
+            "position": "-3.02886962890625, 0.49064064025878906, -3.0655250549316406",
+            "mesh": "rbxassetid://114140632644059",
+            "size": "1.6978344917297363, 0.5356411933898926, 1.738828420639038"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeGravityWarden.right front propeller.right front propeller_geom",
+            "name": "right front propeller_geom",
+            "position": "3.0678558349609375, 0.4902763366699219, -3.0694580078125",
+            "mesh": "rbxassetid://104629671206834",
+            "size": "1.684093713760376, 0.5356335639953613, 1.7506072521209717"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeGravityWarden.left rear propeller.left rear propeller_geom",
+            "name": "left rear propeller_geom",
+            "position": "-3.0205230712890625, 0.4906730651855469, 3.0847625732421875",
+            "mesh": "rbxassetid://80766930470075",
+            "size": "1.6925253868103027, 0.5303887724876404, 1.7453830242156982"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeGravityWarden.right rear propeller.right rear propeller_geom",
+            "name": "right rear propeller_geom",
+            "position": "3.0609970092773438, 0.4904899597167969, 3.0802993774414062",
+            "mesh": "rbxassetid://85097020294711",
+            "size": "1.6754851341247559, 0.537824273109436, 1.7456762790679932"
+          }
+        ],
+        "size": "10.999787330627441, 6.873342037200928, 10.977028846740723"
+      }
+    },
+    "PrestigeDreadnought": {
+      "assetId": "136422494007173",
+      "generationId": "b4d148ef-45d1-407c-8d0d-37a40d8c0e69",
+      "triangleBudget": 11000,
+      "prompt": "Detailed armored military robot walking on six thick mechanical legs. Wide fortress hull, obsidian beveled armor plates, violet reactor seams, command tower, two long parallel siege cannons, shoulder rocket pods, piston joints and broad claws. Polished textured science-fiction war machine, full body, Y up, facing negative Z, no base or environment.",
+      "geometry": {
+        "parts": [
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.torso.torso_geom",
+            "name": "torso_geom",
+            "position": "0.019775390625, -0.48543739318847656, -0.092529296875",
+            "mesh": "rbxassetid://136892328330516",
+            "size": "8.048795700073242, 5.21106481552124, 11.357744216918945"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.head.head_geom",
+            "name": "head_geom",
+            "position": "0.0189208984375, 3.418397903442383, -0.888671875",
+            "mesh": "rbxassetid://122768223959199",
+            "size": "9.254270553588867, 3.5859501361846924, 4.724027633666992"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.left arm.left arm_geom",
+            "name": "left arm_geom",
+            "position": "-5.3536376953125, -0.3596763610839844, 3.95751953125",
+            "mesh": "rbxassetid://83788333965097",
+            "size": "4.233336925506592, 9.735467910766602, 6.1603899002075195"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.right arm.right arm_geom",
+            "name": "right arm_geom",
+            "position": "4.717041015625, -0.36876678466796875, 3.947998046875",
+            "mesh": "rbxassetid://70685867373291",
+            "size": "5.578777313232422, 9.74429988861084, 6.131529808044434"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.left leg.left leg_geom",
+            "name": "left leg_geom",
+            "position": "-4.35205078125, -2.153512954711914, -4.20947265625",
+            "mesh": "rbxassetid://132666908995829",
+            "size": "6.260140419006348, 6.059807777404785, 5.559234619140625"
+          },
+          {
+            "path": "ReplicatedStorage.BattleAssets.PrestigeDreadnought.right leg.right leg_geom",
+            "name": "right leg_geom",
+            "position": "4.3963623046875, -2.1760082244873047, -4.210205078125",
+            "mesh": "rbxassetid://81109101790126",
+            "size": "6.242955207824707, 6.047879695892334, 5.553906440734863"
+          }
+        ],
+        "size": "14.999809265136719, 10.452192306518555, 14.026803970336914"
+      }
+    }
+  },
+  "totalMeshParts": 83,
+  "totalTemplates": 19
+}

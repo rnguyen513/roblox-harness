@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PrestigeArcStrider",
+    "triangles": 8500,
+    "size": {
+      "x": 10,
+      "y": 8,
+      "z": 10
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. A four-legged heavy spider assault walker. Low armored beetle-shaped hull with four thick articulated hydraulic legs, large planted angular foot pads, bronze shoulder plates, a narrow amber sensor eye. Two tall forked Tesla emitters mounted above the carapace with copper coils and insulated bases. Compact forward energy cannon. Sturdy and intimidating, not spindly."
+  },
+  {
+    "id": "PrestigeSiegeRoller",
+    "triangles": 8000,
+    "size": {
+      "x": 9,
+      "y": 7,
+      "z": 11
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. A heavy spherical siege robot inside an armored tracked chassis. Huge central segmented steel ball-shaped reactor hull, silver interlocking curved armor, thick equatorial magnetic drive ring. Two short wide stabilizing caterpillar tracks, paired forward impact lances, a front recessed orange reactor port. Industrial brutalist tank built around a large sphere, no human shape."
+  },
+  {
+    "id": "PrestigeSunLance",
+    "triangles": 8500,
+    "size": {
+      "x": 15,
+      "y": 6,
+      "z": 12
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. A sleek wide hovering solar artillery gunship. Streamlined elongated central gunmetal hull, long forward gold-and-steel railgun with circular focusing lens at its muzzle, six swept angular solar collector wing fins in three pairs, engraved dark gold photovoltaic panels, four armored underslung hover engines with cyan exhaust. Elegant threatening gold-trimmed energy weapon vehicle."
+  },
+  {
+    "id": "PrestigeTempestCarrier",
+    "triangles": 9500,
+    "size": {
+      "x": 8,
+      "y": 7,
+      "z": 15
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. An enormous low three-section armored missile crawler vehicle. Three connected articulated hull sections on heavy segmented caterpillar tracks, two boxy angled multiple-launch rocket pods per section, visible recessed missile tubes and metallic warhead tips, platinum silver armor plates, cyan guidance optics, side cooling grilles, front armored command cockpit. Sophisticated military mobile rocket artillery, strong rectangular silhouette."
+  },
+  {
+    "id": "PrestigeGravityWarden",
+    "triangles": 8500,
+    "size": {
+      "x": 11,
+      "y": 10,
+      "z": 11
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. A hovering alien-tech military gravity containment drone. Central glossy black spherical singularity reactor, three enormous interlocking armored metallic containment hoops around the sphere, four floating diamond-blue angular shield pylons around the outside, exposed mechanical clamps and cabling, luminous cyan ring inlays. Precise engineered hard-surface machine with striking circular silhouette, no humanoid, no base."
+  },
+  {
+    "id": "PrestigeDreadnought",
+    "triangles": 11000,
+    "size": {
+      "x": 15,
+      "y": 13,
+      "z": 18
+    },
+    "prompt": "Premium polished hard-surface military science-fiction game model. Cohesive gunmetal ceramic armor with beveled panel edges, inset seams, subtle wear, machined steel pistons, copper cooling vents, restrained luminous energy accents. Realistic mechanical construction, clear strong silhouette, richly textured surfaces. Entire complete vehicle visible, symmetrical, forward facing negative Z, upright Y up, no ground, no pedestal, no environment, no text or logos. An intimidating massive six-legged mobile fortress siege walker. Low wide armored citadel hull, six thick jointed piston-driven legs with broad claws, layered obsidian armor with purple reactor seams, heavily armored central command tower with recessed violet visor, two long thick parallel siege cannons projecting forward, shoulder rocket batteries, massive reinforced shoulders and cooling exhaust banks. Ultimate elite dark-matter military war machine, powerful and detailed, not a humanoid."
+  }
+]

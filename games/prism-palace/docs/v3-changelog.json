@@ -1,0 +1,9 @@
+{
+  "version": "prism-3.0",
+  "architecture": ["Stepped four-zone footprint", "Enclosed double-height atrium", "U-shaped mezzanine and 38-step staircase", "Starter office, library and interactive vault", "Automatic sliding entrance doors", "House-colored wainscot, coffered ceilings, art and warm illumination", "Bounded boulevard, gardens, seating and hotel skyline"],
+  "interaction": ["Entrance-only claiming", "Physical concierge earnings", "Only the next installation marker is active", "Physical purchase/play distance checks", "Real activity seats", "Directory previews and walking guidance", "Office-only prestige"],
+  "progression": {"start_cash":250,"first_installation":300,"host_interval_seconds":8,"mastery_xp_thresholds":[100,350,800],"prestige_requirements":{"attractions":20,"mastery_stars":20,"completed_challenges":25},"offline_income_multiplier":0.25,"profile_schema":3,"production_namespace_unchanged":"PrismPalace_v1"},
+  "activities": ["Circuits", "Memory", "Twenty-one card combinations", "Precision timing", "Guest seating", "Five-card patterns", "Visible dice sums", "Mocktail service", "Solitaire", "Mirror mosaics", "Piano rhythm"],
+  "presentation": ["Animated circuit/memory/instrument cabinet displays", "Articulated guest gait and head motion", "Seated guests with local seat reservations", "Crowd cleanup when the collection resets", "Spatial water and footsteps", "Vault bullion grows with collection", "Indoor crown ceremony display and roof crown", "Gilded, Platinum and Royal Prism finishes"],
+  "policy_boundary": "No playable gambling or wagers. Decorative references remain, while outcomes and rewards follow free skill tasks. Published policy sources are recorded separately."
+}

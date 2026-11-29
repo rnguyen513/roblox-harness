@@ -1,0 +1,75 @@
+{
+  "version": "0.5.0-warfront",
+  "suites": [
+    {
+      "suite": "Warfront economy, paid inputs, legacy migration, unlocks, arena, damage types and lethal attacks",
+      "passed": true,
+      "checks": 47,
+      "evidence": "artifacts/epic-boss-battle-v05/warfront-tests-report.json"
+    },
+    {
+      "suite": "Profile leases, failed requests, save/rejoin and no offline progress",
+      "passed": true,
+      "checks": 26,
+      "evidence": "artifacts/epic-boss-battle-v05/profile-tests-report.json"
+    },
+    {
+      "suite": "Full offline build source and mesh verification",
+      "passed": true,
+      "scriptSources": 32,
+      "meshParts": 57,
+      "evidence": "artifacts/epic-boss-battle-v05/full-build-validation.json"
+    },
+    {
+      "suite": "Four-client combat effects and complete foundries",
+      "passed": true,
+      "units": 80,
+      "machines": 36,
+      "evidence": "artifacts/epic-boss-battle-v05/four-client-effects.json"
+    },
+    {
+      "suite": "Native compact factory-menu interaction and simplified HUD",
+      "passed": true,
+      "viewport": [
+        876,
+        486
+      ],
+      "evidence": "artifacts/epic-boss-battle-v05/compact-ui-check.json"
+    },
+    {
+      "suite": "Navigation to pads, armory, arena and credit caches",
+      "passed": true,
+      "checks": 27,
+      "evidence": "artifacts/epic-boss-battle-v05/spatial-audit.json"
+    },
+    {
+      "suite": "Final single-client console",
+      "passed": true,
+      "notes": "Only the native MCP camera-reset informational message; no game errors.",
+      "evidence": "artifacts/epic-boss-battle-v05/console-final.json"
+    },
+    {
+      "suite": "Studio source verification before publication",
+      "passed": true,
+      "sourceFiles": 32,
+      "meshParts": 57,
+      "evidence": "artifacts/epic-boss-battle-v05/studio-source-verification.json"
+    },
+    {
+      "suite": "Private v0.5 publication",
+      "passed": true,
+      "placeId": 82085297893780,
+      "evidence": "artifacts/epic-boss-battle-v05/publication.png"
+    }
+  ],
+  "historicalValidation": "docs/validation-v04.json",
+  "limitations": [
+    "Physical mobile performance unverified.",
+    "Roblox server capacity remains 12, while gameplay supports four foundries."
+  ],
+  "inProgress": [],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.5.0-warfront.tar.gz",
+    "nativePlaceSha256": "92c1b78cce71ee0a3852bcd7783366eec1e7307d11b8e64c9ee03fb773f9d388"
+  }
+}

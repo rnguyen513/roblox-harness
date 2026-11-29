@@ -1,0 +1,11 @@
+{
+  "reviewed_utc": "2026-10-05",
+  "sources": [
+    "https://about.roblox.com/community-standards",
+    "https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy"
+  ],
+  "finding": "Roblox prohibits simulated and actual gambling. Its Community Standards permit unplayable gambling references and imagery, except where local law prohibits them. The Restricted Content Policy does not create an exception for playable gambling.",
+  "decision": "Do not implement real betting versions of casino games, even with fictional currency. Keep resort architecture and decorative casino references; implement distinct free skill, service, memory, rhythm and visible card/number puzzles. There are no wagers, dealer gambling opponents, random wins, odds-based payouts, paid currency or cash-out.",
+  "card_rules": "Solitaire's descending alternating-color rule, ace arithmetic and identification of visible five-card patterns are used as deterministic puzzles. They do not simulate a betting round.",
+  "boundary": "This design follows the published distinction; it is not Roblox moderation approval. Public release still requires an accurate content-maturity questionnaire and platform review."
+}

@@ -1,0 +1,76 @@
+{
+  "version": "0.15.0-prestige-models",
+  "changes": [
+    "Six original textured mesh templates replace primitive prestige units in combat, factory workpieces and UI previews.",
+    "Gentler armor tint preserves texture detail; existing energy effects, higher Marks and mutation visuals retained."
+  ],
+  "suites": [
+    {
+      "suite": "prestige-model-tests",
+      "passed": true,
+      "checks": 102,
+      "evidence": "artifacts/epic-boss-battle-v015/prestige-model-tests.json"
+    },
+    {
+      "suite": "prestige-foundry-tests",
+      "passed": true,
+      "checks": 28,
+      "evidence": "artifacts/epic-boss-battle-v015/prestige-foundry-tests.json"
+    },
+    {
+      "suite": "prestige-visual-tests",
+      "passed": true,
+      "checks": 62,
+      "evidence": "artifacts/epic-boss-battle-v015/prestige-visual-tests.json"
+    },
+    {
+      "suite": "deployment-path-tests",
+      "passed": true,
+      "checks": 4,
+      "evidence": "artifacts/epic-boss-battle-v015/deployment-path-tests.json"
+    },
+    {
+      "suite": "energy-runtime-tests",
+      "passed": true,
+      "checks": 4,
+      "evidence": "artifacts/epic-boss-battle-v015/energy-runtime-tests.json"
+    },
+    {
+      "suite": "asset-loading",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/asset-loading.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/full-build-validation.json"
+    },
+    {
+      "suite": "source-scope",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/source-scope.json"
+    },
+    {
+      "suite": "console",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/console.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/studio-source-verification.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v015/publication.png"
+    }
+  ],
+  "baselineValidation": "artifacts/checkpoints/epic-boss-battle-v0.14.1-arena-landing.tar.gz",
+  "preservedProfileStore": "EpicBossBattle_FusionReset_20261008",
+  "performanceNote": "Fifty new prestige models rendered at 23.1 average FPS in containerized Studio; this is not a production-device benchmark.",
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.15.0-prestige-models.tar.gz",
+    "nativePlaceSha256": "c35f988f20e544417a56089bee87b44fddb7546226cc345625a2756e6295fed8"
+  }
+}

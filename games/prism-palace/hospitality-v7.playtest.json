@@ -1,0 +1,239 @@
+{
+  "name": "Welcomed guests, cap, persistence and prestige offline rates",
+  "steps": [
+    {
+      "name": "Start four-floor regression",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position server-owned fixture at rotated claim pad",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach rotated plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(.8);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Prepare only built foundation with no hosted guests",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,count=0,hosted=0,structures={foundation=true}});local plot=workspace.PrismWorld.Plots.Plot1;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(plot)*CFrame.new(-17,4.5,43));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "No unwelcomed visitors spawned",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==0",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Welcome first guest",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Exactly one visitor appears",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==1",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Cooldown prevents a duplicate welcome",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Still one guest during cooldown",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==1",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Welcome second guest after cooldown",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 8200
+          },
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Exactly two visitors appear",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==2",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Restore eleven previously welcomed visitors",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,hosted=11,structures={foundation=true}});return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Saved welcomes restore eleven guests",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==11",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Welcome twelfth guest",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 8200
+          },
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Twelve guest limit reached",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==12",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Welcoming at cap still rewards the player",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 8200
+          },
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Guest cap remains twelve",
+      "lua": "local count=0;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('PlotId')==1 and not m:GetAttribute('Staff') then count+=1 end end;return count==12",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Cap welcome counted by authoritative server",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('GuestsHosted')==13",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Open attractions for guest circulation",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,count=3,hosted=13,structures={foundation=true,walls=true}});return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Visitors retain animated walking gait",
+      "lua": "local seen={};local deadline=os.clock()+22;repeat for _,g in ipairs(workspace.PrismGuests:GetChildren()) do if not g:GetAttribute('Staff') then local phase=g:GetAttribute('GaitPhase');if seen[g] and phase~=seen[g] and g:GetAttribute('State')=='Walking' then return true end;seen[g]=phase end end;task.wait(.15) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Exact new offline income and saved guest counts",
+      "lua": "local P=require(game.ServerScriptService.PrismServer.ProfileStore)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal H=game.HttpService\nlocal count=0\nfor _,prestige in ipairs({0,1,2,3,9,99,100}) do\n local saved;local now=100000\n local store={};function store:UpdateAsync(_,fn) local v=fn(saved and H:JSONDecode(H:JSONEncode(saved)));if v then saved=v end;return v end\n local a=P.new(store,'A',function() return now end,function() end);local d=a:Load('test');d.count=1;d.prestige=prestige;d.cash=100;d.hosted=11\n assert(a:Save('test',d,true));now+=3600\n local b=P.new(store,'B',function() return now end,function() end);local back,why,receipt=b:Load('test')\n local expected=math.floor(C.Income(1,prestige)*(prestige+1)*36)\n assert(not why and receipt.amount==expected,'Offline rate '..prestige..' got '..receipt.amount..' expected '..expected)\n assert(back.cash==100+expected and back.hosted==11);assert(math.abs(receipt.rate-C.Income(1,prestige)*(prestige+1)/100)<1e-6)\n local repeated=b:Load('test');assert(repeated.cash==back.cash,'Duplicate offline credit')\n count+=1\nend\nprint('[Prism offline] '..count..' prestige levels verified; 1% base + 1 percentage point per prestige; saved welcomes restored.')\nreturn true\n",
+      "model": "Server",
+      "timeout": 0
+    }
+  ]
+}

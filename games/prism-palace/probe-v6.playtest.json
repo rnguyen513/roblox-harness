@@ -1,0 +1,44 @@
+{
+  "name": "Four completed four-floor palaces, 80 attractions and 256 furnishings",
+  "steps": [
+    {
+      "name": "Start four-palace density check",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute(\"ProfileReady\")==true"
+    },
+    {
+      "name": "Position server fixture for ownership",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true"
+    },
+    {
+      "name": "Claim own plot",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Claim acknowledged",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1"
+    },
+    {
+      "name": "Populate all four palaces with twenty attractions each",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local D=require(game.ReplicatedStorage.Prism.Development);local S=require(game.ReplicatedStorage.Prism.Construction);local A=require(game.ReplicatedStorage.Prism.Architecture);local C=require(game.ReplicatedStorage.Prism.Config);local s,d={},{};for _,v in ipairs(D.Structures) do s[v.id]=true end;for _,v in ipairs(D.Decorations) do d[v.id]=true end;game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=100,count=20,prestige=3,structures=s,decorations=d});for i=2,4 do local plot=workspace.PrismWorld.Plots['Plot'..i];plot:SetAttribute('OwnerId',-100-i);for _,item in ipairs(C.Items) do A.BuildItem(plot,item,i-1) end;for _,def in ipairs(D.Decorations) do S.Furnish(plot,def,i-1) end;S.Apply(plot,s,d,i-1,20) end;return true"
+    },
+    {
+      "name": "Collect all visible intersections",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal op=OverlapParams.new();op.FilterType=Enum.RaycastFilterType.Include;op.FilterDescendantsInstances={plot.Architecture,plot.GrandStair};op.RespectCanCollide=true\nlocal hits={};local seen={}\nfor _,group in ipairs({plot.Built,plot.Decorations}) do\n for _,model in ipairs(group:GetChildren()) do\n  for _,part in ipairs(model:GetDescendants()) do\n   if part:IsA('BasePart') and part.Transparency<.9 then\n    local size=part.Size-Vector3.new(.15,.15,.15)\n    if math.min(size.X,size.Y,size.Z)>.05 then\n     for _,hit in ipairs(workspace:GetPartBoundsInBox(part.CFrame,size,op)) do\n      if hit.Transparency<.9 and (hit.Name:lower():find('wall') or hit.Name:lower():find('window') or hit.Name:lower():find('balustrade') or hit.Name:find('stair') or hit.Name:find('Stair')) then\n       local key=model.Name..' / '..part.Name..' / '..hit.Name\n       if not seen[key] then seen[key]=true;table.insert(hits,{model=model.Name,part=part.Name,obstacle=hit.Name,position=tostring(L.Local(plot,part.Position))}) end\n      end\n     end\n    end\n   end\n  end\n end\nend\nprint('[Visual intersections] '..game.HttpService:JSONEncode(hits));return true\n",
+      "model": "Server"
+    }
+  ]
+}

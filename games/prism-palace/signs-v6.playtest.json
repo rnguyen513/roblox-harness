@@ -1,0 +1,336 @@
+{
+  "name": "Prism 5.1 nonblocking physical construction markers",
+  "steps": [
+    {
+      "name": "Start construction gameplay",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile and complete client UI ready",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ProfileReady') and p.PlayerGui:FindFirstChild('PrismHUD') and p.PlayerGui.PrismHUD.Canvas:FindFirstChild('InteractionDock')~=nil",
+      "model": "Client",
+      "timeout": 25
+    },
+    {
+      "name": "Four empty plots; all architecture hidden and noncolliding",
+      "lua": "for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do assert(plot:GetAttribute('OwnerId')==0);for _,p in ipairs(plot:GetDescendants()) do if p:IsA('BasePart') and p:GetAttribute('BuildStage') then assert(p.Transparency==1 and not p.CanCollide,p:GetFullName()) end end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Entrances face inward and horizon has four complete layers",
+      "lua": "local L=require(game.ReplicatedStorage.Prism.Layout);for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do local origin=plot:GetAttribute('Origin');local direction=(plot.ClaimPad.Position-origin).Unit;assert(direction:Dot(Vector3.new(-math.sign(origin.X),0,0))>.98) end;local rows={0,0,0,0};for _,p in ipairs(workspace.PrismWorld.CityHorizon:GetChildren()) do local r=tonumber(p.Name:match('District tower R(%d)'));if r then rows[r]+=1 end end;for _,n in ipairs(rows) do assert(n>=60) end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every unbuilt sign is flat and does not obstruct camera or movement",
+      "lua": "for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do assert(not plot.OwnerSign.CanCollide and not plot.OwnerSign.CanQuery and plot.OwnerSign.Size.Y<.1);for _,folder in ipairs({plot.Blueprints,plot.DevelopmentSites}) do for _,part in ipairs(folder:GetDescendants()) do if part:IsA('BasePart') then assert(not part.CanCollide and not part.CanQuery);assert(math.abs(part.CFrame.RightVector.Y)*part.Size.X+math.abs(part.CFrame.UpVector.Y)*part.Size.Y+math.abs(part.CFrame.LookVector.Y)*part.Size.Z<.101) end end end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach claim marker",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.ClaimPad.Position+Vector3.new(0,3,0)));workspace.CurrentCamera.CameraType=Enum.CameraType.Custom;task.wait(.8);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Hold E to claim empty plot",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Claim owns land without gifting a shell",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);return p:GetAttribute('PlotId')==1 and not q:Invoke('snapshot',p).structures.foundation",
+      "model": "Server",
+      "timeout": 12
+    },
+    {
+      "name": "Approach free foundation project",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.DevelopmentSites.foundation.Anchor.Position+Vector3.new(0,3,0)));task.wait(.8);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Build foundation with native E hold",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1300
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Foundation built; walls remain absent; first station is available",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local d=q:Invoke('snapshot',p);assert(d.cash==250);assert(d.structures.foundation and not d.structures.walls);assert(plot.HostDesk.Transparency<1 and plot.HostDesk.HostPrompt.Enabled);assert(plot.Blueprints.slots:GetAttribute('Available'));return true",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Construction cannot be bought remotely",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);R.Action:FireServer('develop','walls');task.wait(.3);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Remote attempt did not build walls",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);assert(not q:Invoke('snapshot',p).structures.walls);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Earn from physical guest services",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(L.Frame(plot)*CFrame.new(-17,4.5,43));task.wait(.6);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Welcome with F",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Manual earnings credited",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);return p:GetAttribute('GuestsHosted')>=1 and p:GetAttribute('Cash')>=285",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Fund and purchase first real station at its marker",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);q:Invoke('fund',p,100000000);p.Character:PivotTo(CFrame.new(plot.Blueprints.slots.Anchor.Position+Vector3.new(0,3,0)));q:Invoke('buy',p,'slots');assert(p:GetAttribute('BuiltCount')==1);assert(not plot.Blueprints.velvet:GetAttribute('Available'));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Build facade at its physical site",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.DevelopmentSites.walls.Anchor.Position+Vector3.new(0,3,0)));q:Invoke('develop',p,'walls');assert(q:Invoke('snapshot',p).structures.walls);assert(plot.Blueprints.velvet:GetAttribute('Available'));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "All attractions and structural dependencies build through authoritative purchases",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local D=require(game.ReplicatedStorage.Prism.Development);local C=require(game.ReplicatedStorage.Prism.Config);for _,item in ipairs(C.Items) do if item.index>1 then local d=q:Invoke('snapshot',p);local missing=D.Missing(d.structures,D.Required(item));while missing do p.Character:PivotTo(CFrame.new(plot.DevelopmentSites[missing.id].Anchor.Position+Vector3.new(0,3,0)));q:Invoke('develop',p,missing.id);assert(q:Invoke('snapshot',p).structures[missing.id],missing.id);missing=D.Missing(q:Invoke('snapshot',p).structures,D.Required(item)) end;p.Character:PivotTo(CFrame.new(plot.Blueprints[item.id].Anchor.Position+Vector3.new(0,3,0)));q:Invoke('buy',p,item.id);assert(p:GetAttribute('BuiltCount')==item.index,item.id) end end;for _,def in ipairs(D.Structures) do if not q:Invoke('snapshot',p).structures[def.id] then p.Character:PivotTo(CFrame.new(plot.DevelopmentSites[def.id].Anchor.Position+Vector3.new(0,3,0)));q:Invoke('develop',p,def.id) end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "64 optional furnishings purchase once and carry a real cost",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local D=require(game.ReplicatedStorage.Prism.Development);local before=q:Invoke('snapshot',p).cash;local total=0;for _,def in ipairs(D.Decorations) do p.Character:PivotTo(CFrame.new(plot.DevelopmentSites[def.id].Anchor.Position+Vector3.new(0,3,0)));q:Invoke('develop',p,def.id);assert(q:Invoke('snapshot',p).decorations[def.id]);total+=def.cost end;assert(#plot.Decorations:GetChildren()==64);assert(math.abs(q:Invoke('snapshot',p).cash-(before-total))<100000);local def=D.Decorations[#D.Decorations];local beforeAgain=q:Invoke('snapshot',p).cash;q:Invoke('develop',p,def.id);assert(q:Invoke('snapshot',p).cash==beforeAgain);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "New floor geometry collides and all four level heights support avatars",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);for _,y in ipairs({0,19,43,63}) do local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances={plot.Architecture};local hit=workspace:Raycast(L.World(plot,Vector3.new(-45,y+8,-55)),Vector3.new(0,-10,0),params);assert(hit and hit.Instance.CanCollide,'Floor '..y) end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Open build and decoration directory",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Construction"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Construction directory renders twelve projects",
+      "lua": "local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.DevelopmentPanel;assert(panel.Visible);assert(#panel.Projects:GetChildren()==12);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Switch to fourth floor furnishing collection",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.DevelopmentPanel.Floor4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fourth floor furniture shows collected state",
+      "lua": "local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.DevelopmentPanel;assert(#panel.Projects:GetChildren()==20);assert(panel.Projects.decor4_1.Status.Text:find('COLLECTED'));return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Close construction directory",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.DevelopmentPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Prepare lift lobby",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(L.Frame(plot)*CFrame.new(-31,4.5,26));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Use physical lift selector",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift floor selection opens",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Travel to fourth floor",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift arrives at fourth-floor landing",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);return math.abs(L.Local(plot,p.Character.HumanoidRootPart.Position).Y-67)<4",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Schema4 save round trip, legacy migration and new field sanitization",
+      "lua": "local P=require(game.ServerScriptService.PrismServer.ProfileStore);local D=require(game.ReplicatedStorage.Prism.Development);local raw=P.Normalize({schema=3,cash=1234,count=20,prestige=2,mastery={slots=2}});assert(raw.schema==4 and raw.cash==1234 and raw.structures.roof and raw.structures.office and raw.structures.elevator);local corruptSchema=P.Normalize({schema='bad'});assert(corruptSchema.schema==4);local new=P.Normalize(nil);assert(next(new.structures)==nil and next(new.decorations)==nil);local bad=P.Normalize({schema=4,structures={injected=true,floor4=true},decorations={decor1_1=true,injected=true},secrets={['1']=true,['9']=true}});assert(bad.structures.foundation and bad.structures.stairs3 and not bad.structures.injected and bad.decorations.decor1_1 and not bad.decorations.injected and bad.secrets['1'] and not bad.secrets['9']);local packed=P.Pack(bad,12345);assert(packed.lastSeen==12345 and packed.decorations.decor1_1);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "25 persistence lease, retries and exact quarter-rate idle cases",
+      "lua": "local result=(function()\nlocal P=require(game.ServerScriptService.PrismServer.ProfileStore)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal Http=game:GetService(\"HttpService\")\nlocal function clone(v) return v and Http:JSONDecode(Http:JSONEncode(v)) or nil end\nlocal now=100000\nlocal data={};local calls=0;local failures=0;local ambiguous=false\nlocal store={}\nfunction store:UpdateAsync(key,fn)\n calls+=1\n if failures>0 then failures-=1;error(\"simulated transient network error\") end\n local value=fn(clone(data[key]))\n if value~=nil then data[key]=clone(value) end\n if ambiguous then ambiguous=false;error(\"simulated lost acknowledgement after committed write\") end\n return clone(value)\nend\nlocal checks={}\nlocal function check(name,truth) assert(truth,name);table.insert(checks,name) end\nlocal function session(id) return P.new(store,id,function() return now end,function() end) end\nlocal a=session(\"A\")\nlocal fresh,why,receipt=a:Load(\"new\")\ncheck(\"new profiles start at $250 without offline credit\",fresh.cash==250 and receipt.amount==0 and not why)\ncheck(\"exclusive active lease blocks a second server\",select(2,session(\"B\"):Load(\"new\"))==\"locked\")\nfresh.cash=120;fresh.count=1;fresh.theme=4;fresh.mastery.slots=3;fresh.masteryXP.slots=925;fresh.goals.firstgame=true;fresh.rounds=1\ncheck(\"save and release succeeds\",a:Save(\"new\",fresh,true))\ncheck(\"record stores progress and no active lease\",data.new.cash==120 and data.new.count==1 and not data.new.lock)\nnow+=3600\nlocal b=session(\"B\");local back,_,idle=b:Load(\"new\")\ncheck(\"one hour offline earns exactly 25 percent of $5/sec\",idle.amount==4500 and back.cash==4620 and idle.seconds==3600)\ncheck(\"mastery and goals survive a new session\",back.mastery.slots==3 and back.masteryXP.slots==925 and back.goals.firstgame and back.rounds==1)\ncheck(\"house style persists across sessions\",back.theme==4)\nlocal twice=b:Load(\"new\")\ncheck(\"repeated load cannot double-credit away income\",twice.cash==4620)\ncheck(\"stale session cannot overwrite current owner\",not a:Save(\"new\",fresh,false) and data.new.cash==4620)\nback.cash=5000;back.prestige=1\ncheck(\"checkpoint refreshes lease\",b:Save(\"new\",back,false))\ncheck(\"checkpoint leaves lease held\",data.new.lock.owner==\"B\")\nnow+=40\ncheck(\"lease is healthy before expiry\",b:Healthy(\"new\"))\ncheck(\"release writes latest cash\",b:Save(\"new\",back,true))\nnow+=100\nlocal c=session(\"C\");local crowned,_,away=c:Load(\"new\")\ncheck(\"prestige is included in offline rate with final integer rounding\",away.amount==150 and crowned.cash==5150 and C.Income(1,1)==6)\nc:Save(\"new\",crowned,true)\ndata.legacy={cash=222,count=3,prestige=2,hosted=10}\nlocal migrated,_,oldReceipt=session(\"legacy\"):Load(\"legacy\")\ncheck(\"legacy v1 profiles migrate without invented time away\",migrated.cash==222 and oldReceipt.amount==0 and migrated.schema==4)\ndata.future={cash=80,count=1,lastSeen=now+500}\nlocal future,_,futureReceipt=session(\"future\"):Load(\"future\")\ncheck(\"clock rollback grants no negative income\",future.cash==80 and futureReceipt.amount==0)\ndata.corrupt={cash=\"bad\",count=999,prestige=-3,theme=0,mastery={slots=99,poker=-2}}\nlocal safe=session(\"safe\"):Load(\"corrupt\")\ncheck(\"corrupt fields are sanitized\",safe.cash==250 and safe.theme==1 and safe.count==20 and safe.prestige==0 and safe.mastery.slots==3 and safe.mastery.poker==0)\ndata.retry={cash=100,count=1,lastSeen=now-100}\nfailures=2\nlocal retry=session(\"retry\");local retried,_,retryReceipt=retry:Load(\"retry\")\ncheck(\"transient load failures retry without data loss\",retried.cash==225 and retryReceipt.amount==125)\nretry:Save(\"retry\",retried,true)\ndata.ambiguous={cash=500,count=1,lastSeen=now-80};ambiguous=true\nlocal amb,_,ambReceipt=session(\"amb\"):Load(\"ambiguous\")\ncheck(\"ambiguous committed load credits offline income exactly once\",amb.cash==600 and ambReceipt.amount==100 and data.ambiguous.cash==600)\nlocal releaseSession=session(\"release-retry\");local releaseData=releaseSession:Load(\"release-retry\")\nreleaseData.cash=777;ambiguous=true\ncheck(\"ambiguous committed release is idempotent\",releaseSession:Save(\"release-retry\",releaseData,true) and data[\"release-retry\"].cash==777 and data[\"release-retry\"].lock==nil)\ncheck(\"released writer stays released after a retry\",not releaseSession:Save(\"release-retry\",releaseData,false))\ndata.expired={cash=100,count=1,lastSeen=now-200,lock={owner=\"dead-server\",expires=now-1}}\nlocal recovered=session(\"recovery\"):Load(\"expired\")\ncheck(\"expired crashed-server lease can be recovered\",recovered.cash==350 and data.expired.lock.owner==\"recovery\")\nlocal dead=session(\"dead\");local dd=dead:Load(\"dead\");now+=181\ncheck(\"expired local lease is unhealthy\",not dead:Healthy(\"dead\"))\ncheck(\"expired writer cannot save\",not dead:Save(\"dead\",dd,false))\nfailures=4;local nilData,errorKind=session(\"outage\"):Load(\"outage\")\ncheck(\"persistent service outage fails closed without overwriting\",nilData==nil and errorKind==\"unavailable\" and data.outage==nil)\nreturn {passed=#checks,checks=checks,storeCalls=calls}\n\nend)()\nprint(\"[Prism QA] 25 deterministic persistence cases \"..game:GetService(\"HttpService\"):JSONEncode(result));return result.passed==25",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Unfinished upper landings remain protected by temporary railings",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local old=q:Invoke('snapshot',p);old.schema=4;q:Invoke('restore',p,{schema=4,count=8,structures={floor2=true}});local protected=0;for _,part in ipairs(plot.Architecture:GetChildren()) do if part:IsA('BasePart') and part:GetAttribute('RemovedBy') then assert(part.CanCollide and part.Transparency<1);protected+=1 end end;assert(protected==4);q:Invoke('restore',p,old);for _,part in ipairs(plot.Architecture:GetChildren()) do if part:IsA('BasePart') and part:GetAttribute('RemovedBy') then assert(not part.CanCollide and part.Transparency==1) end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Prepare eligible prestige and retained decoration fixture",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local d=q:Invoke('snapshot',p);d.schema=4;d.rounds=25;d.mastery={};for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do d.mastery[item.id]=1 end;q:Invoke('restore',p,d);p.Character:PivotTo(L.Frame(plot)*CFrame.new(-76,4.5,23));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Request prestige from actual owner office",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);R.Action:FireServer('prestige');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Prestige empties structural plot but retains full decoration collection",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local d=q:Invoke('snapshot',p);if d.prestige~=1 then return false end;assert(d.count==0 and next(d.structures)==nil);assert(#plot.Built:GetChildren()==0);local n=0;for _ in pairs(d.decorations) do n+=1 end;assert(n==64);for _,part in ipairs(plot:GetDescendants()) do if part:IsA('BasePart') and part:GetAttribute('BuildStage') then assert(part.Transparency==1 and not part.CanCollide,part:GetFullName()) end end;return true",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Rebuild foundation after prestige without charging for retained furnishings",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.DevelopmentSites.foundation.Anchor.Position+Vector3.new(0,3,0)));q:Invoke('develop',p,'foundation');assert(q:Invoke('snapshot',p).structures.foundation);assert(not plot.Decorations.decor1_1:GetChildren()[1].CanCollide);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Prestige materials and added architectural details increase with era",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local D=require(game.ReplicatedStorage.Prism.Development);local s={};for _,def in ipairs(D.Structures) do s[def.id]=true end;local previous=0;for era=0,3 do q:Invoke('restore',p,{schema=4,count=20,prestige=era,structures=s});local n=0;for _,part in ipairs(plot:GetDescendants()) do if part:IsA('BasePart') and part:GetAttribute('LuxuryLevel') and part.Transparency<1 then n+=1 end end;if era>0 then assert(n>previous) end;previous=n;assert(plot:GetAttribute('LuxuryTier')==era+1) end;return true",
+      "model": "Server",
+      "timeout": 0
+    }
+  ]
+}

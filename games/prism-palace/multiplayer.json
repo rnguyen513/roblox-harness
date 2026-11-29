@@ -1,0 +1,27 @@
+{
+  "name": "Prism Palace two real clients: plots, economy and attraction isolation",
+  "steps": [
+    {
+      "name": "Two real clients claim separate plots and progress independently",
+      "lua": "local result=game:GetService('StudioTestService'):ExecuteMultiplayerTestAsync(2,'PrismMultiplayer');print(game:GetService('HttpService'):JSONEncode(result));return type(result)=='table' and result.passed==true and result.players==2"
+    },
+    {
+      "name": "Retain multiplayer result before the normal screenshot session",
+      "tool": "get_console_output",
+      "arguments": {}
+    },
+    {
+      "name": "Start normal preview after multiplayer for viewport capture",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Normal preview ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild(\"PrismHUD\")~=nil"
+    }
+  ]
+}

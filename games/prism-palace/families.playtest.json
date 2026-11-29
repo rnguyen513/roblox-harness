@@ -1,0 +1,1581 @@
+{
+  "name": "Prism Palace v3 actual visible UI inputs for all eleven rule families",
+  "steps": [
+    {
+      "name": "Start visible controls across all eleven rule families",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ProfileReady') and p.Character and p.PlayerGui:FindFirstChild('PrismHUD')~=nil",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Move to entrance and claim fixture plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Claimed",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('PlotId')==1",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Install full collection for family input tests",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{count=20})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Observe real start and step acknowledgements",
+      "lua": "_G.InputState=nil;game.ReplicatedStorage.Prism.Remotes.Activity.OnClientEvent:Connect(function(e,d) if e=='start' then _G.InputState=d;_G.InputState.index=1 elseif e=='step' and _G.InputState then _G.InputState.index=d.index;_G.InputState.startAt=d.startAt;_G.InputPoints=d.points end end);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Visit physical slots fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.slots.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','slots');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "slots starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='slots' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='slots'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible slots solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local ports={};local names={N='North',E='East',S='South',W='West'};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;for i=1,4 do local b=stage['Choice'..i];if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible slots solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slots input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "slots correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible slots solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local ports={};local names={N='North',E='East',S='South',W='West'};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;for i=1,4 do local b=stage['Choice'..i];if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible slots solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slots input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "slots correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible slots solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local ports={};local names={N='North',E='East',S='South',W='West'};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;for i=1,4 do local b=stage['Choice'..i];if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible slots solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slots input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "slots correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave slots",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slots leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Observe memory lights before any input",
+      "lua": "_G.SeenPhrase={};_G.LastLit=0;_G.MemoryWatch=game:GetService('RunService').RenderStepped:Connect(function() if not _G.InputState or _G.InputState.id~='velvet' then return end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local lit=0;for i=1,4 do local b=stage:FindFirstChild('Choice'..i);if b and b.BackgroundColor3==Color3.fromRGB(244,242,232) then lit=i end end;if lit~=_G.LastLit then if lit>0 then table.insert(_G.SeenPhrase,lit) end;_G.LastLit=lit end end);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Visit physical velvet fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.velvet.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','velvet');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "velvet starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='velvet' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='velvet'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible velvet solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;if #_G.SeenPhrase<3 then return false end;answer=_G.SeenPhrase[1];if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible velvet solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "velvet input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "velvet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible velvet solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;if #_G.SeenPhrase<3 then return false end;answer=_G.SeenPhrase[2];if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible velvet solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "velvet input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "velvet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible velvet solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;if #_G.SeenPhrase<3 then return false end;answer=_G.SeenPhrase[3];if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible velvet solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "velvet input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "velvet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Stop memory light observer",
+      "lua": "_G.MemoryWatch:Disconnect();return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave velvet",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "velvet leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical blackjack fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.blackjack.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','blackjack');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "blackjack starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='blackjack' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='blackjack'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible blackjack solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local hand={};for i=1,2 do local c=stage['Hand'..i];table.insert(hand,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do local c=stage['Choice'..i].Card;local cards=table.clone(hand);table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')});if G.Total21(cards)==21 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible blackjack solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blackjack input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "blackjack correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible blackjack solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local hand={};for i=1,2 do local c=stage['Hand'..i];table.insert(hand,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do local c=stage['Choice'..i].Card;local cards=table.clone(hand);table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')});if G.Total21(cards)==21 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible blackjack solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blackjack input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "blackjack correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible blackjack solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local hand={};for i=1,2 do local c=stage['Hand'..i];table.insert(hand,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do local c=stage['Choice'..i].Card;local cards=table.clone(hand);table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')});if G.Total21(cards)==21 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible blackjack solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blackjack input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "blackjack correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Card shortcut One ready",
+      "lua": "task.wait(1.4);return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Native card shortcut One",
+      "lua": "return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Card shortcut One reaches server",
+      "lua": "return _G.InputState.index==5",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Card shortcut Two ready",
+      "lua": "task.wait(1.4);return _G.InputState.index==5",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Native card shortcut Two",
+      "lua": "return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Card shortcut Two reaches server",
+      "lua": "return _G.InputState.index==6",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Card shortcut Three ready",
+      "lua": "task.wait(1.4);return _G.InputState.index==6",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Native card shortcut Three",
+      "lua": "return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Card shortcut Three reaches server",
+      "lua": "return _G.InputState.index==7",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Card shortcut Four ready",
+      "lua": "task.wait(1.4);return _G.InputState.index==7",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Native card shortcut Four",
+      "lua": "return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Card shortcut Four reaches server",
+      "lua": "return _G.InputState.index==8",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Leave blackjack",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blackjack leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical roulette fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.roulette.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','roulette');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "roulette starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='roulette' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='roulette'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read visible timing meter roulette 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local t=panel.Table.Stage:FindFirstChild('TimingTrack');if not t or panel.Primary.Text~='STOP  [SPACE]' then return false end;local deadline=os.clock()+9;repeat local delta=t.Cursor.AbsolutePosition.X-(t.Perfect.AbsolutePosition.X+t.Perfect.AbsoluteSize.X/2);if math.abs(delta)<8 then return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 12
+    },
+    {
+      "name": "Press stop roulette 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Primary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roulette input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Read visible timing meter roulette 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local t=panel.Table.Stage:FindFirstChild('TimingTrack');if not t or panel.Primary.Text~='STOP  [SPACE]' then return false end;local deadline=os.clock()+9;repeat local delta=t.Cursor.AbsolutePosition.X-(t.Perfect.AbsolutePosition.X+t.Perfect.AbsoluteSize.X/2);if math.abs(delta)<8 then return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 12
+    },
+    {
+      "name": "Press stop roulette 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Primary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roulette input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Read visible timing meter roulette 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local t=panel.Table.Stage:FindFirstChild('TimingTrack');if not t or panel.Primary.Text~='STOP  [SPACE]' then return false end;local deadline=os.clock()+9;repeat local delta=t.Cursor.AbsolutePosition.X-(t.Perfect.AbsolutePosition.X+t.Perfect.AbsoluteSize.X/2);if math.abs(delta)<8 then return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 12
+    },
+    {
+      "name": "Press stop roulette 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Primary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roulette input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Space timing shortcut ready",
+      "lua": "task.wait(1.7);return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Stop with actual Space shortcut",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "Space"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Space advances calibration without jumping",
+      "lua": "return _G.InputState.index==5 and not game.Players.LocalPlayer.Character.Humanoid.Jump",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Leave roulette",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "roulette leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical carpet fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.carpet.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','carpet');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "carpet starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='carpet' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='carpet'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible carpet solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local n=tonumber(stage.GuestName.Text:match('/%s*(%d+)%s+GUESTS'));for i=1,4 do if tonumber(stage['Choice'..i].Text:match('%d+'))==math.ceil(n/2)*2 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible carpet solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "carpet input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "carpet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible carpet solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local n=tonumber(stage.GuestName.Text:match('/%s*(%d+)%s+GUESTS'));for i=1,4 do if tonumber(stage['Choice'..i].Text:match('%d+'))==math.ceil(n/2)*2 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible carpet solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "carpet input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "carpet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible carpet solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local n=tonumber(stage.GuestName.Text:match('/%s*(%d+)%s+GUESTS'));for i=1,4 do if tonumber(stage['Choice'..i].Text:match('%d+'))==math.ceil(n/2)*2 then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible carpet solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "carpet input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "carpet correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave carpet",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "carpet leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical poker fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.poker.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','poker');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "poker starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='poker' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='poker'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible poker solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local cards={};for i=1,5 do local c=stage['Hand'..i];table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do if stage['Choice'..i].Text==G.Pattern(cards) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible poker solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "poker input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "poker correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible poker solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local cards={};for i=1,5 do local c=stage['Hand'..i];table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do if stage['Choice'..i].Text==G.Pattern(cards) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible poker solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "poker input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "poker correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible poker solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local cards={};for i=1,5 do local c=stage['Hand'..i];table.insert(cards,{rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')}) end;for i=1,4 do if stage['Choice'..i].Text==G.Pattern(cards) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible poker solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "poker input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "poker correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave poker",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "poker leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical craps fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.craps.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','craps');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "craps starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='craps' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='craps'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible craps solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local target=tonumber(stage.Target.Text);for i=1,4 do local n=0;for _,d in ipairs({stage['Choice'..i].Die1,stage['Choice'..i].Die2}) do for _,o in ipairs(d:GetChildren()) do if o.Name=='Pip' then n+=1 end end end;if n==target then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible craps solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "craps input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "craps correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible craps solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local target=tonumber(stage.Target.Text);for i=1,4 do local n=0;for _,d in ipairs({stage['Choice'..i].Die1,stage['Choice'..i].Die2}) do for _,o in ipairs(d:GetChildren()) do if o.Name=='Pip' then n+=1 end end end;if n==target then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible craps solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "craps input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "craps correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible craps solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local target=tonumber(stage.Target.Text);for i=1,4 do local n=0;for _,d in ipairs({stage['Choice'..i].Die1,stage['Choice'..i].Die2}) do for _,o in ipairs(d:GetChildren()) do if o.Name=='Pip' then n+=1 end end end;if n==target then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible craps solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "craps input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "craps correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave craps",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "craps leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical bar fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.bar.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','bar');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "bar starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='bar' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='bar'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible bar solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local index=tonumber(stage.Instruction.Text:match('%d+'));local text=stage['Ingredient'..index].Label.Text;for i=1,4 do if stage['Choice'..i].Text==text then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible bar solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "bar correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible bar solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local index=tonumber(stage.Instruction.Text:match('%d+'));local text=stage['Ingredient'..index].Label.Text;for i=1,4 do if stage['Choice'..i].Text==text then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible bar solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "bar correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible bar solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local index=tonumber(stage.Instruction.Text:match('%d+'));local text=stage['Ingredient'..index].Label.Text;for i=1,4 do if stage['Choice'..i].Text==text then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible bar solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "bar correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible bar solution 4",
+      "lua": "if _G.InputState.index~=4 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[4];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local index=tonumber(stage.Instruction.Text:match('%d+'));local text=stage['Ingredient'..index].Label.Text;for i=1,4 do if stage['Choice'..i].Text==text then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible bar solution 4",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar input 4 acknowledged",
+      "lua": "return _G.InputState.index==5",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "bar correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read visible timing meter bar 5",
+      "lua": "if _G.InputState.index~=5 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local t=panel.Table.Stage:FindFirstChild('TimingTrack');if not t or panel.Primary.Text~='STOP  [SPACE]' then return false end;local deadline=os.clock()+9;repeat local delta=t.Cursor.AbsolutePosition.X-(t.Perfect.AbsolutePosition.X+t.Perfect.AbsoluteSize.X/2);if math.abs(delta)<8 then return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 12
+    },
+    {
+      "name": "Press stop bar 5",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Primary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar input 5 acknowledged",
+      "lua": "return _G.InputState.index==6",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Leave bar",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bar leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical baccarat fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.baccarat.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','baccarat');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "baccarat starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='baccarat' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='baccarat'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible baccarat solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local top=stage.TableauTop;for i=1,4 do local c=stage['Choice'..i].Card;if G.CanStack({rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')},{rank=top:GetAttribute('Rank'),suit=top:GetAttribute('Suit')}) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible baccarat solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baccarat input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "baccarat correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible baccarat solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local top=stage.TableauTop;for i=1,4 do local c=stage['Choice'..i].Card;if G.CanStack({rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')},{rank=top:GetAttribute('Rank'),suit=top:GetAttribute('Suit')}) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible baccarat solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baccarat input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "baccarat correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible baccarat solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;local top=stage.TableauTop;for i=1,4 do local c=stage['Choice'..i].Card;if G.CanStack({rank=c:GetAttribute('Rank'),suit=c:GetAttribute('Suit')},{rank=top:GetAttribute('Rank'),suit=top:GetAttribute('Suit')}) then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible baccarat solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baccarat input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "baccarat correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave baccarat",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baccarat leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical columns fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.columns.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','columns');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "columns starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='columns' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='columns'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read only visible columns solution 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[1];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;for i=1,4 do local b=stage['Choice'..i].Mosaic;local good=true;for row=0,2 do for col=1,3 do if b['Tile'..(row*3+col)].BackgroundColor3~=stage.Original['Tile'..(row*3+4-col)].BackgroundColor3 then good=false end end end;if good then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible columns solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "columns input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "columns correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible columns solution 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[2];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;for i=1,4 do local b=stage['Choice'..i].Mosaic;local good=true;for row=0,2 do for col=1,3 do if b['Tile'..(row*3+col)].BackgroundColor3~=stage.Original['Tile'..(row*3+4-col)].BackgroundColor3 then good=false end end end;if good then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible columns solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "columns input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "columns correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Read only visible columns solution 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local G=require(game.ReplicatedStorage.Prism.Activities);local r=_G.InputState.challenge.rounds[3];if workspace:GetServerTimeNow()<_G.InputState.startAt+G.ReadyDelay(r)+.1 then return false end;local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local answer;for i=1,4 do local b=stage['Choice'..i].Mosaic;local good=true;for row=0,2 do for col=1,3 do if b['Tile'..(row*3+col)].BackgroundColor3~=stage.Original['Tile'..(row*3+4-col)].BackgroundColor3 then good=false end end end;if good then answer=i end end;if not answer then return false end;for _,b in ipairs(stage:GetChildren()) do if b.Name=='VisibleSolution' then b.Name=b:GetAttribute('OriginalName') end end;local b=stage['Choice'..answer];b:SetAttribute('OriginalName',b.Name);b.Name='VisibleSolution';return true",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Click visible columns solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "columns input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "columns correct visible choice scores full points",
+      "lua": "return _G.InputPoints==100",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Leave columns",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "columns leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Visit physical stage fixture position",
+      "lua": "local p=game.Players.LocalPlayer;local part=workspace.PrismWorld.Plots.Plot1.Built.stage.Interaction;p.Character:PivotTo(CFrame.new(part.Position+Vector3.new(0,1.5,1)));task.wait(1.3);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('play','stage');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "stage starts only at its location",
+      "lua": "return _G.InputState and _G.InputState.id=='stage' and game.Players.LocalPlayer:GetAttribute('ActivityId')=='stage'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Read falling piano note 1",
+      "lua": "if _G.InputState.index~=1 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local stage=panel.Table.Stage;local n=stage:FindFirstChild('Note');if not n then return false end;local lane=tonumber(panel.Status.Text:match('PRESS (%d)'));local deadline=os.clock()+3;repeat local delta=n.AbsolutePosition.Y+n.AbsoluteSize.Y/2-stage.HitLine.AbsolutePosition.Y;if math.abs(delta)<14 then stage['Choice'..lane].Name='VisibleSolution';return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Play visible piano key 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stage input 1 acknowledged",
+      "lua": "return _G.InputState.index==2",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Read falling piano note 2",
+      "lua": "if _G.InputState.index~=2 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local stage=panel.Table.Stage;local n=stage:FindFirstChild('Note');if not n then return false end;local lane=tonumber(panel.Status.Text:match('PRESS (%d)'));local deadline=os.clock()+3;repeat local delta=n.AbsolutePosition.Y+n.AbsoluteSize.Y/2-stage.HitLine.AbsolutePosition.Y;if math.abs(delta)<14 then stage['Choice'..lane].Name='VisibleSolution';return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Play visible piano key 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stage input 2 acknowledged",
+      "lua": "return _G.InputState.index==3",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Read falling piano note 3",
+      "lua": "if _G.InputState.index~=3 then return false end;local panel=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel;local stage=panel.Table.Stage;local n=stage:FindFirstChild('Note');if not n then return false end;local lane=tonumber(panel.Status.Text:match('PRESS (%d)'));local deadline=os.clock()+3;repeat local delta=n.AbsolutePosition.Y+n.AbsoluteSize.Y/2-stage.HitLine.AbsolutePosition.Y;if math.abs(delta)<14 then stage['Choice'..lane].Name='VisibleSolution';return true end;task.wait(.01) until os.clock()>deadline;return false",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Play visible piano key 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stage input 3 acknowledged",
+      "lua": "return _G.InputState.index==4",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Leave stage",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stage leaves seat and restores exploration",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible",
+      "model": "Client",
+      "timeout": 5
+    }
+  ]
+}

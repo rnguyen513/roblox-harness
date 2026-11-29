@@ -1,0 +1,153 @@
+{
+  "name": "Prism Palace four finish families and evolving royal eras",
+  "steps": [
+    {
+      "name": "Start prestige finish inspection",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready for finish inspection",
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute(\"ProfileReady\")==true",
+      "model": "Server",
+      "timeout": 20
+    },
+    {
+      "name": "Claim palace",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Palace claimed",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Build all twenty attractions at era 1",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"restore\",p,{cash=500,count=20,prestige=0,mastery={slots=3}})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every model has the correct luxury finish at era 1",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;for _,m in ipairs(plot.Built:GetChildren()) do if m:GetAttribute(\"LuxuryTier\")~=1 or m:GetAttribute(\"Prestige\")~=0 then return false end end;return #plot.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Build all twenty attractions at era 2",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"restore\",p,{cash=500,count=20,prestige=1,mastery={slots=3}})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every model has the correct luxury finish at era 2",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;for _,m in ipairs(plot.Built:GetChildren()) do if m:GetAttribute(\"LuxuryTier\")~=2 or m:GetAttribute(\"Prestige\")~=1 then return false end end;return #plot.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Gilded cabinetry adds sculpted wings",
+      "lua": "return workspace.PrismWorld.Plots.Plot1.Built.slots:FindFirstChild(\"Gilded wing\")~=nil",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Build all twenty attractions at era 3",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"restore\",p,{cash=500,count=20,prestige=2,mastery={slots=3}})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every model has the correct luxury finish at era 3",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;for _,m in ipairs(plot.Built:GetChildren()) do if m:GetAttribute(\"LuxuryTier\")~=3 or m:GetAttribute(\"Prestige\")~=2 then return false end end;return #plot.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Platinum adds glass crests and table jewels",
+      "lua": "local b=workspace.PrismWorld.Plots.Plot1.Built;return b.slots:FindFirstChild(\"Cut crystal crest\")~=nil and b.blackjack:FindFirstChild(\"Platinum table jewel\")~=nil",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Build all twenty attractions at era 4",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke(\"restore\",p,{cash=500,count=20,prestige=3,mastery={slots=3}})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every model has the correct luxury finish at era 4",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;for _,m in ipairs(plot.Built:GetChildren()) do if m:GetAttribute(\"LuxuryTier\")~=4 or m:GetAttribute(\"Prestige\")~=3 then return false end end;return #plot.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Royal finish adds prism settings on machines and tables",
+      "lua": "local b=workspace.PrismWorld.Plots.Plot1.Built;return b.slots:FindFirstChild(\"Royal prism\")~=nil and b.blackjack:FindFirstChild(\"Royal table crystal\")~=nil",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Later eras continue to change jewel colors",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.PrismServer.StudioQA;local old=workspace.PrismWorld.Plots.Plot1.Built.slots:FindFirstChild(\"Royal prism\").Color;qa:Invoke(\"restore\",p,{cash=500,count=20,prestige=4,mastery={slots=3}});local m=workspace.PrismWorld.Plots.Plot1.Built.slots;return m:FindFirstChild(\"Royal prism\").Color~=old and m:GetAttribute(\"GemHue\")>0",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Combined income uses the correct prestige multiplier",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute(\"Income\")==require(game.ReplicatedStorage.Prism.Config).Income(20,4) and p:GetAttribute(\"MasteryStars\")==3",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Move to physical owner desk fixture",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(-75,4.5,15)));task.wait(.7);return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Open owner desk",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Office panel is open",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.OfficePanel.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Review the next era from the office",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.OfficePanel.Legacy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Prestige confirmation renders the actual next finish",
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.PrestigePanel;return g.Visible and #g.NextFinish.PreviewWorld:GetDescendants()>100 and g.ResetNote.Text:find(\"Cash and buildings reset\",1,true)~=nil",
+      "model": "Client",
+      "timeout": 8
+    }
+  ]
+}

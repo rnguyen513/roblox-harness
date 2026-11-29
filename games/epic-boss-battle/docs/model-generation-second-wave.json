@@ -1,0 +1,101 @@
+[
+  {
+    "id": "AssaultWalker",
+    "triangles": 11000,
+    "size": {
+      "x": 8,
+      "y": 12,
+      "z": 7
+    },
+    "prompt": "Detailed biped military combat mech, olive angular armor, broad armored shoulders, compact helmet with cyan optics, hydraulic legs and broad feet, twin arm-mounted autocannons, copper vents. Serious industrial sci-fi, full body, no pedestal.",
+    "job": {
+      "jobId": "53c74fd1-1868-4980-ab6c-8930f93bd8ee",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "709f1c98-61f5-4c94-b699-0f8dcafc0fba",
+          "generationName": "Detailed biped military combat mech, olive angular armor, broad armored shoulders, compact helmet with cyan optics, hydraulic legs and broad feet, twin arm-mounted autocannons, copper vents. Serious industrial sci-fi, full body, no pedestal.",
+          "publishedAssetId": "139533932897082",
+          "tag": "Assistant-9d3160e8-b19a-4b0f-a45f-2603d1738e00"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Detailed biped military combat mech, olive angular armor, broad armored shoulders, compact helmet with cyan optics, hydraulic legs and broad feet, twin arm-mounted autocannons, copper vents. Serious industrial sci-fi, full body, no pedestal.\",\"tag\":\"Assistant-9d3160e8-b19a-4b0f-a45f-2603d1738e00\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "StormSovereign",
+    "triangles": 16000,
+    "size": {
+      "x": 32,
+      "y": 58,
+      "z": 22
+    },
+    "prompt": "Towering alien war robot, full body with long armored legs, silver black angular armor, luminous cyan reactor and energy coils, four swept shoulder fins, clawed mechanical hands, narrow crowned helmet. Detailed serious industrial sci-fi boss, no pedestal.",
+    "job": {
+      "jobId": "b419e0ed-b59e-4c3b-8132-feee2a390598",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "4b698cff-71a4-46e9-8890-3658f3bf4e16",
+          "generationName": "Towering alien war robot, full body with long armored legs, silver black angular armor, luminous cyan reactor and energy coils, four swept shoulder fins, clawed mechanical hands, narrow crowned helmet. Detailed serious industrial sci-fi boss, no pedestal.",
+          "publishedAssetId": "102555644856225",
+          "tag": "Assistant-2b10dc92-ad8b-4447-94b2-2284987e149a"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Towering alien war robot, full body with long armored legs, silver black angular armor, luminous cyan reactor and energy coils, four swept shoulder fins, clawed mechanical hands, narrow crowned helmet. Detailed serious industrial sci-fi boss, no pedestal.\",\"tag\":\"Assistant-2b10dc92-ad8b-4447-94b2-2284987e149a\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "VoidExecutor",
+    "triangles": 16000,
+    "size": {
+      "x": 35,
+      "y": 62,
+      "z": 24
+    },
+    "prompt": "Massive alien executioner robot, full body, black layered armor, purple glowing reactor, horned angular helmet, huge mechanical gauntlets, broad shoulders, heavy armored legs, ribbed spine and exposed hydraulics. Menacing detailed sci-fi boss, no pedestal.",
+    "job": {
+      "jobId": "cd86e517-11d9-4379-baaf-be9f138d8074",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "29bf894b-0202-42c8-b1e5-3f915a929b97",
+          "generationName": "Massive alien executioner robot, full body, black layered armor, purple glowing reactor, horned angular helmet, huge mechanical gauntlets, broad shoulders, heavy armored legs, ribbed spine and exposed hydraulics. Menacing detailed sci-fi boss, no pedestal.",
+          "publishedAssetId": "118163412420589",
+          "tag": "Assistant-06375fb8-d072-4bd2-8bf5-a44b6a397adb"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Massive alien executioner robot, full body, black layered armor, purple glowing reactor, horned angular helmet, huge mechanical gauntlets, broad shoulders, heavy armored legs, ribbed spine and exposed hydraulics. Menacing detailed sci-fi boss, no pedestal.\",\"tag\":\"Assistant-06375fb8-d072-4bd2-8bf5-a44b6a397adb\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

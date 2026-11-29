@@ -1,0 +1,9 @@
+{
+  "name": "Two foundries cooperate against the same boss",
+  "steps": [
+    {
+      "name": "Two actual clients independently configure factories and shoot shared boss",
+      "lua": "local r=game:GetService('StudioTestService'):ExecuteMultiplayerTestAsync(2,'FoundryCooperation');print(game.HttpService:JSONEncode(r));return type(r)=='table' and r.passed==true and r.players==2"
+    }
+  ]
+}

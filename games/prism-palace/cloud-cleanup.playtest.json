@@ -1,0 +1,42 @@
+{
+  "name": "Clean abandoned disposable cloud test only",
+  "steps": [
+    {
+      "name": "Disable isolated profile loading",
+      "model": "Edit",
+      "lua": "workspace:SetAttribute('PrismCloudQA',nil);workspace:SetAttribute('PrismCloudQAOffset',nil);return true"
+    },
+    {
+      "name": "Start normal preview for cleanup",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Remove abandoned QA record",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];if not p then return false end;local key=workspace:GetAttribute('PrismCloudQAKey');if key then game:GetService('DataStoreService'):GetDataStore('PrismPalace_QA_v2'):RemoveAsync(key..'_'..p.UserId) end;return true"
+    },
+    {
+      "name": "Stop normal preview",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": false
+      }
+    },
+    {
+      "name": "Clear disposable key",
+      "model": "Edit",
+      "lua": "workspace:SetAttribute('PrismCloudQAKey',nil);return true"
+    },
+    {
+      "name": "Start screenshot preview",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    }
+  ]
+}

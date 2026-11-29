@@ -1,0 +1,170 @@
+{
+  "name": "Prism Palace furnished no-jump navigation",
+  "steps": [
+    {
+      "name": "Start furnished navigation check",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Move to physical claim pad for test setup",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];if not p or not p:GetAttribute('ProfileReady') then return false end;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true"
+    },
+    {
+      "name": "Claim at entrance",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;if not p.Character then return false end;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Claim acknowledged",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1"
+    },
+    {
+      "name": "Fill all rooms for collision testing",
+      "model": "Server",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{count=20,prestige=3})"
+    },
+    {
+      "name": "Wait for furniture replication",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "return #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==20"
+    },
+    {
+      "name": "Walk full furnished route without jumping",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'))\nlocal origin=plot:GetAttribute('Origin')\np:SetAttribute('QAWalking','running')\ntask.spawn(function()\n local reports={};local hum=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart\n hum.JumpPower=0;hum.JumpHeight=0;hum.AutoJumpEnabled=false\n local function move(point,label)\n  local initial=root.Position;local deadline=os.clock()+math.max(8,(point-root.Position).Magnitude/hum.WalkSpeed*3)\n  local moved=0\n  repeat\n   hum:MoveTo(point+Vector3.new(0,2.9,0));task.wait(.15)\n   local v=root.Position-point\n   if Vector3.new(v.X,0,v.Z).Magnitude<2.8 and math.abs(v.Y)<5 then return end\n  until os.clock()>deadline\n  error('Blocked walking '..label..' at '..tostring(root.Position-origin)..' toward '..tostring(point-origin))\n end\n local ok,err=pcall(function()\n  local order={'slots','velvet','poker','carpet','fountain','columns','blackjack','roulette','craps','bar','stage','garden','diamond','baccarat','penthouse','vip','lounge','crown','chandelier','marquee'}\n  for _,id in ipairs(order) do\n   local dest=L.Interaction(C.ById[id]);local route=L.Route(root.Position-origin,dest-Vector3.new(0,1.6,0))\n   for i,node in ipairs(route) do move(origin+node,id..' / node '..i) end\n   local distance=(root.Position-plot.Built[id].Interaction.Position).Magnitude\n   assert(distance<11,id..' not reachable within prompt distance')\n   table.insert(reports,{id=id,position=tostring(root.Position-origin),distance=distance,steps=#route})\n   p:SetAttribute('QAWalkCount',#reports);task.wait(.2)\n  end\n end)\n hum:MoveTo(root.Position)\n p:SetAttribute('QAWalkReport',game.HttpService:JSONEncode(reports));p:SetAttribute('QAWalking',ok and 'passed' or tostring(err));print('[Prism v3 walking] '..(ok and game.HttpService:JSONEncode(reports) or tostring(err)))\nend)\nreturn true\n"
+    },
+    {
+      "name": "Walked destination 1",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=1"
+    },
+    {
+      "name": "Walked destination 2",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=2"
+    },
+    {
+      "name": "Walked destination 3",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=3"
+    },
+    {
+      "name": "Walked destination 4",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=4"
+    },
+    {
+      "name": "Walked destination 5",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=5"
+    },
+    {
+      "name": "Walked destination 6",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=6"
+    },
+    {
+      "name": "Walked destination 7",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=7"
+    },
+    {
+      "name": "Walked destination 8",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=8"
+    },
+    {
+      "name": "Walked destination 9",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=9"
+    },
+    {
+      "name": "Walked destination 10",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=10"
+    },
+    {
+      "name": "Walked destination 11",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=11"
+    },
+    {
+      "name": "Walked destination 12",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=12"
+    },
+    {
+      "name": "Walked destination 13",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=13"
+    },
+    {
+      "name": "Walked destination 14",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=14"
+    },
+    {
+      "name": "Walked destination 15",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=15"
+    },
+    {
+      "name": "Walked destination 16",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=16"
+    },
+    {
+      "name": "Walked destination 17",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=17"
+    },
+    {
+      "name": "Walked destination 18",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=18"
+    },
+    {
+      "name": "Walked destination 19",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=19"
+    },
+    {
+      "name": "Walked destination 20",
+      "model": "Client",
+      "timeout": 80,
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=20"
+    },
+    {
+      "name": "Record all physical destinations",
+      "model": "Client",
+      "lua": "print('[Prism v3 paths] '..game.Players.LocalPlayer:GetAttribute('QAWalkReport'));return true"
+    }
+  ]
+}

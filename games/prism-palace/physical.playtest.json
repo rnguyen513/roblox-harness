@@ -1,0 +1,589 @@
+{
+  "name": "Prism Palace 3.0: physical claim, office, hosting, install, seated input, both floors and animated guests",
+  "steps": [
+    {
+      "name": "Start fresh physical walkthrough",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Fresh HUD ready",
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild('PrismHUD')~=nil",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Record starting position",
+      "lua": "game.Players.LocalPlayer:SetAttribute('QABefore',game.Players.LocalPlayer.Character.HumanoidRootPart.Position);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Directory guidance does not claim or teleport",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Welcome.Claim"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Guidance visible and player remains at arrival",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('PlotId')==0 and (p.Character.HumanoidRootPart.Position-p:GetAttribute('QABefore')).Magnitude<3 and p.PlayerGui.PrismHUD.Canvas.Guidance.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Walk the boulevard to palace 01 without jumping",
+      "lua": "local p=game.Players.LocalPlayer;local h=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,v in ipairs({Vector3.new(12,4,19),Vector3.new(12,4,-43),Vector3.new(-110,4,-43),Vector3.new(-110,4,-48)}) do local target=v;local deadline=os.clock()+18;repeat h:MoveTo(target);task.wait(.15) until Vector3.new(root.Position.X-target.X,0,root.Position.Z-target.Z).Magnitude<2.8 or os.clock()>deadline;assert(os.clock()<deadline,'Walk blocked at '..tostring(root.Position)) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Hold E at the physical palace entrance",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 850
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Entrance claim starts player in furnished office",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('PlotId')==1 and p.Character.HumanoidRootPart.Position.X< -175",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Walk to owner desk",
+      "lua": "local p=game.Players.LocalPlayer;local h=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,v in ipairs({Vector3.new(-185,4,-95)}) do local target=v;local deadline=os.clock()+18;repeat h:MoveTo(target);task.wait(.15) until Vector3.new(root.Position.X-target.X,0,root.Position.Z-target.Z).Magnitude<2.8 or os.clock()>deadline;assert(os.clock()<deadline,'Walk blocked at '..tostring(root.Position)) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Open the office by pressing E",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Office dashboard rendered",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.OfficePanel.Visible",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Mark the first installation from the office",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.OfficePanel.Next"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Walk through office doorway to guest services",
+      "lua": "local p=game.Players.LocalPlayer;local h=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,v in ipairs({Vector3.new(-183,4,-98),Vector3.new(-167,4,-95),Vector3.new(-159,4,-82),Vector3.new(-122,4,-82),Vector3.new(-119,4,-67),Vector3.new(-127,4,-67)}) do local target=v;local deadline=os.clock()+18;repeat h:MoveTo(target);task.wait(.15) until Vector3.new(root.Position.X-target.X,0,root.Position.Z-target.Z).Magnitude<2.8 or os.clock()>deadline;assert(os.clock()<deadline,'Walk blocked at '..tostring(root.Position)) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Welcome guest at the physical concierge",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "First guest credits manual income",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('GuestsHosted')==1 and game.Players.LocalPlayer:GetAttribute('Cash')==285",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Respect concierge service interval",
+      "lua": "task.wait(8.1);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Welcome second guest",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "F"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Second guest funds first attraction",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('GuestsHosted')==2 and game.Players.LocalPlayer:GetAttribute('Cash')==320",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Walk to the first installation site",
+      "lua": "local p=game.Players.LocalPlayer;local h=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,v in ipairs({Vector3.new(-119,4,-67),Vector3.new(-122,4,-82),Vector3.new(-122,4,-92),Vector3.new(-138,4,-92)}) do local target=v;local deadline=os.clock()+18;repeat h:MoveTo(target);task.wait(.15) until Vector3.new(root.Position.X-target.X,0,root.Position.Z-target.Z).Magnitude<2.8 or os.clock()>deadline;assert(os.clock()<deadline,'Walk blocked at '..tostring(root.Position)) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Install Aurora Arcade at its physical marker",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Server purchase, model, income and next marker updated",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('BuiltCount')==1 and p:GetAttribute('Income')==5 and workspace.PrismWorld.Plots.Plot1.Blueprints.velvet:GetAttribute('Available')",
+      "model": "Client",
+      "timeout": 7
+    },
+    {
+      "name": "Play the installed cabinet by pressing E",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Player sits on a real furnished seat during the game",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')=='slots' and p.Character.Humanoid.SeatPart~=nil and p.Character.Humanoid.SeatPart.Name=='ActivitySeat' and not game:GetService('ProximityPromptService').Enabled",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Read visible circuit 1 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 2 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 3 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 4 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 4",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 5 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 5",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 6 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 6",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 7 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 7",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 8 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 8",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read visible circuit 9 and expose only the matching UI button",
+      "lua": "task.wait(1.4);local stage=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;local names={N='North',E='East',S='South',W='West'};local ports={};for dir,name in pairs(names) do if stage:FindFirstChild('Port'..dir) then table.insert(ports,name) end end;assert(#ports==2);for k=1,4 do local b=stage['Choice'..k];b.Name='Choice'..k;if b.Pipe:FindFirstChild(ports[1]) and b.Pipe:FindFirstChild(ports[2]) then b.Name='VisibleSolution' end end;return stage:FindFirstChild('VisibleSolution')~=nil",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Click the visible pipe solution 9",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage.VisibleSolution"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Full actual-input game awards score, XP and permanent star",
+      "lua": "local p=game.Players.LocalPlayer;local stage=p.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Table.Stage;return p:GetAttribute('RoundsPlayed')==1 and p:GetAttribute('MasteryStars')==1 and stage:FindFirstChild('Experience')~=nil",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Leave results and stand up",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "Q"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Movement and camera restored after seated game",
+      "lua": "local p=game.Players.LocalPlayer;return not p.Character.Humanoid.Sit and not p.PlayerGui.PrismHUD.Canvas.ActivityShade.Visible and workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and game:GetService('ProximityPromptService').Enabled",
+      "model": "Client",
+      "timeout": 6
+    },
+    {
+      "name": "Populate the whole building for collision and staircase tests",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{cash=100000,count=20,prestige=3})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "All owned models replicated",
+      "lua": "return #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==20",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Walk every attraction and both floors with jumping disabled",
+      "lua": "local p=game.Players.LocalPlayer\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'))\nlocal origin=plot:GetAttribute('Origin')\np:SetAttribute('QAWalking','running')\ntask.spawn(function()\n local reports={};local hum=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart\n hum.JumpPower=0;hum.JumpHeight=0;hum.AutoJumpEnabled=false\n local function move(point,label)\n  local initial=root.Position;local deadline=os.clock()+math.max(8,(point-root.Position).Magnitude/hum.WalkSpeed*3)\n  local moved=0\n  repeat\n   hum:MoveTo(point+Vector3.new(0,2.9,0));task.wait(.15)\n   local v=root.Position-point\n   if Vector3.new(v.X,0,v.Z).Magnitude<2.8 and math.abs(v.Y)<5 then return end\n  until os.clock()>deadline\n  error('Blocked walking '..label..' at '..tostring(root.Position-origin)..' toward '..tostring(point-origin))\n end\n local ok,err=pcall(function()\n  local order={'slots','velvet','poker','carpet','fountain','columns','blackjack','roulette','craps','bar','stage','garden','diamond','baccarat','penthouse','vip','lounge','crown','chandelier','marquee'}\n  for _,id in ipairs(order) do\n   local dest=L.Interaction(C.ById[id]);local route=L.Route(root.Position-origin,dest-Vector3.new(0,1.6,0))\n   for i,node in ipairs(route) do move(origin+node,id..' / node '..i) end\n   local distance=(root.Position-plot.Built[id].Interaction.Position).Magnitude\n   assert(distance<11,id..' not reachable within prompt distance')\n   table.insert(reports,{id=id,position=tostring(root.Position-origin),distance=distance,steps=#route})\n   p:SetAttribute('QAWalkCount',#reports);task.wait(.2)\n  end\n end)\n hum:MoveTo(root.Position)\n p:SetAttribute('QAWalkReport',game.HttpService:JSONEncode(reports));p:SetAttribute('QAWalking',ok and 'passed' or tostring(err));print('[Prism v3 walking] '..(ok and game.HttpService:JSONEncode(reports) or tostring(err)))\nend)\nreturn true\n",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Physical destination 1 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=1",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 2 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=2",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 3 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=3",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 4 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=4",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 5 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=5",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 6 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=6",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 7 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=7",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 8 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=8",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 9 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=9",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 10 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=10",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 11 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=11",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 12 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=12",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 13 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=13",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 14 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=14",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 15 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=15",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 16 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=16",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 17 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=17",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 18 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=18",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 19 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=19",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "Physical destination 20 reached",
+      "lua": "local p=game.Players.LocalPlayer;local state=p:GetAttribute('QAWalking');if state and state~='running' and state~='passed' then error(state) end;return (p:GetAttribute('QAWalkCount') or 0)>=20",
+      "model": "Client",
+      "timeout": 90
+    },
+    {
+      "name": "NPC limbs animate while their route progresses",
+      "lua": "local guest;for _,m in ipairs(workspace.PrismGuests:GetChildren()) do if m:GetAttribute('State')=='Walking' then guest=m;break end end;if not guest then return false end;local phase=guest:GetAttribute('GaitPhase');local cf=guest.LeftThigh.CFrame;task.wait(.4);return guest:GetAttribute('Animated')==true and guest:GetAttribute('GaitPhase')~=phase and guest.LeftThigh.CFrame~=cf",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Emit full walking evidence",
+      "lua": "print('[Prism v3 walking evidence] '..game.Players.LocalPlayer:GetAttribute('QAWalkReport'));return true",
+      "model": "Client",
+      "timeout": 0
+    }
+  ]
+}

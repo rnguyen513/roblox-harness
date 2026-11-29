@@ -1,0 +1,272 @@
+{
+  "name": "Prism Palace core gameplay, remote validation, progression and UI",
+  "steps": [
+    {
+      "name": "Source, world and four empty plots loaded",
+      "lua": "return #workspace.PrismWorld.Plots:GetChildren()==4 and #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==0 and require(game.ReplicatedStorage.Prism.Config).Version=='prism-1.0'",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Start a fresh player session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Welcome UI and starting cash replicated",
+      "lua": "local p=game.Players.LocalPlayer;return p and p.PlayerGui:FindFirstChild('PrismUI') and p.PlayerGui.PrismUI.Canvas.Welcome.Visible and p:GetAttribute('Cash')==60",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Claim using the actual welcome button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Welcome.Claim"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Server assigned exactly one plot",
+      "lua": "local p=game.Players:GetPlayers()[1];local n=0;for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do if plot:GetAttribute('Occupied') then n+=1 end end;return n==1 and p:GetAttribute('PlotId')==1 and workspace.PrismWorld.Plots.Plot1:GetAttribute('OwnerId')==p.UserId",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Client switched to management UI",
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismUI.Canvas;return not g.Welcome.Visible and g.Management.Visible and g.Management.NextName.Text=='Aurora Slots'",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Reject an unaffordable purchase through UI",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Management.Buy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "No money deducted on failed purchase",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('Cash')==60 and p:GetAttribute('BuiltCount')==0",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Welcome first guest using actual UI",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Management.Host"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Server credited manual hosting",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('Cash')>=81 and p:GetAttribute('GuestsHosted')==1",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Welcome second guest with keyboard F",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyPress",
+            "key_code": "F"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enough cash earned for first machine",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('Cash')>=100",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Build Aurora Slots from actual UI",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Management.Buy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Purchase deducted money and created replicated machine",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('BuiltCount')==1 and p:GetAttribute('Income')==5 and p:GetAttribute('Cash')<100 and workspace.PrismWorld.Plots.Plot1.Built:FindFirstChild('slots')~=nil",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Client observes new income and next goal",
+      "lua": "local p=game.Players.LocalPlayer;local g=p.PlayerGui.PrismUI.Canvas;return p:GetAttribute('Income')==5 and g.Management.NextName.Text=='Velvet Slots' and workspace.PrismWorld.Plots.Plot1.Built:FindFirstChild('slots')~=nil",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Remember passive income baseline",
+      "lua": "local p=game.Players:GetPlayers()[1];p:SetAttribute('QABaseline',p:GetAttribute('Cash'));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Passive income increases without input",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('Cash')>=p:GetAttribute('QABaseline')+10",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Open build catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Catalog"
+          }
+        ]
+      }
+    },
+    {
+      "name": "All twenty upgrades visible in the catalog",
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismUI.Canvas;return g.BuildPanel.Visible and g.BuildPanel.Items.crown.Purchase.Text=='LOCKED' and g.BuildPanel.Items.slots.Purchase.Text=='BUILT \u2713'",
+      "model": "Client",
+      "timeout": 5
+    },
+    {
+      "name": "Close catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.BuildPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Try invalid, duplicate and out-of-order remote requests",
+      "lua": "local r=game.ReplicatedStorage.Prism.Remotes.Action;r:FireServer('buy','slots');task.wait(.15);r:FireServer('buy','crown');task.wait(.15);r:FireServer('buy',{});task.wait(.15);r:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Invalid requests changed neither progression nor plot",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('BuiltCount')==1 and p:GetAttribute('PlotId')==1 and #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==1",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Move outside plot to exercise proximity validation",
+      "lua": "local p=game.Players:GetPlayers()[1];p:SetAttribute('QAHosted',p:GetAttribute('GuestsHosted'));p.Character:PivotTo(CFrame.new(0,4,25));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Attempt hosting from another location",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.Management.Host"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Server rejects hosting away from owned plot",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('GuestsHosted')==p:GetAttribute('QAHosted')",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Return to owned plot",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismUI.Canvas.TopBar.Home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Home action returned character to plot",
+      "lua": "local p=game.Players:GetPlayers()[1];return (p.Character.HumanoidRootPart.Position-(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(0,3,29))).Magnitude<8",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Fund the remaining progression via server-only Studio fixture",
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke('fund',p,10000000)",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Purchase every remaining upgrade through client remotes",
+      "lua": "local r=game.ReplicatedStorage.Prism.Remotes.Action;local c=require(game.ReplicatedStorage.Prism.Config);for i=2,#c.Items do r:FireServer('buy',c.Items[i].id);task.wait(.22) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "All twenty builds and correct combined income",
+      "lua": "local p=game.Players:GetPlayers()[1];local total=0;for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do total+=item.income end;return p:GetAttribute('BuiltCount')==20 and p:GetAttribute('Income')==total and #workspace.PrismWorld.Plots.Plot1.Built:GetChildren()==20",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Five-star client UI, guests and crown replicated",
+      "lua": "local p=game.Players.LocalPlayer;local g=p.PlayerGui.PrismUI.Canvas;return g.TopBar.Rank.Text=='FIVE-STAR PALACE' and workspace.PrismWorld.Plots.Plot1.Built:FindFirstChild('crown')~=nil and #workspace.PrismClientFX:GetChildren()>=16",
+      "model": "Client",
+      "timeout": 10
+    },
+    {
+      "name": "Completed palace remains playable",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;return p.Character.Humanoid.Health>0 and p.PlayerGui.PrismUI.Canvas.Management.Buy.Text=='BEGIN A NEW ERA'"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+import json
+from pathlib import Path
+r=Path('games/prism-palace');steps=[]
+def lua(name,code,model='Server',timeout=0):steps.append(dict(name=name,lua=code,model=model,timeout=timeout))
+def tool(name,t,**arguments):steps.append(dict(name=name,tool=t,arguments=arguments))
+lua('Enclosed authored world and four plots saved in Edit',"return workspace:GetAttribute('PrismVersion')=='prism-3.0' and #workspace.PrismWorld.Plots:GetChildren()==4 and workspace.PrismWorld.Plots.Plot1:FindFirstChild('GrandStair')~=nil",'Edit')
+tool('Start fresh resort session','start_stop_play',is_start=True)
+lua('Fresh profile and welcome UI ready',"local p=game.Players.LocalPlayer;return p and p:GetAttribute('ProfileReady') and p:GetAttribute('Cash')==250 and p.PlayerGui:FindFirstChild('PrismHUD')~=nil",'Client',20)
+lua('Card rules, generated puzzles, migration and progression pacing', (r/'dev/v3/mechanics.luau').read_text())
+lua('Remote claim from arrival cannot claim a distant palace',"game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",'Client')
+lua('Distant claim did not assign ownership',"task.wait(.3);return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==0")
+lua('Move to physical entrance for fixture setup',"local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true")
+lua('Claim near entrance',"local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",'Client')
+lua('Office start and automatic entrance doors',"local p=game.Players:GetPlayers()[1];return p:GetAttribute('PlotId')==1 and (p.Character.HumanoidRootPart.Position-(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(-71,4.5,11))).Magnitude<5",timeout=10)
+lua('Reject purchase from office despite sufficient funds',"local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('fund',p,100000);game.ServerScriptService.PrismServer.StudioQA:Invoke('buy',p,'slots');return p:GetAttribute('BuiltCount')==0")
+lua('Legacy visit remote cannot teleport to a machine',"local p=game.Players.LocalPlayer;p:SetAttribute('QABefore',p.Character.HumanoidRootPart.Position);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('visitPlay','slots');return true",'Client')
+lua('Player stayed in office and no game started',"task.wait(.4);local p=game.Players.LocalPlayer;return (p.Character.HumanoidRootPart.Position-p:GetAttribute('QABefore')).Magnitude<2 and p:GetAttribute('ActivityId')==nil",'Client')
+lua('Install all attractions through Studio-only setup fixture',"local p=game.Players:GetPlayers()[1];return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{cash=100000,count=20,prestige=1})")
+lua('All twenty models replicated with their correct floor heights',"local p=game.Players.LocalPlayer;local plot=workspace.PrismWorld.Plots.Plot1;if #plot.Built:GetChildren()~=20 then return false end;for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do local m=plot.Built[item.id];if not m or not m:FindFirstChild('Interaction') then return false end end;return plot.Built.diamond.Interaction.Position.Y>20",'Client',15)
+lua('Install temporary server-authoritative positioning fixture',"assert(game:GetService('RunService'):IsStudio());local f=Instance.new('RemoteFunction');f.Name='V3PositionFixture';f.Parent=game.ReplicatedStorage;f.OnServerInvoke=function(p,id) local plot=workspace.PrismWorld.Plots['Plot'..p:GetAttribute('PlotId')];local a=plot.Built[id].Interaction;local c=p.Character;c.Humanoid.Sit=false;c.Humanoid:Move(Vector3.zero);c:PivotTo(CFrame.new(a.Position+Vector3.new(0,2.5,0)));c.HumanoidRootPart.AssemblyLinearVelocity=Vector3.zero;c.HumanoidRootPart.AssemblyAngularVelocity=Vector3.zero;return true end;return true")
+lua('Play all twenty full challenges through real client/server remotes',(r/'dev/v3/all_activities.client.luau').read_text(),'Client')
+for i in range(1,21):
+ lua(f'Activity {i} completed and credited',f"local p=game.Players:GetPlayers()[1];return (p:GetAttribute('RoundsPlayed') or 0)>={i}",'Server',100)
+lua('All games passed and XP saved on the server',"local p=game.Players:GetPlayers()[1];local d=game.ServerScriptService.PrismServer.StudioQA:Invoke('snapshot',p);return p:GetAttribute('RoundsPlayed')==20 and p:GetAttribute('MasteryStars')>=20 and p:GetAttribute('MasteryStars')<60")
+lua('Allow final camera restoration without client RPC interference',"task.wait(3);return true")
+lua('Save final activity evidence',"local p=game.Players.LocalPlayer;assert(p:GetAttribute('QAActivities')=='passed',tostring(p:GetAttribute('QAActivities')));print('[Prism v3 activity report] '..p:GetAttribute('QAActivityReport'));return true",'Client')
+(r/'playtest.json').write_text(json.dumps({'name':'Prism Palace 3.0: physical resort, mechanics, twenty full challenges and cumulative mastery','steps':steps},indent=2)+'\n')

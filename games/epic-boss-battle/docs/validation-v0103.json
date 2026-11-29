@@ -1,0 +1,40 @@
+{
+  "version": "0.10.3-boss-scaling",
+  "changes": [
+    "Boss damage compounds by fifteen percent per level, starting at 360; old 2400 cap removed",
+    "Army cap lowered to fifty living units per commander"
+  ],
+  "suites": [
+    {
+      "suite": "Regular slams, spawn landing and army capacity",
+      "passed": true,
+      "checks": 18,
+      "evidence": "artifacts/epic-boss-battle-v0103/seismic-cap-report.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0103/studio-source-verification.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0103/full-build-validation.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0103/publication.png"
+    }
+  ],
+  "inheritedValidation": "docs/validation-v0102.json",
+  "profileStore": "EpicBossBattle_FusionReset_20261008",
+  "progressReset": false,
+  "limitations": [
+    "Single-client Studio integration test."
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.10.3-boss-scaling.tar.gz",
+    "nativePlaceSha256": "44126e17452761e267cf01fd46b126c28f133cbcc7ed3c343f8b5d0d288589ff"
+  }
+}

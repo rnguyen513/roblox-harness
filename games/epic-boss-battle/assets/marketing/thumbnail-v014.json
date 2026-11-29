@@ -1,0 +1,12 @@
+{
+  "universeId": 10769834171,
+  "placeId": 82085297893780,
+  "image": "assets/marketing/thumbnail-v014.png",
+  "prompt": "assets/marketing/thumbnail-v014-prompt.txt",
+  "tool": "built-in image_gen",
+  "assetId": 107777533709064,
+  "homepageThumbnailId": "04739ce5-162e-4908-8c78-7b83067ba96b",
+  "moderationStatus": "Approved",
+  "personalizedConfigStatus": "Active",
+  "configurationId": "06a5bf31-ed39-42aa-b0de-49a1bc7922dd"
+}

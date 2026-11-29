@@ -1,0 +1,144 @@
+{
+  "name": "Native purchase from nonblocking floor marker",
+  "steps": [
+    {
+      "name": "Start construction gameplay",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile and complete client UI ready",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ProfileReady') and p.PlayerGui:FindFirstChild('PrismHUD') and p.PlayerGui.PrismHUD.Canvas:FindFirstChild('InteractionDock')~=nil",
+      "model": "Client",
+      "timeout": 25
+    },
+    {
+      "name": "Four empty plots; all architecture hidden and noncolliding",
+      "lua": "for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do assert(plot:GetAttribute('OwnerId')==0);for _,p in ipairs(plot:GetDescendants()) do if p:IsA('BasePart') and p:GetAttribute('BuildStage') then assert(p.Transparency==1 and not p.CanCollide,p:GetFullName()) end end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Entrances face inward and horizon has four complete layers",
+      "lua": "local L=require(game.ReplicatedStorage.Prism.Layout);for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do local origin=plot:GetAttribute('Origin');local direction=(plot.ClaimPad.Position-origin).Unit;assert(direction:Dot(Vector3.new(-math.sign(origin.X),0,0))>.98) end;local rows={0,0,0,0};for _,p in ipairs(workspace.PrismWorld.CityHorizon:GetChildren()) do local r=tonumber(p.Name:match('District tower R(%d)'));if r then rows[r]+=1 end end;for _,n in ipairs(rows) do assert(n>=60) end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every unbuilt sign is flat and does not obstruct camera or movement",
+      "lua": "for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do assert(not plot.OwnerSign.CanCollide and not plot.OwnerSign.CanQuery and plot.OwnerSign.Size.Y<.1);for _,folder in ipairs({plot.Blueprints,plot.DevelopmentSites}) do for _,part in ipairs(folder:GetDescendants()) do if part:IsA('BasePart') then assert(not part.CanCollide and not part.CanQuery);assert(math.abs(part.CFrame.RightVector.Y)*part.Size.X+math.abs(part.CFrame.UpVector.Y)*part.Size.Y+math.abs(part.CFrame.LookVector.Y)*part.Size.Z<.101) end end end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach claim marker",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.ClaimPad.Position+Vector3.new(0,3,0)));workspace.CurrentCamera.CameraType=Enum.CameraType.Custom;task.wait(.8);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Hold E to claim empty plot",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Claim owns land without gifting a shell",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);return p:GetAttribute('PlotId')==1 and not q:Invoke('snapshot',p).structures.foundation",
+      "model": "Server",
+      "timeout": 12
+    },
+    {
+      "name": "Approach free foundation project",
+      "lua": "local p=game.Players.LocalPlayer;local R=game.ReplicatedStorage.Prism.Remotes;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.DevelopmentSites.foundation.Anchor.Position+Vector3.new(0,3,0)));task.wait(.8);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Build foundation with native E hold",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1300
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Foundation built; walls remain absent; first station is available",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);local d=q:Invoke('snapshot',p);assert(d.cash==250);assert(d.structures.foundation and not d.structures.walls);assert(plot.HostDesk.Transparency<1 and plot.HostDesk.HostPrompt.Enabled);assert(plot.Blueprints.slots:GetAttribute('Available'));return true",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Stand on flat first purchase marker",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('fund',p,10000);local plan=workspace.PrismWorld.Plots.Plot1.Blueprints.slots;p.Character:PivotTo(CFrame.new(plan.Anchor.Position+Vector3.new(0,3,0)));assert(plan.Anchor.BuildPrompt.Enabled);assert(not plan.Board.CanCollide and not plan.Board.CanQuery);return true"
+    },
+    {
+      "name": "Install attraction with native E hold",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1200
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Server confirms installation and clears marker",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];if p:GetAttribute('BuiltCount')~=1 then return false end;local plot=workspace.PrismWorld.Plots.Plot1;assert(plot.Built:FindFirstChild('slots'));assert(not plot.Blueprints.slots.Anchor.BuildPrompt.Enabled and plot.Blueprints.slots.Board.Transparency==1);return true",
+      "timeout": 10
+    },
+    {
+      "name": "Client sees station and contextual play prompt",
+      "model": "Client",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;return plot.Built:FindFirstChild('slots') and plot.Built.slots.Interaction.PlayPrompt.Enabled and game.Players.LocalPlayer.PlayerGui.PrismHUD.Enabled",
+      "timeout": 10
+    }
+  ]
+}

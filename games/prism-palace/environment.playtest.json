@@ -1,0 +1,107 @@
+{
+  "name": "Prism Palace v3 enclosure, vault growth, sliding doors, articulated/seated NPCs and spatial audio",
+  "steps": [
+    {
+      "name": "Start environment and NPC inspection",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('ProfileReady')==true",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Four authored collision borders enclose district",
+      "lua": "local n=0;for _,p in ipairs(workspace.PrismWorld:GetChildren()) do if p.Name=='District boundary' then assert(p.CanCollide and p.Size.Y==16);n+=1 end end;return n==4",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Unclaimed installations are hidden",
+      "lua": "for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do for _,model in ipairs(plot.Blueprints:GetChildren()) do if model.Board.Transparency~=1 or model.Board.Sign.Enabled then return false end end end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach sliding entrance",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Both doors opened and are collision-free",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;if not plot:GetAttribute('EntranceOpen') then return false end;local n=0;for _,o in ipairs(plot.Architecture:GetChildren()) do if o.Name=='Sliding entrance door' then assert(not o.CanCollide);n+=1 end end;return n==2",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Claim palace at entrance",
+      "lua": "game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Fresh office starts with a small vault reserve",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('PlotId')==1 and workspace.PrismWorld.Plots.Plot1:GetAttribute('VaultIngots')==3",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Entrance closes again after player enters office",
+      "lua": "return workspace.PrismWorld.Plots.Plot1:GetAttribute('EntranceOpen')==false",
+      "model": "Server",
+      "timeout": 5
+    },
+    {
+      "name": "Fill palace for guests and ambience fixture",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{cash=1000000,count=20,prestige=2})",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Completed palace fills vault shelves",
+      "lua": "local plot=workspace.PrismWorld.Plots.Plot1;local count=0;for _,p in ipairs(plot.Architecture:GetChildren()) do if p.Name=='Bullion ingot' then assert(p.Transparency==0);count+=1 end end;return count>50 and plot:GetAttribute('VaultIngots')==count",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Observe guests from central hall",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1:GetAttribute('Origin')+Vector3.new(12,4.5,22)));return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Articulated guest gait visibly changes limb transforms",
+      "lua": "for _,g in ipairs(workspace.PrismGuests:GetChildren()) do if g:GetAttribute('State')=='Walking' then local limb=g.LeftThigh.CFrame;local phase=g:GetAttribute('GaitPhase');task.wait(.4);if g:GetAttribute('GaitPhase')~=phase and g.LeftThigh.CFrame~=limb then return true end end end;return false",
+      "model": "Client",
+      "timeout": 25
+    },
+    {
+      "name": "Guests settle into seated poses",
+      "lua": "for _,g in ipairs(workspace.PrismGuests:GetChildren()) do if tostring(g:GetAttribute('State')):find('Seated at',1,true) then local v=g.LeftThigh.CFrame.UpVector;print('[Prism NPC seated] '..g.Name..' '..g:GetAttribute('State'));return math.abs(v.Y)<.2 end end;return false",
+      "model": "Client",
+      "timeout": 100
+    },
+    {
+      "name": "Native spatial audio assets load",
+      "lua": "local water,foot=false,false;for _,s in ipairs(workspace:GetDescendants()) do if s:IsA('Sound') and s.Name=='Water ambience' then water=water or s.IsLoaded elseif s:IsA('Sound') and s.Name=='Footsteps' then foot=foot or s.IsLoaded end end;return water and foot",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Reset collection to inspect guest cleanup",
+      "model": "Server",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{count=0,prestige=1})"
+    },
+    {
+      "name": "Crowd reduces with the reset collection",
+      "model": "Client",
+      "timeout": 8,
+      "lua": "local n=0;for _,g in ipairs(workspace.PrismGuests:GetChildren()) do if g:GetAttribute('PlotId')==1 and g.Name~='Concierge' then n+=1 end end;return n==2"
+    }
+  ]
+}

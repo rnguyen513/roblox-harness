@@ -1,0 +1,544 @@
+{
+  "name": "Phone controls, compact menus and native rifle input",
+  "steps": [
+    {
+      "name": "Start phone playtest",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Touch device and briefing ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.UserInputService.TouchEnabled and game.Players.LocalPlayer.PlayerGui:FindFirstChild('BattleHUD')~=nil and game.Players.LocalPlayer.PlayerGui.BattleHUD.Briefing.Visible"
+    },
+    {
+      "name": "Enter foundry through native briefing button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Briefing.EnterFoundry"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create full foundry for native menu interaction",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];if not p or not p:GetAttribute('ProfileReady') then return false end;local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;qa:Invoke('fixture',p,{credits=99999,ore=1000,machines={command=true},tutorialSeen=true,productionEnabled={rifle=false,heavy=false,tank=false,drone=false,mech=false,rail=false}});p.Character:PivotTo(workspace.Battlefield.Factories.Factory1.UpgradeTerminal.CFrame*CFrame.new(0,4,5));return true"
+    },
+    {
+      "name": "Open production dashboard",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.Dock.Production"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Compact dashboard fits the safe GUI area and scrolls",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "local l=game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout;local f=l.ProductionPanel;local list=f.AssemblyLines;return f.Visible and f.AbsolutePosition.Y>=l.AbsolutePosition.Y and f.AbsolutePosition.Y+f.AbsoluteSize.Y<=l.AbsolutePosition.Y+l.AbsoluteSize.Y+1 and list.AbsoluteCanvasSize.Y>list.AbsoluteSize.Y"
+    },
+    {
+      "name": "Scroll to advanced assembly lines",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "moveTo",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.ProductionPanel.AssemblyLines"
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "Advanced line is scrolled fully into view",
+      "model": "Client",
+      "timeout": 8,
+      "lua": "local l=game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout.ProductionPanel.AssemblyLines;local b=l.rail.Toggle;return b.AbsolutePosition.Y>=l.AbsolutePosition.Y and b.AbsolutePosition.Y+b.AbsoluteSize.Y<=l.AbsolutePosition.Y+l.AbsoluteSize.Y"
+    },
+    {
+      "name": "Resume rail crawler production through native button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.ProductionPanel.AssemblyLines.rail.Toggle"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Production choice reaches authoritative profile",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('snapshot',p).productionEnabled.rail==true"
+    },
+    {
+      "name": "Close production dashboard",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.ProductionPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Switch to armory",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.Dock.Armory"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Menus are mutually exclusive",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "local l=game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout;return l.ArmoryPanel.Visible and not l.ProductionPanel.Visible"
+    },
+    {
+      "name": "Buy weapon calibration through native button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.ArmoryPanel.UpgradeList.weapons.Buy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Physical terminal upgrade is applied",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('snapshot',p).upgrades.weapons==1"
+    },
+    {
+      "name": "Close armory",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.ArmoryPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open field manual",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.Orders.Guide"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Scroll manual to accessibility controls",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "moveTo",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.GuidePanel.ManualContents"
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          },
+          {
+            "action": "scrollDown"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enable reduced motion through native button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.GuidePanel.ManualContents.ReducedMotion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Accessibility preference is saved in profile",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('snapshot',p).settings.reducedMotion==true"
+    },
+    {
+      "name": "Close field manual",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.GuidePanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open enemy intelligence",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.BossPanel.Intel"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enemy dossier renders within compact menu",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "local l=game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout;local f=l.EnemyIntel;return f.Visible and not l.GuidePanel.Visible and f.WarEnginePreview.WorldModel:FindFirstChild('DossierModel')~=nil and f.TacticalNotes.AbsoluteCanvasSize.Y>f.TacticalNotes.AbsoluteSize.Y"
+    },
+    {
+      "name": "Close enemy intelligence",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.EnemyIntel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Move commander to rifle range",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(52,4,0));return true"
+    },
+    {
+      "name": "Equip rifle with touch HUD",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.Dock.Rifle"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Touch fire control is available",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "return game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout.TouchFire.Visible"
+    },
+    {
+      "name": "Hold touch fire control",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonDown",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Layout.TouchFire"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1800
+          },
+          {
+            "action": "mouseButtonUp",
+            "mouse_button": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Native fire input reaches server",
+      "model": "Server",
+      "timeout": 10,
+      "lua": "local p=game.Players:GetPlayers()[1];return (p:GetAttribute('ShotsFired') or 0)>=3"
+    },
+    {
+      "name": "Visible HUD text fits its controls",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "local l=game.Players.LocalPlayer.PlayerGui.BattleHUD.Layout;for _,panel in ipairs({l.Identity,l.Resources,l.BossPanel,l.Orders,l.Dock,l.CommanderHealth}) do for _,item in ipairs(panel:GetDescendants()) do if (item:IsA('TextLabel') or item:IsA('TextButton')) and item.Visible then assert(item.TextFits,item:GetFullName()..' clipped') end end end;return true"
+    }
+  ]
+}

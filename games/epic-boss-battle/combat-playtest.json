@@ -1,0 +1,61 @@
+{
+  "name": "Commander combat, hazard avoidance and respawn",
+  "steps": [
+    {
+      "name": "Start play",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Commander ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute('ProfileReady') and p.Character and p.Character:FindFirstChildOfClass('Humanoid') and p.Backpack:FindFirstChild('Service Rifle')~=nil"
+    },
+    {
+      "name": "Boss ready",
+      "model": "Server",
+      "timeout": 12,
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('inspect',p).boss~=nil"
+    },
+    {
+      "name": "Ground slam damages grounded commander and spares airborne commander",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local C=require(game.ReplicatedStorage.EpicBossBattle.Config);local c=p.Character;local h=c:FindFirstChildOfClass('Humanoid');local r=c.HumanoidRootPart\nfor _,f in ipairs(c:GetChildren()) do if f:IsA('ForceField') then f:Destroy() end end\nqa:Invoke('configureBoss',p,{kind=1});c:PivotTo(CFrame.new(35,4,0));h.Health=100\nqa:Invoke('attack',p);qa:Invoke('resolveAttack',p);assert(h.Health<100,'grounded player must take slam damage')\nh.Health=100;c:PivotTo(CFrame.new(35,13,0));qa:Invoke('attack',p);qa:Invoke('resolveAttack',p);assert(h.Health==100,'jumping clears ground slam');return true"
+    },
+    {
+      "name": "Ion pulse hits airborne players and all boss attacks spare factories",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local C=require(game.ReplicatedStorage.EpicBossBattle.Config);local c=p.Character;local h=c:FindFirstChildOfClass('Humanoid');local r=c.HumanoidRootPart\nqa:Invoke('configureBoss',p,{kind=3});c:PivotTo(CFrame.new(40,13,0));h.Health=100\nqa:Invoke('attack',p);qa:Invoke('resolveAttack',p);assert(h.Health<100,'jump does not clear ion pulse')\nfor index,def in ipairs(C.Bosses) do qa:Invoke('configureBoss',p,{kind=index});c:PivotTo(CFrame.new(0,4,151));h.Health=100;qa:Invoke('attack',p);qa:Invoke('resolveAttack',p);assert(h.Health==100,def.name..' reached a foundry') end\nqa:Invoke('configureBoss',p,{kind=1});return true"
+    },
+    {
+      "name": "Service rifle enforces equipment, range and shot cooldown",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local C=require(game.ReplicatedStorage.EpicBossBattle.Config);local c=p.Character;local h=c:FindFirstChildOfClass('Humanoid');local r=c.HumanoidRootPart\nc:PivotTo(CFrame.new(35,4,0));assert(not qa:Invoke('fire',p),'holstered rifle must not fire')\nh:EquipTool(p.Backpack:FindFirstChild('Service Rifle'));c:PivotTo(CFrame.new(C.PlayerRifleRange+10,4,0));assert(not qa:Invoke('fire',p),'outside rifle range')\nc:PivotTo(CFrame.new(35,4,0));local before=qa:Invoke('snapshot',p).damage;assert(qa:Invoke('fire',p));assert(not qa:Invoke('fire',p),'same-frame fire spam denied');assert(qa:Invoke('snapshot',p).damage==before+3);return true"
+    },
+    {
+      "name": "Small damage bonuses accumulate into exact damage and credits",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local before=qa:Invoke('snapshot',p);local credits,damage=before.credits,before.damage;local hp=qa:Invoke('inspect',p).boss.health;for i=1,4 do local actual=qa:Invoke('damage',p,.25);assert(actual==(i==4 and 1 or 0)) end;local after=qa:Invoke('snapshot',p);assert(after.credits==credits+1 and after.damage==damage+1 and qa:Invoke('inspect',p).boss.health==hp-1);return true"
+    },
+    {
+      "name": "Death preserves factory state and cannot earn rifle damage",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local C=require(game.ReplicatedStorage.EpicBossBattle.Config);local c=p.Character;local h=c:FindFirstChildOfClass('Humanoid');local r=c.HumanoidRootPart\nqa:Invoke('fixture',p,{credits=4321,ore=76,machines={barracks=true},upgrades={weapons=2},tutorialSeen=true,productionEnabled={rifle=false}});local d=qa:Invoke('snapshot',p);workspace:SetAttribute('RespawnCredits',d.credits);workspace:SetAttribute('OldCharacterName',c.Name);c:SetAttribute('OldCharacter',true);h.Health=0;assert(not qa:Invoke('fire',p));return true"
+    },
+    {
+      "name": "Commander respawns at owned foundry with service rifle",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local C=require(game.ReplicatedStorage.EpicBossBattle.Config);local c=p.Character;local h=c:FindFirstChildOfClass('Humanoid');local r=c.HumanoidRootPart\nlocal d=qa:Invoke('snapshot',p);return not c:GetAttribute('OldCharacter') and h.Health>0 and (p.Backpack:FindFirstChild('Service Rifle')~=nil or c:FindFirstChild('Service Rifle')~=nil) and (r.Position-workspace.Battlefield.Factories.Factory1.HomeSpawn.Position).Magnitude<15 and d.credits==workspace:GetAttribute('RespawnCredits') and d.machines.barracks and d.upgrades.weapons==2",
+      "timeout": 15
+    },
+    {
+      "name": "Client presentation survives respawn",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;return p.PlayerGui:FindFirstChild('BattleHUD')~=nil and p.PlayerGui:FindFirstChild('CombatOverlay')~=nil and workspace:FindFirstChild('LocalPresentation')~=nil",
+      "timeout": 10
+    }
+  ]
+}

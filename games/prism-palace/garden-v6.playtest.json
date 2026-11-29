@@ -1,0 +1,82 @@
+{
+  "name": "Repositioned conservatory visual and walking check",
+  "steps": [
+    {
+      "name": "Start four-floor regression",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position server-owned fixture at rotated claim pad",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach rotated plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(.8);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Restore complete furnished palace test fixture",
+      "lua": "local s,d={},{};local D=require(game.ReplicatedStorage.Prism.Development);for _,def in ipairs(D.Structures) do s[def.id]=true end;for _,def in ipairs(D.Decorations) do d[def.id]=true end;local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=1000000,count=20,prestige=3,structures=s,decorations=d});p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(workspace.PrismWorld.Plots.Plot1)*CFrame.new(0,4.5,40));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Walk through entrance over owner inlay without jumping",
+      "lua": "local p=game.Players.LocalPlayer;local plot=workspace.PrismWorld.Plots.Plot1;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(L.Frame(plot)*CFrame.new(0,4.5,74));task.wait(.8);local hum=p.Character.Humanoid;hum.JumpPower=0;hum.JumpHeight=0;for _,z in ipairs({68,62,52,40}) do local target=L.World(plot,Vector3.new(0,1.1,z));local deadline=os.clock()+12;repeat hum:MoveTo(target);task.wait(.1) until (Vector3.new(p.Character.HumanoidRootPart.Position.X,0,p.Character.HumanoidRootPart.Position.Z)-Vector3.new(target.X,0,target.Z)).Magnitude<2 or os.clock()>deadline;assert((p.Character.HumanoidRootPart.Position-target).Magnitude<5,'Entrance or sign blocks walking at '..z) end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Walk to repositioned conservatory palms",
+      "lua": "local p=game.Players.LocalPlayer\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal plot=workspace.PrismWorld.Plots:FindFirstChild('Plot'..p:GetAttribute('PlotId'))\nlocal origin=plot:GetAttribute('Origin')\np:SetAttribute('QAWalking','running')\ntask.spawn(function()\n local reports={};local hum=p.Character:FindFirstChildOfClass('Humanoid');local root=p.Character.HumanoidRootPart\n hum.JumpPower=0;hum.JumpHeight=0;hum.AutoJumpEnabled=false\n local function move(point,label)\n  local initial=root.Position;local deadline=os.clock()+math.max(8,(point-root.Position).Magnitude/hum.WalkSpeed*3)\n  local moved=0\n  repeat\n   hum:MoveTo(point+Vector3.new(0,2.9,0));task.wait(.15)\n   local v=root.Position-point\n   if Vector3.new(v.X,0,v.Z).Magnitude<2.8 and math.abs(v.Y)<5 then return end\n  until os.clock()>deadline\n  error('Blocked walking '..label..' at '..tostring(L.Local(plot,root.Position))..' toward '..tostring(L.Local(plot,point)))\n end\n local ok,err=pcall(function()\n  local order={'garden'}\n  for _,id in ipairs(order) do\n   local dest=L.Interaction(C.ById[id]);local route=L.Route(L.Local(plot,root.Position),dest-Vector3.new(0,1.6,0))\n   for i,node in ipairs(route) do move(L.World(plot,node),id..' / node '..i) end\n   local distance=(root.Position-plot.Built[id].Interaction.Position).Magnitude\n   assert(distance<11,id..' not reachable within prompt distance')\n   table.insert(reports,{id=id,position=tostring(L.Local(plot,root.Position)),distance=distance,steps=#route})\n   p:SetAttribute('QAWalkCount',#reports);task.wait(.2)\n  end\n end)\n hum:MoveTo(root.Position)\n p:SetAttribute('QAWalkReport',game.HttpService:JSONEncode(reports));p:SetAttribute('QAWalking',ok and 'passed' or tostring(err));print('[Prism v3 walking] '..(ok and game.HttpService:JSONEncode(reports) or tostring(err)))\nend)\nreturn true\n",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Conservatory reachable without jumping",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;local s=p:GetAttribute('QAWalking');assert(s=='running' or s=='passed',s);return s=='passed'",
+      "timeout": 100
+    },
+    {
+      "name": "Hide HUD for conservatory review",
+      "model": "Client",
+      "lua": "game.Players.LocalPlayer.PlayerGui.PrismHUD.Enabled=false;return true"
+    },
+    {
+      "name": "Inspect conservatory placement",
+      "tool": "screen_capture",
+      "arguments": {
+        "capture_id": "ScreenCapture_54",
+        "camera_position": [
+          -156,
+          10,
+          -47
+        ],
+        "look_at_position": [
+          -169,
+          4,
+          -31
+        ]
+      }
+    }
+  ]
+}

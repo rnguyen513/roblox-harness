@@ -1,0 +1,68 @@
+{
+  "name": "V7 furnished district, vibrant installations and clear lift bays",
+  "steps": [
+    {
+      "name": "Start four-palace density check",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute(\"ProfileReady\")==true"
+    },
+    {
+      "name": "Position server fixture for ownership",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true"
+    },
+    {
+      "name": "Claim own plot",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(1);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true"
+    },
+    {
+      "name": "Claim acknowledged",
+      "model": "Server",
+      "timeout": 8,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"PlotId\")==1"
+    },
+    {
+      "name": "Populate all four palaces with twenty attractions each",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local D=require(game.ReplicatedStorage.Prism.Development);local S=require(game.ReplicatedStorage.Prism.Construction);local A=require(game.ReplicatedStorage.Prism.Architecture);local C=require(game.ReplicatedStorage.Prism.Config);local s,d={},{};for _,v in ipairs(D.Structures) do s[v.id]=true end;for _,v in ipairs(D.Decorations) do d[v.id]=true end;game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=100,count=20,hosted=12,prestige=3,structures=s,decorations=d});for i=2,4 do local plot=workspace.PrismWorld.Plots['Plot'..i];plot:SetAttribute('OwnerId',-100-i);plot:SetAttribute('GuestsWelcomed',12);for _,item in ipairs(C.Items) do A.BuildItem(plot,item,i-1) end;for _,def in ipairs(D.Decorations) do S.Furnish(plot,def,i-1) end;S.Apply(plot,s,d,i-1,20) end;return true"
+    },
+    {
+      "name": "All 80 models and 256 furnishings fit rotated architecture",
+      "lua": "local W=workspace.PrismWorld\nlocal L=require(game.ReplicatedStorage.Prism.Layout)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal D=require(game.ReplicatedStorage.Prism.Development)\nlocal report={models=0,furnishings=0,windows=0,foundations=0,screens=0}\nfor _,plot in ipairs(W.Plots:GetChildren()) do\n local frame=L.Frame(plot)\n assert(not plot.OwnerSign.CanCollide and not plot.OwnerSign.CanQuery)\n assert(plot.OwnerSign.Size.Y<.1 and plot.OwnerSign.Sign.Face==Enum.NormalId.Top)\n for _,plans in ipairs({plot.Blueprints,plot.DevelopmentSites}) do for _,p in ipairs(plans:GetDescendants()) do if p:IsA('BasePart') then assert(not p.CanCollide and not p.CanQuery,p:GetFullName()) end end end\n local solids={};local floors={}\n for _,part in ipairs(plot.Architecture:GetDescendants()) do if part:IsA('BasePart') then\n  if part.CanCollide and part.Transparency<.5 then table.insert(solids,part) end\n  if part.Name:find('foundation') or part.Name:find('main floor') or part.Name:find('gallery') or part.Name:find('landing') or part.Name=='Stairwell outer walk' then\n   if part.CanCollide and part.Size.Y<1.1 then\n    assert(part.CFrame.UpVector:Dot(Vector3.yAxis)>.999,'Tilted floor '..part.Name)\n    table.insert(floors,part);report.foundations+=1\n   end\n  end\n end end\n local rp=RaycastParams.new();rp.FilterType=Enum.RaycastFilterType.Include;rp.FilterDescendantsInstances=solids\n for _,part in ipairs(plot.Architecture:GetDescendants()) do if part:IsA('BasePart') and (part.Name=='Clear resort window' or part.Name=='Sky clear window') then\n  assert(part.Transparency>=.8);local axis=part.Size.X<part.Size.Z and part.CFrame.RightVector or part.CFrame.LookVector\n  assert(math.abs(axis.Y)<.001);assert(not workspace:Raycast(part.Position-axis*1.2,axis*2.4,rp),'Blocked window '..part:GetFullName());report.windows+=1\n end end\n local fp=RaycastParams.new();fp.FilterType=Enum.RaycastFilterType.Include;fp.FilterDescendantsInstances=floors\n for _,item in ipairs(C.Items) do\n  local model=plot.Built[item.id];report.models+=1\n  assert((model.Interaction.Position-L.World(plot,L.Interaction(item))).Magnitude<.01,'Misplaced interaction '..item.id)\n  assert(not model.Interaction.CanCollide and not model.Interaction.CanQuery)\n  assert(not model:FindFirstChild('Era signature'),'Detached era sign '..item.id)\n  local pt=L.Interaction(item);local hit=workspace:Raycast(L.World(plot,pt+Vector3.new(0,1,0)),Vector3.new(0,-6,0),fp)\n  assert(hit,'Unsupported interaction '..item.id)\n  for _,part in ipairs(model:GetDescendants()) do if part:IsA('BasePart') then\n   assert(part.Position.X==part.Position.X and part.Anchored,part:GetFullName())\n   if part.Name=='AnimatedScreen' then\n    assert(part.CFrame.LookVector:Dot(frame:VectorToWorldSpace(Vector3.zAxis))>.999,'Screen faces away from player')\n    report.screens+=1\n   elseif part.Name=='Nameplate' or part.Name=='MasteryPlaque' then assert(not part.CanCollide and not part.CanQuery,part.Name) end\n  end end\n end\n for _,def in ipairs(D.Decorations) do\n  local model=plot.Decorations[def.id];assert(model);report.furnishings+=1\n  local hit=workspace:Raycast(L.World(plot,def.pos+Vector3.new(0,1,0)),Vector3.new(0,-3,0),fp)\n  assert(hit,'Floating furnishing '..def.id)\n end\n -- Broad-phase boxes are inset to exclude legitimate trim touching the masonry.\n local op=OverlapParams.new();op.FilterType=Enum.RaycastFilterType.Include;op.FilterDescendantsInstances={plot.Architecture,plot.GrandStair};op.RespectCanCollide=true\n for _,group in ipairs({plot.Built,plot.Decorations}) do for _,model in ipairs(group:GetChildren()) do for _,part in ipairs(model:GetDescendants()) do\n  if part:IsA('BasePart') and part.Transparency<.9 then\n   local size=part.Size-Vector3.new(.15,.15,.15)\n   if math.min(size.X,size.Y,size.Z)>.05 then for _,hit in ipairs(workspace:GetPartBoundsInBox(part.CFrame,size,op)) do\n    if hit.Transparency<.9 and (hit.Name:lower():find('partition') or hit.Name:lower():find('wall') or hit.Name:lower():find('window') or hit.Name:lower():find('balustrade') or hit.Name:find('stair') or hit.Name:find('Stair')) then error(model.Name..'/'..part.Name..' intersects '..hit.Name) end\n   end end\n  end\n end end end\nend\nassert(report.models==80 and report.furnishings==256 and report.screens==32 and report.windows>600)\nassert(game.Lighting.LightingStyle==Enum.LightingStyle.Realistic and game.Lighting.EnvironmentSpecularScale==1)\nprint('[Prism spatial audit] '..game.HttpService:JSONEncode(report))\nfor _,plot in ipairs(W.Plots:GetChildren()) do for _,m in ipairs(plot.Built:GetChildren()) do assert(m:GetAttribute('VibrantLighting'));local n=0;for _,o in ipairs(m:GetDescendants()) do if o:IsA('PointLight') and o.Name=='InstallationGlow' then n+=1 end end;assert(n>=2,m.Name) end;assert(plot.Architecture:FindFirstChild('HospitalityInterior'));for _,o in ipairs(plot.Architecture:GetChildren()) do if o.Name=='Lift platform' then local pos=L.Local(plot,o.Position);assert(math.abs(pos.X)<.01 and math.abs(pos.Z+63)<.01) end end end;return true\n",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "All eighty attractions replicated",
+      "model": "Client",
+      "timeout": 15,
+      "lua": "local total=0;for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do total+=#plot.Built:GetChildren() end;return total==80"
+    },
+    {
+      "name": "Sample actual client frame times at full density",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(workspace.PrismWorld.Plots.Plot1)*CFrame.new(12,4.5,22));task.wait(1);task.spawn(function()\n task.wait(3);local frames={};local parts=0;for _,v in ipairs(workspace.PrismWorld:GetDescendants()) do if v:IsA(\"BasePart\") then parts+=1 end end\n for i=1,240 do table.insert(frames,game:GetService(\"RunService\").RenderStepped:Wait()) end\n table.sort(frames);local result={frames=#frames,baseParts=parts,attractions=80,medianFPS=1/frames[120],p95FrameMs=frames[228]*1000,memoryMB=game:GetService(\"Stats\"):GetTotalMemoryUsageMb()}\n print(\"[Prism density] \"..game:GetService(\"HttpService\"):JSONEncode(result));game.Players.LocalPlayer:SetAttribute(\"QADensityPassed\",result.medianFPS>=20 and result.p95FrameMs<150)\nend);return true"
+    },
+    {
+      "name": "Four completed palaces remain interactive in this Studio environment",
+      "model": "Client",
+      "timeout": 45,
+      "lua": "return game.Players.LocalPlayer:GetAttribute(\"QADensityPassed\")==true"
+    },
+    {
+      "name": "UI stays clear of chat and inside the screen",
+      "model": "Client",
+      "timeout": 5,
+      "lua": "local c=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas;local chat=game.TextChatService.ChatInputBarConfiguration;return c.Wallet.AbsolutePosition.Y>=chat.AbsolutePosition.Y+chat.AbsoluteSize.Y+8 and c.Objective.AbsolutePosition.Y+c.Objective.AbsoluteSize.Y<c.Host.AbsolutePosition.Y and c.Navigation.AbsolutePosition.X+c.Navigation.AbsoluteSize.X<workspace.CurrentCamera.ViewportSize.X"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": "0.10.2-slam-damage",
+  "changes": [
+    "Only spawn landings wipe all deployed NPCs",
+    "Regular slams deal level-scaled damage within the marked area; sufficiently armored soldiers survive"
+  ],
+  "suites": [
+    {
+      "suite": "Regular slams, spawn landing and army capacity",
+      "passed": true,
+      "checks": 18,
+      "evidence": "artifacts/epic-boss-battle-v0102/seismic-cap-report.json"
+    },
+    {
+      "suite": "studio-source-verification",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0102/studio-source-verification.json"
+    },
+    {
+      "suite": "full-build-validation",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0102/full-build-validation.json"
+    },
+    {
+      "suite": "Private publication confirmed",
+      "passed": true,
+      "evidence": "artifacts/epic-boss-battle-v0102/publication.png"
+    }
+  ],
+  "inheritedValidation": "docs/validation-v0101.json",
+  "profileStore": "EpicBossBattle_FusionReset_20261008",
+  "progressReset": false,
+  "limitations": [
+    "Single-client Studio integration test."
+  ],
+  "checkpoint": {
+    "archive": "artifacts/checkpoints/epic-boss-battle-v0.10.2-slam-damage.tar.gz",
+    "nativePlaceSha256": "a46783463c525c9810e24c5f44c68dbb1d5b060b37c2bc5c4a4f13af53ac52f4"
+  }
+}

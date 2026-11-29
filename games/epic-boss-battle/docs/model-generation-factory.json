@@ -1,0 +1,101 @@
+[
+  {
+    "id": "OreHopper",
+    "triangles": 9500,
+    "size": {
+      "x": 12,
+      "y": 10,
+      "z": 12
+    },
+    "prompt": "Detailed industrial ore hopper machine, square steel funnel full of rough ore, heavy riveted gunmetal panels, hydraulic side pistons, mechanical crusher teeth, copper motor housings and short conveyor chute at front. Sci-fi military factory equipment, no ground.",
+    "job": {
+      "jobId": "752eb026-b4d0-4b08-bbd6-5a14f80705fb",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "bb03d0b7-d2fc-4599-a0c8-74d2ce904407",
+          "generationName": "Detailed industrial ore hopper machine, square steel funnel full of rough ore, heavy riveted gunmetal panels, hydraulic side pistons, mechanical crusher teeth, copper motor housings and short conveyor chute at front. Sci-fi military factory equipment, no ground.",
+          "publishedAssetId": "129456390997960",
+          "tag": "Assistant-f7f6292f-0313-4f4e-bd7f-888b171b19b7"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Detailed industrial ore hopper machine, square steel funnel full of rough ore, heavy riveted gunmetal panels, hydraulic side pistons, mechanical crusher teeth, copper motor housings and short conveyor chute at front. Sci-fi military factory equipment, no ground.\",\"tag\":\"Assistant-f7f6292f-0313-4f4e-bd7f-888b171b19b7\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "ArcFurnace",
+    "triangles": 11000,
+    "size": {
+      "x": 13,
+      "y": 14,
+      "z": 12
+    },
+    "prompt": "Industrial sci-fi arc smelting furnace, squat cylindrical steel vessel with layered reinforced armor, copper coolant pipes, glowing orange furnace door, pressure gauges, valves, exhaust stacks and casting chute. Detailed worn military foundry equipment, no ground.",
+    "job": {
+      "jobId": "1f3b467f-ccd4-4646-b80c-9ef93dd13d8c",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "5f568b6f-3b1e-4e23-8f7d-f075f8b90459",
+          "generationName": "Industrial sci-fi arc smelting furnace, squat cylindrical steel vessel with layered reinforced armor, copper coolant pipes, glowing orange furnace door, pressure gauges, valves, exhaust stacks and casting chute. Detailed worn military foundry equipment, no ground.",
+          "publishedAssetId": "91675779324205",
+          "tag": "Assistant-ab7ea9fb-a7df-478a-adc4-a575caf5cadc"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Industrial sci-fi arc smelting furnace, squat cylindrical steel vessel with layered reinforced armor, copper coolant pipes, glowing orange furnace door, pressure gauges, valves, exhaust stacks and casting chute. Detailed worn military foundry equipment, no ground.\",\"tag\":\"Assistant-ab7ea9fb-a7df-478a-adc4-a575caf5cadc\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "FusionPlant",
+    "triangles": 11000,
+    "size": {
+      "x": 13,
+      "y": 14,
+      "z": 12
+    },
+    "prompt": "Detailed industrial military fusion reactor machine, armored cylindrical core, luminous cyan energy chamber, thick steel containment rings, copper coolant pipes, ribbed heat exchangers, pressure valves and power cables. Serious sci-fi factory equipment, no ground.",
+    "job": {
+      "jobId": "2fe4e64c-926c-421b-8b71-c3e1a218dd1c",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "822a34d0-ae7b-41f6-812f-4164144f9759",
+          "generationName": "Detailed industrial military fusion reactor machine, armored cylindrical core, luminous cyan energy chamber, thick steel containment rings, copper coolant pipes, ribbed heat exchangers, pressure valves and power cables. Serious sci-fi factory equipment, no ground.",
+          "publishedAssetId": "105015552340033",
+          "tag": "Assistant-256dcdb0-09e9-401d-8645-a977c54e96c0"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Detailed industrial military fusion reactor machine, armored cylindrical core, luminous cyan energy chamber, thick steel containment rings, copper coolant pipes, ribbed heat exchangers, pressure valves and power cables. Serious sci-fi factory equipment, no ground.\",\"tag\":\"Assistant-256dcdb0-09e9-401d-8645-a977c54e96c0\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

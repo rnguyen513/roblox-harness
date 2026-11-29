@@ -1,0 +1,444 @@
+{
+  "name": "Prism Palace 4.0 modern catalog, contextual physical interactions and milestone UI",
+  "steps": [
+    {
+      "name": "Start modern resort test",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Modern modules, catalog and contextual dock load",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ProfileReady') and p.PlayerGui:FindFirstChild('PrismHUD') and p.PlayerGui.PrismHUD.Canvas:FindFirstChild('InteractionDock')~=nil",
+      "model": "Client",
+      "timeout": 20
+    },
+    {
+      "name": "Generated furniture meshes and textures load in the client",
+      "model": "Client",
+      "timeout": 0,
+      "lua": "local assets=game.ReplicatedStorage:FindFirstChild('PrismAssets');assert(assets and assets.LoungeChair and assets.Monstera);local failed={};game:GetService('ContentProvider'):PreloadAsync({assets},function(id,status) if status~=Enum.AssetFetchStatus.Success then table.insert(failed,id..' '..status.Name) end end);assert(#failed==0,table.concat(failed,', '));return true"
+    },
+    {
+      "name": "Four unowned estates and original-style resort gardens",
+      "lua": "assert(workspace:GetAttribute('PrismVersion')=='prism-4.0');assert(workspace.PrismWorld.ResortGardens:FindFirstChild('Prism garden sculpture'));for _,p in ipairs(workspace.PrismWorld.Plots:GetChildren()) do assert(p.Architecture:FindFirstChild('ModernDetails')) end;return true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Click Navigation.Catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Catalog"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Visual catalog has twenty illustrated tiles",
+      "lua": "local p=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel;assert(p.Visible);local n=0;for _,x in ipairs(p.Items:GetChildren()) do if x:IsA('TextButton') then n+=1;assert(x.Art:FindFirstChild('Illustration')) end end;return n==20",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Search",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Search"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Type bar",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "textInput",
+            "text_inputs": "bar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Typed search displays only the Citrus Bar",
+      "lua": "local p=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel;local n=0;for _,x in ipairs(p.Items:GetChildren()) do if x:IsA('TextButton') and x.Visible then n+=1;assert(x.Name=='bar') end end;return n==1 and p.Search.Text:lower()=='bar'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Items.bar",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Items.bar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Selected tile updates the model preview without remote purchase",
+      "lua": "local p=game.Players.LocalPlayer;local c=p.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel;return c.PreviewName.Text=='The Citrus Bar' and c.Preview.PreviewWorld:FindFirstChild('bar',true)~=nil and p:GetAttribute('BuiltCount')==0",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Search",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Search"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Type zzzz",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "textInput",
+            "text_inputs": "zzzz"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Empty search has an explicit empty state",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Items.Empty.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Close",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click Navigation.Catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Catalog"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.FilterNEXT",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.FilterNEXT"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Next filter exposes exactly the first installation",
+      "lua": "local items=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Items;local n=0;for _,x in ipairs(items:GetChildren()) do if x:IsA('TextButton') and x.Visible then n+=1;assert(x.Name=='slots') end end;return n==1",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Close",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Approach entrance for real contextual claim",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Only claim card is presented",
+      "lua": "local c=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas;return c.InteractionDock.Visible and c.InteractionDock:GetAttribute('PromptName')=='ClaimPrompt'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Hold InteractionDock.Interact",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonDown",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock.Interact"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 850
+          },
+          {
+            "action": "mouseButtonUp",
+            "mouse_button": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pointer hold claims on server and enters office",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('PlotId')==1 and p.Character.HumanoidRootPart.Position.X< -175",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Prepare player at guest services",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.HostDesk.Position+Vector3.new(0,1.5,4)));return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Guest card shows reward before input",
+      "lua": "local d=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock;return d.Visible and d:GetAttribute('PromptName')=='HostPrompt' and d.Action.Text:find('%+')~=nil",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Hold InteractionDock.Interact",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonDown",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock.Interact"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 850
+          },
+          {
+            "action": "mouseButtonUp",
+            "mouse_button": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Manual income is server credited",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute('Cash')==285 and p:GetAttribute('GuestsHosted')==1",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Guest cooldown is visible in same card",
+      "lua": "local d=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock;return d.Visible and d.Action.Text:find('Next guest in')~=nil",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Fixture funding preserves genuine purchase path",
+      "lua": "return game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',game.Players:GetPlayers()[1],{cash=1000,count=0})",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Move to real installation anchor",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.Blueprints.slots.Anchor.Position+Vector3.new(0,1.5,2)));return true",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Installation card has physical build prompt",
+      "lua": "local d=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock;return d.Visible and d:GetAttribute('PromptName')=='BuildPrompt'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Hold InteractionDock.Interact",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonDown",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock.Interact"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "mouseButtonUp",
+            "mouse_button": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Purchase produces modern station and correct cash deduction",
+      "lua": "local p=game.Players:GetPlayers()[1];local m=workspace.PrismWorld.Plots.Plot1.Built:FindFirstChild('slots');return p:GetAttribute('BuiltCount')==1 and p:GetAttribute('Cash')>=700 and p:GetAttribute('Cash')<800 and m and m:GetAttribute('ModernFinish')==true and m:FindFirstChild('Rounded cabinet edge')~=nil",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Owned attraction replaces build card with play card",
+      "lua": "local d=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock;return d.Visible and d:GetAttribute('PromptName')=='PlayPrompt'",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click InteractionDock.Interact",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.InteractionDock.Interact"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pointer play opens activity and hides world interaction card",
+      "lua": "local p=game.Players.LocalPlayer;local c=p.PlayerGui.PrismHUD.Canvas;return p:GetAttribute('ActivityId')=='slots' and c.ActivityShade.Visible and not c.InteractionDock.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click ActivityShade.ActivityPanel.Close",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.ActivityShade.ActivityPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel restores exploration and contextual play",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ActivityId')==nil and workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and p.PlayerGui.PrismHUD.Canvas.InteractionDock.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click Navigation.Catalog",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Catalog"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.FilterOPEN",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.FilterOPEN"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open filter keeps exactly the owned attraction",
+      "lua": "local items=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Items;local n=0;for _,x in ipairs(items:GetChildren()) do if x:IsA('TextButton') and x.Visible then n+=1;assert(x.Name=='slots') end end;return n==1",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Click MenuShade.BuildPanel.Close",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.BuildPanel.Close"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click Navigation.Goals",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Goals"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Milestones contain progress bars and contextual icons",
+      "lua": "local p=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.GoalsPanel;return p.Visible and p.Goals.boutique.Track.Fill.Size.X.Offset>0 and p.Goals.boutique.Icon:FindFirstChild('Illustration')~=nil",
+      "model": "Client",
+      "timeout": 8
+    }
+  ]
+}

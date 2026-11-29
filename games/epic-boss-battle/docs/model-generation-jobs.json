@@ -1,0 +1,134 @@
+[
+  {
+    "id": "Rifleman",
+    "triangles": 6500,
+    "size": {
+      "x": 3,
+      "y": 6,
+      "z": 3
+    },
+    "prompt": "Armored military sci-fi infantry rifleman, dark olive ceramic armor, helmet with narrow cyan visor, tactical backpack, detailed boots and gloves, holding a compact futuristic rifle. Serious realistic game character, standing upright, no pedestal.",
+    "job": {
+      "jobId": "750fd25d-2164-4c23-95d3-ef51a466eed0",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "f845b523-be24-47cf-989d-2cfc20d0c69d",
+          "generationName": "Armored military sci-fi infantry rifleman, dark olive ceramic armor, helmet with narrow cyan visor, tactical backpack, detailed boots and gloves, holding a compact futuristic rifle. Serious realistic game character, standing upright, no pedestal.",
+          "publishedAssetId": "80855630113360",
+          "tag": "Assistant-fa7074d0-3d26-48dd-86b8-043ea11f4d1c"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Armored military sci-fi infantry rifleman, dark olive ceramic armor, helmet with narrow cyan visor, tactical backpack, detailed boots and gloves, holding a compact futuristic rifle. Serious realistic game character, standing upright, no pedestal.\",\"tag\":\"Assistant-fa7074d0-3d26-48dd-86b8-043ea11f4d1c\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "SiegeTank",
+    "triangles": 9500,
+    "size": {
+      "x": 7,
+      "y": 4,
+      "z": 11
+    },
+    "prompt": "Detailed futuristic siege tank, low angular gunmetal hull, heavy segmented tracks, reinforced turret with a long cannon, reactive armor plates, copper vents, subtle cyan optics, worn military paint. Serious hard-surface game vehicle, no ground or pedestal.",
+    "job": {
+      "jobId": "13c617d2-bf5e-445c-823c-8be48235eafe",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "d8ff4d3b-5fe5-4ef9-8c5c-930392c5703d",
+          "generationName": "Detailed futuristic siege tank, low angular gunmetal hull, heavy segmented tracks, reinforced turret with a long cannon, reactive armor plates, copper vents, subtle cyan optics, worn military paint. Serious hard-surface game vehicle, no ground or pedestal.",
+          "publishedAssetId": "137122989398271",
+          "tag": "Assistant-c2a2e2eb-532e-41e4-8cd6-9be1d8b998b7"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Detailed futuristic siege tank, low angular gunmetal hull, heavy segmented tracks, reinforced turret with a long cannon, reactive armor plates, copper vents, subtle cyan optics, worn military paint. Serious hard-surface game vehicle, no ground or pedestal.\",\"tag\":\"Assistant-c2a2e2eb-532e-41e4-8cd6-9be1d8b998b7\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "TitanLegs",
+    "triangles": 9500,
+    "size": {
+      "x": 20,
+      "y": 26,
+      "z": 16
+    },
+    "prompt": "Pair of massive industrial armored robot legs and pelvis, broad mechanical feet, layered gunmetal shin armor, exposed hydraulic pistons, heavy knee joints, copper cabling and worn metal. Standing upright. No torso, arms, head, ground or pedestal.",
+    "job": {
+      "jobId": "b52abc99-1224-4e47-9d46-0e14c30a771a",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "58f4540e-3282-42d9-8be9-9b8f9d7d9d05",
+          "generationName": "Pair of massive industrial armored robot legs and pelvis, broad mechanical feet, layered gunmetal shin armor, exposed hydraulic pistons, heavy knee joints, copper cabling and worn metal. Standing upright. No torso, arms, head, ground or pedestal.",
+          "publishedAssetId": "112060306744654",
+          "tag": "Assistant-fe67dadd-f289-48b9-9518-c3ca1965d361"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Pair of massive industrial armored robot legs and pelvis, broad mechanical feet, layered gunmetal shin armor, exposed hydraulic pistons, heavy knee joints, copper cabling and worn metal. Standing upright. No torso, arms, head, ground or pedestal.\",\"tag\":\"Assistant-fe67dadd-f289-48b9-9518-c3ca1965d361\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "id": "ReaverBody",
+    "triangles": 14000,
+    "size": {
+      "x": 27,
+      "y": 30,
+      "z": 18
+    },
+    "prompt": "Upper body of a threatening alien siege robot, jagged black armored chest, red glowing reactor, narrow brutal helmet, enormous angular shoulder cannon pods and mechanical arms, exposed steel hydraulics. Serious military sci-fi boss, no legs or pedestal.",
+    "job": {
+      "jobId": "b1df891e-93fc-4130-be15-21d0376d59bc",
+      "status": "Running"
+    },
+    "studio": "99d74717-c4ce-49a4-9c45-6f5a6332efe6",
+    "result": {
+      "status": "Completed",
+      "jobResult": {
+        "structuredContent": {
+          "generationId": "66807722-9472-4a9b-9f19-323bab5802d0",
+          "generationName": "Upper body of a threatening alien siege robot, jagged black armored chest, red glowing reactor, narrow brutal helmet, enormous angular shoulder cannon pods and mechanical arms, exposed steel hydraulics. Serious military sci-fi boss, no legs or pedestal.",
+          "publishedAssetId": "110368179250751",
+          "tag": "Assistant-7b11bfb0-8175-41bb-91d3-94fb0e28d095"
+        },
+        "content": [
+          {
+            "text": "{\"generationName\":\"Upper body of a threatening alien siege robot, jagged black armored chest, red glowing reactor, narrow brutal helmet, enormous angular shoulder cannon pods and mechanical arms, exposed steel hydraulics. Serious military sci-fi boss, no legs or pedestal.\",\"tag\":\"Assistant-7b11bfb0-8175-41bb-91d3-94fb0e28d095\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

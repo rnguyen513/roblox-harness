@@ -1,0 +1,190 @@
+{
+  "name": "Tour accessibility, respawn and vacant claim reset",
+  "steps": [
+    {
+      "name": "Suppress auto tour for explicit accessibility checks",
+      "lua": "workspace:SetAttribute('PrismSkipTutorial',true);return true",
+      "model": "Edit",
+      "timeout": 15
+    },
+    {
+      "name": "Start session",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "local p=game.Players.LocalPlayer;return p:GetAttribute('ProfileReady') and p.PlayerGui:FindFirstChild('PrismHUD')~=nil",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Claim markers reset for all rotated plots",
+      "lua": "local B=require(game.ReplicatedStorage.Prism.Construction);for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do local copy=plot:Clone();copy.Parent=workspace;copy:SetAttribute('OwnerId',123);B.Apply(copy,{},{},0,0);assert(copy.ClaimPad.Transparency==1 and not copy.ClaimPad.ClaimPrompt.Enabled);copy:SetAttribute('OwnerId',0);B.Apply(copy,{},{},0,0);assert(copy.ClaimPad.Transparency==0 and copy.ClaimPad.ClaimPrompt.Enabled);for _,v in ipairs(copy.ClaimPad:GetDescendants()) do if v:IsA('SurfaceGui') then assert(v.Enabled) end end;copy:Destroy() end;return true",
+      "model": "Server",
+      "timeout": 15
+    },
+    {
+      "name": "Open settings",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Settings"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enable reduced motion",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Motion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Replay with reduced motion",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Tour"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Preview ready",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('TourStep')==1",
+      "model": "Client",
+      "timeout": 30
+    },
+    {
+      "name": "Advance directly to cyan tile",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismTutorial.Canvas.Story.Next"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reduced motion has no camera tween",
+      "lua": "local p=game.Players.LocalPlayer;assert(p:GetAttribute('TourStep')==2);local c=workspace.CurrentCamera;local before=c.CFrame;task.wait(.6);assert((c.CFrame.Position-before.Position).Magnitude<.001);local plot=workspace.PrismTourPreview.Plots.Showroom;local L=require(game.ReplicatedStorage.Prism.Layout);assert((c.CFrame.Position-L.World(plot,Vector3.new(12,9,58))).Magnitude<.01);return true",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Skip accessible tour",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismTutorial.Canvas.Skip"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Restore prompt service and camera",
+      "lua": "return not workspace:FindFirstChild('PrismTourPreview') and workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and game.ProximityPromptService.Enabled",
+      "model": "Client",
+      "timeout": 15
+    },
+    {
+      "name": "Open settings again",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.Navigation.Settings"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open tour before character respawn",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.SettingsPanel.Tour"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Preview ready again",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('TourStep')==1",
+      "model": "Client",
+      "timeout": 30
+    },
+    {
+      "name": "Respawn player during tour",
+      "lua": "game.Players:GetPlayers()[1]:LoadCharacter();return true",
+      "model": "Server",
+      "timeout": 15
+    },
+    {
+      "name": "Respawn cleans preview and restores controls",
+      "lua": "local p=game.Players.LocalPlayer;return p.Character and p.Character:FindFirstChild('Humanoid') and not p:GetAttribute('TourActive') and not workspace:FindFirstChild('PrismTourPreview') and not workspace:FindFirstChild('PrismTourGuests') and p.PlayerGui.PrismHUD.Enabled and workspace.CurrentCamera.CameraType==Enum.CameraType.Custom and game.ProximityPromptService.Enabled",
+      "model": "Client",
+      "timeout": 25
+    },
+    {
+      "name": "Stop accessibility preview",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": false
+      }
+    },
+    {
+      "name": "Remove test-only override",
+      "lua": "workspace:SetAttribute('PrismSkipTutorial',nil);return true",
+      "model": "Edit",
+      "timeout": 15
+    },
+    {
+      "name": "Leave fresh tour ready for capture",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Fresh tutorial displays normally",
+      "lua": "return game.Players.LocalPlayer:GetAttribute('TourStep')==1",
+      "model": "Client",
+      "timeout": 35
+    }
+  ]
+}

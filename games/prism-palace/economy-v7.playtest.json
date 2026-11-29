@@ -1,0 +1,74 @@
+{
+  "name": "New offline economy labels and atomic persistence regression",
+  "steps": [
+    {
+      "name": "Start four-floor regression",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position server-owned fixture at rotated claim pad",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach rotated plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(.8);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Persistence leases and failure retries at new offline rates",
+      "model": "Server",
+      "lua": "local P=require(game.ServerScriptService.PrismServer.ProfileStore)\nlocal C=require(game.ReplicatedStorage.Prism.Config)\nlocal Http=game:GetService(\"HttpService\")\nlocal function clone(v) return v and Http:JSONDecode(Http:JSONEncode(v)) or nil end\nlocal now=100000\nlocal data={};local calls=0;local failures=0;local ambiguous=false\nlocal store={}\nfunction store:UpdateAsync(key,fn)\n calls+=1\n if failures>0 then failures-=1;error(\"simulated transient network error\") end\n local value=fn(clone(data[key]))\n if value~=nil then data[key]=clone(value) end\n if ambiguous then ambiguous=false;error(\"simulated lost acknowledgement after committed write\") end\n return clone(value)\nend\nlocal checks={}\nlocal function check(name,truth) assert(truth,name);table.insert(checks,name) end\nlocal function session(id) return P.new(store,id,function() return now end,function() end) end\nlocal a=session(\"A\")\nlocal fresh,why,receipt=a:Load(\"new\")\ncheck(\"new profiles start at $250 without offline credit\",fresh.cash==250 and receipt.amount==0 and not why)\ncheck(\"exclusive active lease blocks a second server\",select(2,session(\"B\"):Load(\"new\"))==\"locked\")\nfresh.cash=120;fresh.count=1;fresh.theme=4;fresh.mastery.slots=3;fresh.goals.firstgame=true;fresh.rounds=1\ncheck(\"save and release succeeds\",a:Save(\"new\",fresh,true))\ncheck(\"record stores progress and no active lease\",data.new.cash==120 and data.new.count==1 and not data.new.lock)\nnow+=3600\nlocal b=session(\"B\");local back,_,idle=b:Load(\"new\")\ncheck(\"one hour offline earns exactly 1 percent of $5/sec\",idle.amount==180 and back.cash==300 and idle.seconds==3600)\ncheck(\"mastery and goals survive a new session\",back.mastery.slots==3 and back.goals.firstgame and back.rounds==1)\ncheck(\"house style persists across sessions\",back.theme==4)\nlocal twice=b:Load(\"new\")\ncheck(\"repeated load cannot double-credit away income\",twice.cash==300)\ncheck(\"stale session cannot overwrite current owner\",not a:Save(\"new\",fresh,false) and data.new.cash==300)\nback.cash=5000;back.prestige=1\ncheck(\"checkpoint refreshes lease\",b:Save(\"new\",back,false))\ncheck(\"checkpoint leaves lease held\",data.new.lock.owner==\"B\")\nnow+=40\ncheck(\"lease is healthy before expiry\",b:Healthy(\"new\"))\ncheck(\"release writes latest cash\",b:Save(\"new\",back,true))\nnow+=100\nlocal c=session(\"C\");local crowned,_,away=c:Load(\"new\")\ncheck(\"prestige is included in offline rate with final integer rounding\",away.amount==12 and crowned.cash==5012 and C.Income(1,1)==6)\nc:Save(\"new\",crowned,true)\ndata.legacy={cash=222,count=3,prestige=2,hosted=10}\nlocal migrated,_,oldReceipt=session(\"legacy\"):Load(\"legacy\")\ncheck(\"legacy v1 profiles migrate without invented time away\",migrated.cash==222 and oldReceipt.amount==0 and migrated.schema==4)\ndata.future={cash=80,count=1,lastSeen=now+500}\nlocal future,_,futureReceipt=session(\"future\"):Load(\"future\")\ncheck(\"clock rollback grants no negative income\",future.cash==80 and futureReceipt.amount==0)\ndata.corrupt={cash=\"bad\",count=999,prestige=-3,mastery={slots=99,poker=-2}}\nlocal safe=session(\"safe\"):Load(\"corrupt\")\ncheck(\"corrupt fields are sanitized\",safe.cash==250 and safe.count==20 and safe.prestige==0 and safe.mastery.slots==3 and safe.mastery.poker==0)\ndata.retry={cash=100,count=1,lastSeen=now-100}\nfailures=2\nlocal retry=session(\"retry\");local retried,_,retryReceipt=retry:Load(\"retry\")\ncheck(\"transient load failures retry without data loss\",retried.cash==105 and retryReceipt.amount==5)\nretry:Save(\"retry\",retried,true)\ndata.ambiguous={cash=500,count=1,lastSeen=now-80};ambiguous=true\nlocal amb,_,ambReceipt=session(\"amb\"):Load(\"ambiguous\")\ncheck(\"ambiguous committed load credits offline income exactly once\",amb.cash==504 and ambReceipt.amount==4 and data.ambiguous.cash==504)\nlocal releaseSession=session(\"release-retry\");local releaseData=releaseSession:Load(\"release-retry\")\nreleaseData.cash=777;ambiguous=true\ncheck(\"ambiguous committed release is idempotent\",releaseSession:Save(\"release-retry\",releaseData,true) and data[\"release-retry\"].cash==777 and data[\"release-retry\"].lock==nil)\ncheck(\"released writer stays released after a retry\",not releaseSession:Save(\"release-retry\",releaseData,false))\ndata.expired={cash=100,count=1,lastSeen=now-200,lock={owner=\"dead-server\",expires=now-1}}\nlocal recovered=session(\"recovery\"):Load(\"expired\")\ncheck(\"expired crashed-server lease can be recovered\",recovered.cash==110 and data.expired.lock.owner==\"recovery\")\nlocal dead=session(\"dead\");local dd=dead:Load(\"dead\");now+=181\ncheck(\"expired local lease is unhealthy\",not dead:Healthy(\"dead\"))\ncheck(\"expired writer cannot save\",not dead:Save(\"dead\",dd,false))\nfailures=4;local nilData,errorKind=session(\"outage\"):Load(\"outage\")\ncheck(\"persistent service outage fails closed without overwriting\",nilData==nil and errorKind==\"unavailable\" and data.outage==nil)\nprint(\"[Prism persistence] \"..Http:JSONEncode({passed=#checks,checks=checks,storeCalls=calls}));return #checks==25\n"
+    },
+    {
+      "name": "Set saved prestige 0",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,count=1,prestige=0,hosted=2,structures={foundation=true}});return true"
+    },
+    {
+      "name": "UI displays 1 percent away income",
+      "model": "Client",
+      "timeout": 8,
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismHUD;local found=false;local hour=false;for _,o in ipairs(g:GetDescendants()) do if o:IsA('TextLabel') then if o.Text:find('1% while away',1,true) then found=true end;if o.Text:find('/ hour away',1,true) then hour=true end;assert(not o.Text:find('25% while away',1,true)) end end;return found and hour"
+    },
+    {
+      "name": "Set saved prestige 1",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,count=1,prestige=1,hosted=2,structures={foundation=true}});return true"
+    },
+    {
+      "name": "UI displays 2 percent away income",
+      "model": "Client",
+      "timeout": 8,
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismHUD;local found=false;local hour=false;for _,o in ipairs(g:GetDescendants()) do if o:IsA('TextLabel') then if o.Text:find('2% while away',1,true) then found=true end;if o.Text:find('/ hour away',1,true) then hour=true end;assert(not o.Text:find('25% while away',1,true)) end end;return found and hour"
+    },
+    {
+      "name": "Set saved prestige 3",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,count=1,prestige=3,hosted=2,structures={foundation=true}});return true"
+    },
+    {
+      "name": "UI displays 4 percent away income",
+      "model": "Client",
+      "timeout": 8,
+      "lua": "local g=game.Players.LocalPlayer.PlayerGui.PrismHUD;local found=false;local hour=false;for _,o in ipairs(g:GetDescendants()) do if o:IsA('TextLabel') then if o.Text:find('4% while away',1,true) then found=true end;if o.Text:find('/ hour away',1,true) then hour=true end;assert(not o.Text:find('25% while away',1,true)) end end;return found and hour"
+    }
+  ]
+}

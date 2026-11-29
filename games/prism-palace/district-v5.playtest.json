@@ -1,0 +1,294 @@
+{
+  "name": "Mirrored plots, clear glazing, saved construction and hidden district visitors",
+  "steps": [
+    {
+      "name": "Start mirrored plot and district tests",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Player ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position at east-facing entrance",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(CFrame.new(plot.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Claim mirrored plot with real key",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1100
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mirrored ownership assigned",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return p:GetAttribute('PlotId')==2",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Restore mirrored fully furnished four-floor estate",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local D=require(game.ReplicatedStorage.Prism.Development);local s,d={},{};for _,v in ipairs(D.Structures) do s[v.id]=true end;for _,v in ipairs(D.Decorations) do d[v.id]=true end;q:Invoke('restore',p,{schema=4,count=20,prestige=2,structures=s,decorations=d});return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Every station interaction follows rotated spatial contract",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);for _,item in ipairs(require(game.ReplicatedStorage.Prism.Config).Items) do assert((plot.Built[item.id].Interaction.Position-L.World(plot,L.Interaction(item))).Magnitude<.01,item.id) end;return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Windows are transparent and aperture centers remain clear",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local opaque={};for _,o in ipairs(plot:GetDescendants()) do if o:IsA('BasePart') and o.Transparency<.5 then table.insert(opaque,o) end end;local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances=opaque;local n=0;for _,o in ipairs(plot.Architecture:GetDescendants()) do if o:IsA('BasePart') and (o.Name=='Clear resort window' or o.Name=='Sky clear window') then assert(o.Transparency>=.8);local axis=o.Size.X<o.Size.Z and o.CFrame.RightVector or o.CFrame.LookVector;local hit=workspace:Raycast(o.Position-axis*1.2,axis*2.4,params);assert(not hit,o:GetFullName()..' blocked by '..(hit and hit.Instance.Name or ''));n+=1 end end;assert(n>140);return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Mirrored entry door opens on physical approach",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(L.Frame(plot)*CFrame.new(0,4.5,62));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Automatic doors acknowledge rotated entrance",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return plot:GetAttribute('EntranceOpen')==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Move away from entrance",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);p.Character:PivotTo(L.Frame(plot)*CFrame.new(0,4.5,25));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Mirrored entrance closes again",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return plot:GetAttribute('EntranceOpen')==false",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Atomic save/rejoin retains structural and decorative maps",
+      "lua": "local P=require(game.ServerScriptService.PrismServer.ProfileStore);local H=game.HttpService;local raw;local store={};function store:UpdateAsync(key,fn) local next=fn(raw and H:JSONDecode(H:JSONEncode(raw)));if next then raw=H:JSONDecode(H:JSONEncode(next)) end;return next end;local first=P.new(store,'first',function() return 100000 end,function() end);local d=first:Load('fixture');d.count=20;d.cash=1234;d.structures={roof=true,office=true,elevator=true};d.decorations={decor1_1=true,suite4_8=true};d.secrets={['3']=true};assert(first:Save('fixture',d,true));local second=P.new(store,'second',function() return 103600 end,function() end);local back,why,receipt=second:Load('fixture');assert(back and not why and back.structures.roof and back.structures.foundation and back.decorations.suite4_8 and back.secrets['3']);assert(receipt.amount==math.floor(require(game.ReplicatedStorage.Prism.Config).Income(20,0)*.25*3600));assert(second:Save('fixture',back,true));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach hidden visitor 1",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local secret=workspace.PrismWorld.DistrictSecrets.Secret1:FindFirstChild('Tiny golden visitor');p.Character:PivotTo(CFrame.new(secret.Position+Vector3.new(0,3,2)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Inspect hidden visitor 1",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Discovery 1 recorded on server",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return q:Invoke('snapshot',p).secrets['1']==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Approach hidden visitor 2",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local secret=workspace.PrismWorld.DistrictSecrets.Secret2:FindFirstChild('Tiny golden visitor');p.Character:PivotTo(CFrame.new(secret.Position+Vector3.new(0,3,2)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Inspect hidden visitor 2",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Discovery 2 recorded on server",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return q:Invoke('snapshot',p).secrets['2']==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Approach hidden visitor 3",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local secret=workspace.PrismWorld.DistrictSecrets.Secret3:FindFirstChild('Tiny golden visitor');p.Character:PivotTo(CFrame.new(secret.Position+Vector3.new(0,3,2)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Inspect hidden visitor 3",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Discovery 3 recorded on server",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return q:Invoke('snapshot',p).secrets['3']==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Approach hidden visitor 4",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local secret=workspace.PrismWorld.DistrictSecrets.Secret4:FindFirstChild('Tiny golden visitor');p.Character:PivotTo(CFrame.new(secret.Position+Vector3.new(0,3,2)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Inspect hidden visitor 4",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Discovery 4 recorded on server",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return q:Invoke('snapshot',p).secrets['4']==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Approach hidden visitor 5",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local secret=workspace.PrismWorld.DistrictSecrets.Secret5:FindFirstChild('Tiny golden visitor');p.Character:PivotTo(CFrame.new(secret.Position+Vector3.new(0,3,2)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Inspect hidden visitor 5",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 800
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 1000
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Discovery 5 recorded on server",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);return q:Invoke('snapshot',p).secrets['5']==true",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "All discoveries remain on repeat interaction without duplicate rewards",
+      "lua": "local p=game.Players:GetPlayers()[1];local q=game.ServerScriptService.PrismServer.StudioQA;local plot=workspace.PrismWorld.Plots.Plot2;local L=require(game.ReplicatedStorage.Prism.Layout);local d=q:Invoke('snapshot',p);local n=0;for _ in pairs(d.secrets) do n+=1 end;assert(n==5);return true",
+      "model": "Server",
+      "timeout": 0
+    }
+  ]
+}

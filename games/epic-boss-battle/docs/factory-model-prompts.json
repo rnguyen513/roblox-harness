@@ -1,0 +1,5 @@
+[
+ {"id":"OreHopper","triangles":9500,"size":{"x":12,"y":10,"z":12},"prompt":"Detailed industrial ore hopper machine, square steel funnel full of rough ore, heavy riveted gunmetal panels, hydraulic side pistons, mechanical crusher teeth, copper motor housings and short conveyor chute at front. Sci-fi military factory equipment, no ground."},
+ {"id":"ArcFurnace","triangles":11000,"size":{"x":13,"y":14,"z":12},"prompt":"Industrial sci-fi arc smelting furnace, squat cylindrical steel vessel with layered reinforced armor, copper coolant pipes, glowing orange furnace door, pressure gauges, valves, exhaust stacks and casting chute. Detailed worn military foundry equipment, no ground."},
+ {"id":"FusionPlant","triangles":11000,"size":{"x":13,"y":14,"z":12},"prompt":"Detailed industrial military fusion reactor machine, armored cylindrical core, luminous cyan energy chamber, thick steel containment rings, copper coolant pipes, ribbed heat exchangers, pressure valves and power cables. Serious sci-fi factory equipment, no ground."}
+]

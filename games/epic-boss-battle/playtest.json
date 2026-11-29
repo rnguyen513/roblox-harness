@@ -1,0 +1,98 @@
+{
+  "name": "Foundry foundation integration",
+  "steps": [
+    {
+      "name": "Start play",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Profile leases, restoration, failures, and no offline earnings",
+      "lua": "local P=require(game.ServerScriptService.EpicBossBattleServer.ProfileStore)\nlocal C=require(game.ReplicatedStorage.EpicBossBattle.Config)\nlocal H=game:GetService('HttpService')\nlocal function copy(x) return x and H:JSONDecode(H:JSONEncode(x)) end\nlocal data={};local now=1000;local failures=0;local committedError=false;local writes=0\nlocal store={}\nfunction store:UpdateAsync(key,fn)\n writes+=1\n if failures>0 then failures-=1;error('transient unavailable') end\n local value=fn(copy(data[key]))\n if value then data[key]=copy(value) end\n if committedError then committedError=false;error('write committed but response lost') end\n return copy(value)\nend\nlocal a=P.new(store,'a',function() return now end,function() end)\nlocal b=P.new(store,'b',function() return now end,function() end)\nlocal count=0\nlocal function check(name,condition) assert(condition,name);count+=1 end\nlocal fresh=a:Load('new')\ncheck('new profile defaults',fresh.credits==100 and fresh.ore==12 and next(fresh.machines)==nil)\ncheck('session lock excludes second server',b:Load('new')==nil)\nfresh.credits=1234;fresh.ore=89;fresh.machines.mech=true;fresh.upgrades.weapons=4;fresh.bestBoss=12\ncheck('atomic save retains lease',a:Save('new',fresh,false))\ncheck('save releases lease',a:Save('new',fresh,true))\ncheck('release clears local lease',not a:Healthy('new'))\ncheck('released writer cannot save again',not a:Save('new',fresh,true))\nnow+=86400\nlocal restored=b:Load('new')\ncheck('no offline income or resources',restored.credits==1234 and restored.ore==89)\ncheck('upgrades and boss unlocks persist',restored.upgrades.weapons==4 and restored.bestBoss==12)\ncheck('dependencies repaired',restored.machines.intake and restored.machines.reactor and restored.machines.mech)\ncheck('lock expires after crash',a:Load('new')==nil)\nnow+=P.LeaseSeconds+1\nlocal takeover=a:Load('new')\ncheck('expired lock reclaimed',takeover~=nil)\nrestored.credits=999999\ncheck('stale session cannot overwrite',not b:Save('new',restored,true) and data.new.credits==1234)\ncheck('current session remains healthy',a:Healthy('new'))\nlocal bad=P.Normalize({credits=0/0,ore=-10,upgrades={weapons=math.huge,armor=999,production='injected'},machines={unknown=true},bestBoss='bad'})\ncheck('nonfinite and negative values sanitized',bad.credits==100 and bad.ore==0 and bad.upgrades.weapons==0)\ncheck('upgrade limits enforced',bad.upgrades.armor==20 and bad.upgrades.production==0)\ncheck('unknown definitions dropped',not bad.machines.unknown and bad.bestBoss==0)\nfailures=2\ncheck('transient load retries',a:Load('retry')~=nil)\ncommittedError=true\nlocal ambiguous=a:Load('ambiguous')\ncheck('ambiguous load does not reset profile',ambiguous and ambiguous.credits==100)\nambiguous.credits=555;committedError=true\ncheck('ambiguous release succeeds idempotently',a:Save('ambiguous',ambiguous,true) and data.ambiguous.credits==555 and data.ambiguous.lock==nil)\nfailures=4\ncheck('failed load does not create profile',a:Load('offline')==nil and data.offline==nil)\nnow+=P.LeaseSeconds+1\ncheck('expired writer loses permission',not a:Save('new',takeover,false))\nlocal solo=C.BossHealth(5,100);local team=C.BossHealth(5,400)\ncheck('cooperation improves time to kill',team<solo*4 and team>solo)\ncheck('later bosses grow stronger',C.BossHealth(6,100)>solo)\nlocal old=C.Power(P.Normalize(nil));local stronger=P.Normalize({machines={vehicle=true},upgrades={weapons=3}})\ncheck('factory upgrades increase power',C.Power(stronger)>old)\nlocal partial=P.Normalize({processing={rifle=2.75,smelter=.35},settings={sound=false,reducedMotion=true},productionEnabled={rifle=false}})\nlocal packed=P.Pack(partial,now)\ncheck('fractional manufacturing progress survives save',packed.processing.rifle==2.75 and packed.processing.smelter==.35)\ncheck('preferences and production choices survive save',packed.settings.sound==false and packed.settings.reducedMotion and packed.productionEnabled.rifle==false)\nprint('Profile, economy and scaling checks passed: '..count)\nreturn true\n",
+      "model": "Server"
+    },
+    {
+      "name": "Material processing and recipe conservation",
+      "model": "Server",
+      "lua": "local P=require(game.ServerScriptService.EpicBossBattleServer.ProfileStore)\nlocal F=require(game.ServerScriptService.EpicBossBattleServer.Production)\nlocal C=require(game.ReplicatedStorage.EpicBossBattle.Config)\nlocal d=P.Normalize({ore=100,machines={reactor=true}})\nlocal before=d.ore\nF.Refine(d,4)\nassert(d.ore==before-3 and d.materials.alloy==2,'smelter recipe must consume ore and output alloy')\nF.Refine(d,1)\nassert(d.materials.munitions==4 and d.materials.alloy==1,'press must consume alloy')\nF.Refine(d,3)\nassert(d.materials.cells==2,'reactor must consume alloy and produce fusion cells')\nlocal tank=C.UnitById.tank\nlocal resources=F.UnitRecipe(tank)\nd.ore=4;d.materials.alloy=3;d.materials.munitions=3\nassert(F.Available(d,resources));F.Take(d,resources)\nassert(d.ore==0 and d.materials.alloy==0 and d.materials.munitions==0,'tank recipe consumed exactly once')\nassert(not F.Available(d,resources),'cannot assemble without resources')\nlocal old=d.ore;F.Refine(d,100)\nassert(d.ore==old,'empty resources cannot go negative')\nd=P.Normalize({ore=100,machines={smelter=true},materials={alloy=60}})\nF.Refine(d,5)\nassert(d.ore==100 and d.materials.alloy==60,'full buffer must stop consuming input')\nlocal pack=P.Pack(d,1000);local restored=P.Normalize(pack)\nassert(restored.materials.alloy==60 and restored.processing.smelter==4,'buffers and manufacturing progress persist')\nlocal forged=P.Normalize({materials={alloy=-1,cells=math.huge,injected=99},processing={smelter=math.huge}})\nassert(forged.materials.alloy==0 and forged.materials.cells==0 and forged.materials.injected==nil and forged.processing.smelter==0)\nlocal d=P.Normalize({ore=100,machines={vehicle=true},materials={alloy=3,munitions=3}})\nassert(not F.CanSpend(d,F.UnitRecipe(C.UnitById.heavy),{alloy=3,munitions=3}),'lower tier cannot consume reserved tank parts')\nassert(F.CanSpend(d,F.UnitRecipe(C.UnitById.rifle),{alloy=3,munitions=3}),'unrelated ore-only recipe can continue')\nprint('Manufacturing recipes, stock limits, priority reservation and persistence checks passed')\nreturn true\n"
+    },
+    {
+      "name": "Distinct boss attacks and factory-safe geometry",
+      "model": "Server",
+      "lua": "local A=require(game.ReplicatedStorage.EpicBossBattle.Attacks)\nlocal C=require(game.ReplicatedStorage.EpicBossBattle.Config)\nlocal count=0\nlocal function check(name,value) assert(value,name);count+=1 end\nlocal slam=A.Plan(\"shockwave\",1,{},false)\ncheck(\"slam explicitly jumpable\",slam.zones[1].jumpable)\ncheck(\"slam reaches infantry\",A.Contains(slam.zones[1],Vector3.new(21,1,0)))\ncheck(\"slam cannot reach factory\",not A.Contains(slam.zones[1],Vector3.new(0,1,105)))\nlocal ion=A.Plan(\"pulse\",1,{},false).zones[1]\ncheck(\"ion inner ring safe\",not A.Contains(ion,Vector3.new(10,1,0)))\ncheck(\"ion annulus dangerous\",A.Contains(ion,Vector3.new(40,1,0)))\ncheck(\"ion outer area safe\",not A.Contains(ion,Vector3.new(62,1,0)))\nlocal core=A.Plan(\"pulse\",2,{},false).zones[1]\ncheck(\"next ion attack reverses safe area\",A.Contains(core,Vector3.zero) and not A.Contains(core,Vector3.new(40,1,0)))\nlocal lane={shape=\"lane\",position=Vector3.zero,angle=math.pi/2,width=12,length=116}\ncheck(\"rotated lance follows its visible lane\",A.Contains(lane,Vector3.new(45,1,0)) and not A.Contains(lane,Vector3.new(0,1,45)))\ncheck(\"lance has finite length\",not A.Contains(lane,Vector3.new(65,1,0)))\nlocal barrage=A.Plan(\"barrage\",3,{Vector3.new(20,1,0),Vector3.new(-20,1,0)},true)\ncheck(\"enraged barrage contains four targets\",#barrage.zones==4)\nfor _,def in ipairs(C.Bosses) do\n local plan=A.Plan(def.attack,2,{Vector3.new(30,1,0)},false)\n for _,zone in ipairs(plan.zones) do\n  for i=1,4 do local a=(i-1)*math.pi/2\n   check(def.name..\" protects foundry \"..i,not A.Contains(zone,Vector3.new(math.sin(a)*105,1,math.cos(a)*105)))\n  end\n end\nend\nprint(\"Attack geometry checks passed: \"..count)\nreturn true\n"
+    },
+    {
+      "name": "Factory restored and player ready",
+      "model": "Server",
+      "timeout": 20,
+      "lua": "local p=game.Players:GetPlayers()[1];return p and p:GetAttribute('ProfileReady')==true and #workspace.Battlefield.Factories:GetChildren()==4"
+    },
+    {
+      "name": "Generated mesh geometry survives place packaging",
+      "model": "Client",
+      "timeout": 15,
+      "lua": "local assets=game.ReplicatedStorage:FindFirstChild('BattleAssets');if not assets then return false end;local count=0;for _,part in ipairs(assets:GetDescendants()) do if part:IsA('MeshPart') then assert(part.MeshId~='',part:GetFullName()..' has no geometry');count+=1 end end;assert(count>=57,'missing generated meshes');return true"
+    },
+    {
+      "name": "Client HUD and boss models loaded",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild('BattleHUD')~=nil and workspace.LocalPresentation:FindFirstChild('BossVisual')~=nil"
+    },
+    {
+      "name": "Native briefing button dismisses introduction",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.BattleHUD.Briefing.EnterFoundry"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Introduction completion reaches saved profile",
+      "model": "Server",
+      "timeout": 5,
+      "lua": "local p=game.Players:GetPlayers()[1];return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('snapshot',p).tutorialSeen"
+    },
+    {
+      "name": "Remote-style purchase abuse rejected",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];local qa=game.ServerScriptService.EpicBossBattleServer.StudioQA;local before=qa:Invoke('snapshot',p);assert(not qa:Invoke('purchase',p,{id='intake',plot=2}));assert(not qa:Invoke('purchase',p,{id='command',plot=1}));assert(not qa:Invoke('upgrade',p,'weapons'));assert(not qa:Invoke('harvest',p,'Deposit12'));local after=qa:Invoke('snapshot',p);return before.credits==after.credits and before.ore==after.ore and next(after.machines)==nil"
+    },
+    {
+      "name": "Purchase intake at its physical pad",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(workspace.Battlefield.Factories.Factory1.Pads.intake.CFrame*CFrame.new(0,4,3));return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('purchase',p,{id='intake',plot=1})"
+    },
+    {
+      "name": "Ore extraction and machine replication",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "return workspace.Battlefield.Factories.Factory1.Built:FindFirstChild('intake')~=nil and game.Players.LocalPlayer:GetAttribute('Ore')>12"
+    },
+    {
+      "name": "Purchase infantry assembler at its physical pad",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(workspace.Battlefield.Factories.Factory1.Pads.barracks.CFrame*CFrame.new(0,4,3));return game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('purchase',p,{id='barracks',plot=1})"
+    },
+    {
+      "name": "Army deployment earns actual damage income",
+      "model": "Server",
+      "timeout": 40,
+      "lua": "local p=game.Players:GetPlayers()[1];local d=game.ServerScriptService.EpicBossBattleServer.StudioQA:Invoke('snapshot',p);return d.damage>0 and d.credits>20 and #workspace.Battlefield.Units:GetChildren()>0"
+    },
+    {
+      "name": "Client renders moving infantry",
+      "model": "Client",
+      "timeout": 10,
+      "lua": "return workspace.LocalPresentation:FindFirstChild('rifle')~=nil"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "name": "Final streets, lift circulation and physical floor selection",
+  "steps": [
+    {
+      "name": "Cross streets and valet bays remain outside every building footprint",
+      "lua": "local L=require(game.ReplicatedStorage.Prism.Layout);for _,plot in ipairs(workspace.PrismWorld.Plots:GetChildren()) do for _,zone in ipairs(L.Zones) do local a=L.World(plot,Vector3.new(zone.x1,0,zone.z1));local b=L.World(plot,Vector3.new(zone.x2,0,zone.z2));local low,high=math.min(a.Z,b.Z),math.max(a.Z,b.Z);for _,part in ipairs(workspace.PrismWorld:GetChildren()) do if part.Name=='Resort avenue' then assert(part.Position.Z+part.Size.Z/2<low or part.Position.Z-part.Size.Z/2>high) elseif part.Name=='Valet grand tourer' then local cf,size=part:GetBoundingBox();assert(cf.Position.Z+size.Z/2<low or cf.Position.Z-size.Z/2>high) end end end end;return true",
+      "model": "Edit",
+      "timeout": 0
+    },
+    {
+      "name": "Start four-floor regression",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "lua": "return game.Players:GetPlayers()[1] and game.Players:GetPlayers()[1]:GetAttribute('ProfileReady')",
+      "model": "Server",
+      "timeout": 25
+    },
+    {
+      "name": "Position server-owned fixture at rotated claim pad",
+      "lua": "local p=game.Players:GetPlayers()[1];p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Approach rotated plot",
+      "lua": "local p=game.Players.LocalPlayer;p.Character:PivotTo(CFrame.new(workspace.PrismWorld.Plots.Plot1.ClaimPad.Position+Vector3.new(0,3,0)));task.wait(.8);game.ReplicatedStorage.Prism.Remotes.Action:FireServer('claim');return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Owned",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute('PlotId')==1",
+      "model": "Server",
+      "timeout": 10
+    },
+    {
+      "name": "Restore complete furnished palace test fixture",
+      "lua": "local s,d={},{};local D=require(game.ReplicatedStorage.Prism.Development);for _,def in ipairs(D.Structures) do s[def.id]=true end;for _,def in ipairs(D.Decorations) do d[def.id]=true end;local p=game.Players:GetPlayers()[1];game.ServerScriptService.PrismServer.StudioQA:Invoke('restore',p,{schema=4,cash=1000000,count=20,prestige=3,structures=s,decorations=d});p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(workspace.PrismWorld.Plots.Plot1)*CFrame.new(0,4.5,40));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Position at ground-floor central lift aisle",
+      "lua": "local p=game.Players:GetPlayers()[1];local plot=workspace.PrismWorld.Plots.Plot1;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(plot)*CFrame.new(0,5,-45));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Walk ground-floor lift approach without exhibit obstruction",
+      "lua": "local p=game.Players.LocalPlayer;local L=require(game.ReplicatedStorage.Prism.Layout);local plot=workspace.PrismWorld.Plots.Plot1;local h=p.Character.Humanoid;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,point in ipairs({Vector3.new(0,1.1,-51),Vector3.new(0,1.1,-56)}) do local target=L.World(plot,point);local deadline=os.clock()+8;repeat h:MoveTo(target);task.wait(.1) until Vector3.new(p.Character.HumanoidRootPart.Position.X-target.X,0,p.Character.HumanoidRootPart.Position.Z-target.Z).Magnitude<2 or os.clock()>deadline;assert((p.Character.HumanoidRootPart.Position-target).Magnitude<5,'Lift opening blocked') end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Position at second-floor central gallery",
+      "lua": "local p=game.Players:GetPlayers()[1];local plot=workspace.PrismWorld.Plots.Plot1;p.Character:PivotTo(require(game.ReplicatedStorage.Prism.Layout).Frame(plot)*CFrame.new(0,24,-45));return true",
+      "model": "Server",
+      "timeout": 0
+    },
+    {
+      "name": "Walk through the new lift opening without jumping",
+      "lua": "local p=game.Players.LocalPlayer;local L=require(game.ReplicatedStorage.Prism.Layout);local plot=workspace.PrismWorld.Plots.Plot1;local h=p.Character.Humanoid;h.JumpPower=0;h.JumpHeight=0;h.AutoJumpEnabled=false;for _,point in ipairs({Vector3.new(0,20.1,-51),Vector3.new(0,20.1,-56)}) do local target=L.World(plot,point);local deadline=os.clock()+8;repeat h:MoveTo(target);task.wait(.1) until Vector3.new(p.Character.HumanoidRootPart.Position.X-target.X,0,p.Character.HumanoidRootPart.Position.Z-target.Z).Magnitude<2 or os.clock()>deadline;assert((p.Character.HumanoidRootPart.Position-target).Magnitude<5,'Lift opening blocked') end;return true",
+      "model": "Client",
+      "timeout": 0
+    },
+    {
+      "name": "Open physical lift selector for floor 3",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift menu visible",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Choose floor 3",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Confirm arrival at floor 3",
+      "lua": "local p=game.Players:GetPlayers()[1];return math.abs(p.Character.HumanoidRootPart.Position.Y-47)<4",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Open physical lift selector for floor 1",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift menu visible",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Choose floor 1",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Confirm arrival at floor 1",
+      "lua": "local p=game.Players:GetPlayers()[1];return math.abs(p.Character.HumanoidRootPart.Position.Y-4)<4",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Open physical lift selector for floor 2",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift menu visible",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Choose floor 2",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Confirm arrival at floor 2",
+      "lua": "local p=game.Players:GetPlayers()[1];return math.abs(p.Character.HumanoidRootPart.Position.Y-23)<4",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Open physical lift selector for floor 4",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyDown",
+            "key_code": "E"
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 900
+          },
+          {
+            "action": "keyUp",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift menu visible",
+      "lua": "return game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Visible",
+      "model": "Client",
+      "timeout": 8
+    },
+    {
+      "name": "Choose floor 4",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.PrismHUD.Canvas.MenuShade.LiftPanel.Floor4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Confirm arrival at floor 4",
+      "lua": "local p=game.Players:GetPlayers()[1];return math.abs(p.Character.HumanoidRootPart.Position.Y-67)<4",
+      "model": "Server",
+      "timeout": 8
+    },
+    {
+      "name": "Menu and activity GUI stay within desktop canvas",
+      "lua": "local c=game.Players.LocalPlayer.PlayerGui.PrismHUD.Canvas;assert(not c.MenuShade.Visible and not c.ActivityShade.Visible);assert(c.Navigation.AbsolutePosition.Y+c.Navigation.AbsoluteSize.Y<workspace.CurrentCamera.ViewportSize.Y);return true",
+      "model": "Client",
+      "timeout": 0
+    }
+  ]
+}
