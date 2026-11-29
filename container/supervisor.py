@@ -2,7 +2,9 @@
 import os
 from pathlib import Path
 import signal
+import shutil
 import subprocess
+import tempfile
 import time
 import sys
 
@@ -24,8 +26,8 @@ def stop(*_):
     stopping = True
 
 def start(name, command, cwd=None):
-    log = open('/state/logs/' + name + '.log', 'ab', buffering=0)
-    process = subprocess.Popen(command, stdout=log, stderr=log, cwd=cwd)
+    with open('/state/logs/' + name + '.log', 'ab', buffering=0) as log:
+        process = subprocess.Popen(command, stdout=log, stderr=log, cwd=cwd)
     children.append((name, process))
     print(name, 'started', process.pid, flush=True)
     return process
@@ -50,8 +52,23 @@ try:
     start('openbox', ['openbox', '--sm-disable'])
     start('x11vnc', ['x11vnc', '-display', ':99', '-localhost', '-nopw', '-forever', '-shared', '-rfbport', '5901'])
     start('novnc', ['websockify', '--web', '/opt/roblox/.tools/novnc', '0.0.0.0:6080', '127.0.0.1:5901'])
-    subprocess.run(['wine', 'wineboot', '-u'], check=True)
-    plugins = Path('/state/wine/drive_c/users/ryan/AppData/Local/Roblox/Plugins')
+    subprocess.run(['wine', 'wineboot', '-u'], check=True, timeout=120)
+    webview = Path('/state/wine/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application') / os.environ['WEBVIEW2_VERSION'] / 'msedgewebview2.exe'
+    if not webview.is_file():
+        print('Installing pinned WebView2 runtime for Studio sign-in', flush=True)
+        subprocess.run(['wine', 'reg', 'add', r'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe',
+                        '/v', 'Version', '/t', 'REG_SZ', '/d', 'win7', '/f'], check=True, timeout=30)
+        # Microsoft's self-extractor writes beside its executable. Keep the
+        # image immutable and provide a private writable installation directory.
+        with tempfile.TemporaryDirectory(dir='/state', prefix='.webview-install-') as directory:
+            installer = Path(directory) / 'webview2.exe'
+            shutil.copyfile('/opt/roblox/.tools/webview2.exe', installer)
+            subprocess.run(['wine', str(installer), '--msedgewebview',
+                            '--do-not-launch-msedge', '--system-level'], check=True, timeout=180)
+        if not webview.is_file():
+            raise RuntimeError('WebView2 installation did not produce the expected runtime')
+    appdata = subprocess.check_output(['wine', 'cmd', '/c', 'echo %LOCALAPPDATA%'], text=True, timeout=30).strip()
+    plugins = Path(subprocess.check_output(['winepath', '-u', appdata], text=True, timeout=30).strip()) / 'Roblox/Plugins'
     plugins.mkdir(parents=True, exist_ok=True)
     (plugins / 'Rojo.rbxm').write_bytes(Path('/opt/roblox/.tools/Rojo.rbxm').read_bytes())
     if project:
@@ -63,11 +80,11 @@ try:
             name = re.sub(r'[^\w .-]', '_', name).strip('.') or 'Game'
             place = Path('/state/build') / (name + '.rbxlx')
             place.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['rojo', 'build', str(project), '--output', str(place)], check=True)
+            subprocess.run(['rojo', 'build', str(project), '--output', str(place)], check=True, timeout=120)
         start('rojo', ['rojo', 'serve', str(project), '--address', '127.0.0.1'], cwd=str(project.parent))
     command = ['wine', '/opt/roblox/.tools/studio/current/RobloxStudioBeta.exe']
     if place:
-        windows_path = subprocess.check_output(['winepath', '-w', str(place)], text=True).strip()
+        windows_path = subprocess.check_output(['winepath', '-w', str(place)], text=True, timeout=30).strip()
         command.append(windows_path)
     start('studio', command, cwd='/opt/roblox/.tools/studio/current')
     while not stopping:

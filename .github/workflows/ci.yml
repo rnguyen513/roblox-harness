@@ -1,0 +1,38 @@
+name: Framework checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements.lock
+      - run: ./scripts/check.sh
+      - run: python scripts/package.py
+      - name: Test extracted distribution
+        run: |
+          mkdir /tmp/harness-release
+          tar -xzf dist/roblox-harness-*.tar.gz -C /tmp/harness-release
+          cd /tmp/harness-release/roblox-harness-*
+          ./scripts/check.sh
+          python -m pip install .
+          roblox-harness --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-distribution
+          path: dist/*
+  image:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - name: Build demo without requiring a GPU on the CI runner
+        run: docker run --rm --entrypoint rojo -v "$PWD:/project:ro" roblox-studio-dev:local build /project/default.project.json --output /tmp/demo.rbxlx

@@ -14,9 +14,9 @@ path = Path(args[0]) if args else root / "artifacts/desktop.png"
 path.parent.mkdir(parents=True, exist_ok=True)
 if container:
     path.write_bytes(subprocess.check_output([
-        "docker", "exec", "roblox-studio-dev", "python", "-c",
+        "docker", "compose", "exec", "-T", "studio", "python", "-c",
         'from PIL import ImageGrab; import sys; ImageGrab.grab(xdisplay=":99").save(sys.stdout.buffer, format="PNG")',
-    ]))
+    ], cwd=root))
 else:
     ImageGrab.grab(xdisplay=os.environ.get("ROBLOX_DISPLAY", ":99")).save(path)
 print(path)

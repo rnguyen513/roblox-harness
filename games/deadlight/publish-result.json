@@ -1,0 +1,18 @@
+{
+  "title": "Deadlight: Last Outpost",
+  "place_id": 104566882448971,
+  "universe_id": 10779719824,
+  "url": "https://www.roblox.com/games/104566882448971/Deadlight-Last-Outpost",
+  "visibility": "public",
+  "audience": "ages 16+",
+  "devices": [
+    "Computer"
+  ],
+  "creator_id": 8704762681,
+  "published_date": "2026-11-29",
+  "evidence": "artifacts/deadlight/release-status.png",
+  "public_metadata": "artifacts/deadlight/public-metadata.json",
+  "tests": "artifacts/deadlight/test-summary.json",
+  "cloud_source_verification": "artifacts/deadlight/cloud-integrity.json",
+  "cloud_smoke": "passed"
+}

@@ -1,0 +1,1 @@
+{"name":"Deadlight two-player co-op","steps":[{"name":"Two players deploy and shoot independently","lua":"local r=game:GetService('StudioTestService'):ExecuteMultiplayerTestAsync(2,'DeadlightCoop');print(game:GetService('HttpService'):JSONEncode(r));return r.passed==true and r.players==2 and r.enemies==6 and r.wave==1"}]}

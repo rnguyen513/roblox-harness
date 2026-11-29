@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Roblox Studio Authentication
+Exec=python3 /opt/roblox/container/studio_auth.py %u
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/roblox-studio-auth;

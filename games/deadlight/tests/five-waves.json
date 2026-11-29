@@ -1,0 +1,48 @@
+{
+  "name": "Deadlight natural five-wave victory",
+  "steps": [
+    {
+      "name": "Start",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild(\"DeadlightHUD\")~=nil and game.Players.LocalPlayer.Character:FindFirstChild(\"Outpost Rifle\")~=nil"
+    },
+    {
+      "name": "Deploy",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.DeadlightHUD.Briefing.Deploy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "First wave",
+      "model": "Server",
+      "timeout": 12,
+      "lua": "return workspace:GetAttribute(\"Phase\")==\"Active\""
+    },
+    {
+      "name": "Win all five natural waves with client firing and movement",
+      "model": "Client",
+      "lua": "local p=game.Players.LocalPlayer\nlocal remote=game.ReplicatedStorage.Combat\nlocal started=os.clock()\nlocal waves={}\nwhile os.clock()-started<150 do\n    local phase=workspace:GetAttribute(\"Phase\")\n    local wave=workspace:GetAttribute(\"Wave\") or 0\n    if phase==\"Active\" then waves[wave]=true end\n    if phase==\"Victory\" then\n        for i=1,5 do assert(waves[i],\"Missed natural wave \"..i) end\n        assert(p.leaderstats.Kills.Value==50,\"Expected all 50 zombies killed\")\n        print(\"DEADLIGHT_FIVE_WAVES_PASS\",os.clock()-started,p.leaderstats.Kills.Value)\n        return true\n    end\n    assert(phase~=\"Defeat\",\"Autoplay died before completing waves\")\n    local c=p.Character;local h=c and c:FindFirstChildOfClass(\"Humanoid\");local root=c and c:FindFirstChild(\"HumanoidRootPart\")\n    if root and h then\n        local angle=(os.clock()-started)*0.42\n        h:MoveTo(Vector3.new(math.sin(angle)*27,0,math.cos(angle)*27))\n        local best,distance=nil,math.huge\n        for _,z in workspace.Zombies:GetChildren() do\n            local head=z:FindFirstChild(\"Head\")\n            if head then local d=(head.Position-root.Position).Magnitude;if d<distance then best=head;distance=d end end\n        end\n        if best then remote:FireServer(\"Fire\",best.Position) end\n        if (p:GetAttribute(\"Ammo\") or 0)==0 then remote:FireServer(\"Reload\") end\n    end\n    task.wait(0.17)\nend\nerror(\"Five-wave victory timed out\")\n"
+    },
+    {
+      "name": "Victory replicated",
+      "model": "Server",
+      "lua": "return workspace:GetAttribute(\"Phase\")==\"Victory\" and workspace:GetAttribute(\"TeamKills\")==50"
+    }
+  ]
+}

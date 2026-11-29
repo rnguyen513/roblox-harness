@@ -1,0 +1,7 @@
+Hold the line in Deadlight: Last Outpost, a simple solo or co-op zombie survival shooter.
+
+Survive five escalating waves, land headshots, reload your Outpost Rifle, and collect glowing medkits. Armored brutes join the attack from wave three. Clear the outpost to win, or regroup and try again after a team wipe.
+
+PC: WASD to move, hold left click to fire, R to reload, E to use medkits.
+
+A small playable demo with stylized block-built enemies and no blood or gore. No purchases or saved progression.

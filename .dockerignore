@@ -4,5 +4,6 @@
 !container/**
 !scripts/
 !scripts/install_studio.py
+!scripts/download_webview.py
 !scripts/requirements.lock
 container/__pycache__/

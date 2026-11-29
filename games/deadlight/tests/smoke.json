@@ -1,0 +1,97 @@
+{
+  "name": "Deadlight real input smoke",
+  "steps": [
+    {
+      "name": "Start game",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "HUD and rifle initialized",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "local p=game.Players.LocalPlayer; return p and p.PlayerGui:FindFirstChild(\"DeadlightHUD\") ~= nil and p.Character and p.Character:FindFirstChild(\"Outpost Rifle\") ~= nil"
+    },
+    {
+      "name": "Click Deploy",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.DeadlightHUD.Briefing.Deploy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wave starts with six zombies",
+      "model": "Server",
+      "timeout": 15,
+      "lua": "return workspace:GetAttribute(\"Phase\")==\"Active\" and workspace:GetAttribute(\"Wave\")==1 and #workspace.Zombies:GetChildren()==6"
+    },
+    {
+      "name": "Client sees deployed HUD",
+      "model": "Client",
+      "lua": "return game.Players.LocalPlayer:GetAttribute(\"Ready\")==true and not game.Players.LocalPlayer.PlayerGui.DeadlightHUD.Briefing.Visible"
+    },
+    {
+      "name": "Fire and reload via input",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonDown",
+            "mouse_button": "left",
+            "x": 400,
+            "y": 250
+          },
+          {
+            "action": "wait",
+            "wait_time_ms": 600
+          },
+          {
+            "action": "mouseButtonUp",
+            "mouse_button": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shots consumed server ammo",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];return p:GetAttribute(\"Shots\")>=1 and p:GetAttribute(\"Ammo\")<24"
+    },
+    {
+      "name": "Press R",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "keyPress",
+            "key_code": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reload finishes",
+      "model": "Server",
+      "timeout": 5,
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"Ammo\")==24"
+    },
+    {
+      "name": "Capture arena",
+      "tool": "screen_capture",
+      "arguments": {
+        "capture_id": "ScreenCapture_1"
+      }
+    }
+  ]
+}

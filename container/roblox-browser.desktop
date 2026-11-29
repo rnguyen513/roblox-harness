@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox (Roblox desktop)
+Exec=/opt/roblox/container/browser.sh %u
+Terminal=false
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;
+Categories=Network;WebBrowser;

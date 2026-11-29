@@ -1,0 +1,141 @@
+{
+  "name": "Deadlight combat and recovery",
+  "steps": [
+    {
+      "name": "Start",
+      "tool": "start_stop_play",
+      "arguments": {
+        "is_start": true
+      }
+    },
+    {
+      "name": "Ready",
+      "model": "Client",
+      "timeout": 20,
+      "lua": "return game.Players.LocalPlayer.PlayerGui:FindFirstChild(\"DeadlightHUD\")~=nil and game.Players.LocalPlayer.Character:FindFirstChild(\"Outpost Rifle\")~=nil"
+    },
+    {
+      "name": "Deploy",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.DeadlightHUD.Briefing.Deploy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "First wave",
+      "model": "Server",
+      "timeout": 12,
+      "lua": "return workspace:GetAttribute(\"Phase\")==\"Active\""
+    },
+    {
+      "name": "Isolate target",
+      "model": "Server",
+      "lua": "return game.ServerStorage.DeadlightTest:Invoke(\"Fixture\")"
+    },
+    {
+      "name": "Target replication settled",
+      "model": "Client",
+      "timeout": 5,
+      "lua": "return #workspace.Zombies:GetChildren()==1 and workspace.Zombies:GetChildren()[1].Head.Position.Z < -5"
+    },
+    {
+      "name": "Headshot through real client remote",
+      "model": "Client",
+      "lua": "local z=workspace.Zombies:GetChildren()[1]; game.ReplicatedStorage.Combat:FireServer(\"Fire\",z.Head.Position); return true"
+    },
+    {
+      "name": "Headshot kills and scores",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1]; local z=workspace.Zombies:GetChildren()[1]; if z then print(\"SHOT_DIAG\",p:GetAttribute(\"Ammo\"),z:GetAttribute(\"Health\"),tostring(p.Character.Head.Position),tostring(z.Head.Position)) end; return #workspace.Zombies:GetChildren()==0 and p.leaderstats.Kills.Value==workspace:GetAttribute(\"TestKillsBefore\")+1",
+      "timeout": 5
+    },
+    {
+      "name": "Server rejects invalid targets, blocks through-cover shots and rate limits",
+      "model": "Server",
+      "lua": "return game.ServerStorage.DeadlightTest:Invoke(\"Security\")"
+    },
+    {
+      "name": "Click reload button",
+      "tool": "user_mouse_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "mouseButtonClick",
+            "mouse_button": "left",
+            "instance_path": "LocalPlayer.PlayerGui.DeadlightHUD.Reload"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ammo restored",
+      "model": "Server",
+      "lua": "return game.Players:GetPlayers()[1]:GetAttribute(\"Ammo\")==24",
+      "timeout": 5
+    },
+    {
+      "name": "Stage close attacker",
+      "model": "Server",
+      "lua": "return game.ServerStorage.DeadlightTest:Invoke(\"Attacker\")"
+    },
+    {
+      "name": "Zombie damages player",
+      "model": "Server",
+      "lua": "return game.Players:GetPlayers()[1].Character.Humanoid.Health<100",
+      "timeout": 5
+    },
+    {
+      "name": "Prepare medkit",
+      "model": "Server",
+      "lua": "return game.ServerStorage.DeadlightTest:Invoke(\"Medkit\")"
+    },
+    {
+      "name": "Use medkit with E",
+      "tool": "user_keyboard_input",
+      "arguments": {
+        "datamodel_type": "Client",
+        "actions": [
+          {
+            "action": "wait",
+            "wait_time_ms": 500
+          },
+          {
+            "action": "keyPress",
+            "key_code": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Medkit heals once",
+      "model": "Server",
+      "lua": "return game.Players:GetPlayers()[1].Character.Humanoid.Health>=90 and #workspace.Pickups:GetChildren()==1",
+      "timeout": 5
+    },
+    {
+      "name": "Force team wipe in active round",
+      "model": "Server",
+      "lua": "return game.ServerStorage.DeadlightTest:Invoke(\"Wipe\")"
+    },
+    {
+      "name": "Defeat and respawn",
+      "model": "Server",
+      "lua": "local p=game.Players:GetPlayers()[1];return workspace:GetAttribute(\"Phase\")==\"Defeat\" and p.Character and p.Character.Humanoid.Health>0 and p.Character:FindFirstChild(\"Outpost Rifle\")~=nil",
+      "timeout": 7
+    },
+    {
+      "name": "Automatic retry",
+      "model": "Server",
+      "lua": "return workspace:GetAttribute(\"Phase\")==\"Intermission\" or (workspace:GetAttribute(\"Phase\")==\"Active\" and workspace:GetAttribute(\"Wave\")==1)",
+      "timeout": 12
+    }
+  ]
+}

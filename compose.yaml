@@ -2,8 +2,11 @@ services:
   studio:
     build:
       context: .
+      args:
+        HOST_UID: "${ROBLOX_UID:-1000}"
+        HOST_GID: "${ROBLOX_GID:-1000}"
     image: roblox-studio-dev:local
-    container_name: roblox-studio-dev
+    platform: linux/amd64
     init: true
     gpus: all
     environment:
@@ -18,6 +21,10 @@ services:
       - "127.0.0.1:${ROBLOX_DESKTOP_PORT:-6080}:6080"
     volumes:
       - .:/workspace
-      - ${ROBLOX_PROJECT_DIR:-.}:/project
+      - type: bind
+        source: ${ROBLOX_PROJECT_DIR:-.}
+        target: /project
+        bind:
+          create_host_path: false
       - ./.container-state:/state
     stop_grace_period: 30s

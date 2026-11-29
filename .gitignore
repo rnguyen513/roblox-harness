@@ -5,3 +5,9 @@ artifacts/
 build/
 __pycache__/
 .env
+.env-*
+.venv/
+dist/
+*.egg-info/
+*.pyc
+.pytest_cache/

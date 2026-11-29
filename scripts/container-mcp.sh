@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-exec docker exec -i roblox-studio-dev /opt/roblox/container/studio-mcp.sh "$@"
+cd "$(dirname "$0")/.."
+exec docker compose exec -T studio /opt/roblox/container/studio-mcp.sh "$@"
